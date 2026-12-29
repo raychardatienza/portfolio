@@ -1,0 +1,11 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "description": "Portfolio of Raychard Atienza, Information System Analyst II",
+  "scripts": {
+    "css": "tailwindcss -c src/tailwind.config.js -i src/styles.css -o assets/css/styles.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

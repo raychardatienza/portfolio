@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building NCIP-PULSE: 60-second checks, SSL countdowns and edge analytics | Raychard Atienza</title>
+  <meta name="description" content="How we replaced manual browser refreshes with 60-second probes, 48-block uptime bars, SSL expiry warnings and Cloudflare edge analytics for 16 government systems." />
+  <meta name="author" content="Raychard E. Atienza" />
+  <meta name="theme-color" content="#07090e" />
+  <link rel="canonical" href="https://raychardatienza.github.io/portfolio/notes/ncip-pulse-observability-cloudflare.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Building NCIP-PULSE: 60-second checks, SSL countdowns and edge analytics" />
+  <meta property="og:description" content="60-second probes, 48-block uptime bars, SSL expiry warnings and Cloudflare edge analytics for 16 government systems." />
+  <meta property="og:image" content="https://raychardatienza.github.io/portfolio/assets/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <script>
+    (function () {
+      var root = document.documentElement, saved = null;
+      root.classList.add('js');
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved !== 'light') root.classList.add('dark');
+    })();
+  </script>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="relative font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:text-void-950">Skip to content</a>
+  <div class="backdrop" aria-hidden="true"><i></i><i></i></div>
+
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+    <nav class="glass mx-auto flex h-14 max-w-screen-2xl items-center justify-between px-3 sm:px-4" aria-label="Primary">
+      <a href="../index.html#notes" class="btn-ghost btn-sm">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All notes
+      </a>
+      <span class="hidden font-mono text-[11px] uppercase tracking-[0.2em] text-slate-600 sm:block">notes · ncip-pulse · observability</span>
+      <button id="theme-toggle" type="button" class="icon-btn h-9 w-9" aria-label="Toggle dark mode" aria-pressed="true">
+        <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="pb-24 pt-32 sm:pt-40">
+    <article class="container-x">
+      <header class="mx-auto max-w-3xl">
+        <p class="eyebrow">[note] // laravel 12, react, cloudflare</p>
+        <h1 class="note-title">Building <span class="text-neon">NCIP-PULSE</span>: 60-second checks, SSL countdowns and edge analytics</h1>
+        <p class="mt-5 text-lg leading-relaxed">When an agency runs 16 web applications, waiting for someone to report an outage or an expired certificate isn't an option. This is how I designed and built NCIP-PULSE (<code>SystemOnlineHealth</code>) to watch all of them around the clock.</p>
+        <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-600">Raychard Atienza · Nov 2026 · 7 min read</p>
+      </header>
+
+      <div class="prose-note mx-auto mt-12 max-w-3xl">
+        <h2>The problem with reactive monitoring</h2>
+        <p>The agency runs a public website, internal portals and data systems, all on their own subdomains. Three kinds of failure used to catch the team off guard:</p>
+        <ul>
+          <li><strong>Silent timeouts.</strong> A backend could stall and return an error while the cache kept serving static pages, so everything looked fine from the outside.</li>
+          <li><strong>Certificates expiring on different dates.</strong> Subdomains were set up at different times, so renewals never lined up.</li>
+          <li><strong>Unseen bursts of bad traffic.</strong> Automated sweeps hit individual portals without showing up on any shared screen.</li>
+        </ul>
+
+        <h2>1. A check every 60 seconds</h2>
+        <p>At the core of <strong>NCIP-PULSE</strong> is a scheduled Laravel console command that probes every registered endpoint, records the HTTP status code and round-trip latency in milliseconds, and automatically opens or resolves <code>Incident</code> records when consecutive checks cross threshold boundaries:</p>
+<pre><code>// app/Console/Commands/CheckWebsites.php
+$start = microtime(true);
+$response = Http::timeout(10)-&gt;get($website-&gt;url);   // certificate checks stay on
+
+$latencyMs = (int) round((microtime(true) - $start) * 1000);
+$status = $response-&gt;successful()
+    ? ($latencyMs &gt; 1500 ? 'degraded' : 'online')
+    : 'offline';
+
+$website-&gt;uptimeChecks()-&gt;create([
+    'status'           =&gt; $status,
+    'response_time_ms' =&gt; $latencyMs,
+    'http_status_code' =&gt; $response-&gt;status(),
+    'checked_at'       =&gt; now(),
+]);</code></pre>
+        <p>When a node transitions from <code>online</code> to <code>offline</code>, the monitor captures the exact cURL or HTTP failure reason (for example, <code>cURL error 7: Failed to connect to port 443</code>) and logs a formal incident. As soon as a subsequent probe succeeds, the incident is automatically marked <code>resolved</code> with an exact duration and Mean Time To Recovery (MTTR).</p>
+
+        <h2>2. 48-block bars and 90-day heatmaps</h2>
+        <p>Raw check rows are aggregated into two visual primitives in the React dashboard (<code>WebsiteCard.jsx</code>):</p>
+        <ul>
+          <li><strong>48 half-hour telemetry blocks</strong> covering the last 24 hours, colored neon teal (<code>#00ffcc</code>) for nominal windows, amber (<code>#ffcc00</code>) for latency spikes, and crimson (<code>#ff0055</code>) for downtime.</li>
+          <li><strong>Rolling SLA windows</strong> across 24 hours, 7 days, and 30 days, plus a 90-day daily availability heatmap inside each node's diagnostic modal.</li>
+        </ul>
+
+        <h2>3. Putting edge traffic next to uptime</h2>
+        <p>A slow response isn't always a database problem. Sometimes a site is absorbing a flood of requests or an automated scan. NCIP-PULSE reads the <strong>Cloudflare GraphQL Analytics API</strong> through one service class (<code>CloudflareService.php</code>) and shows blocked requests on the card of the system they were aimed at.</p>
+<pre><code>// Correlating WAF blocks per monitored hostname
+$cleanHost = parse_url($website-&gt;url, PHP_URL_HOST);
+$blockedAttacks = $edgeThreat['attacked_hosts'][$cleanHost] ?? 0;</code></pre>
+        <p>If one host suddenly has thousands of blocked requests in a day, a red badge appears on its health card and in the edge analytics banner. The person on duty can tell an attack from a bug at a glance.</p>
+
+        <h2>4. Built for the person on duty</h2>
+        <p>The dashboard stays open on a dedicated monitor inside the office network, so three features are there for the people watching it:</p>
+        <ul>
+          <li><strong>Voice alerts.</strong> The browser's own <code>speechSynthesis</code> API announces when a system goes down or recovers, so people hear an outage while working in another window.</li>
+          <li><strong>One-click reports.</strong> PDF and CSV exports for the monthly uptime report.</li>
+          <li><strong>An assistant.</strong> A chat box connected to the live figures answers questions about uptime, recent incidents and certificates.</li>
+        </ul>
+      </div>
+
+      <footer class="mx-auto mt-16 flex max-w-3xl flex-col items-start justify-between gap-6 border-t border-slate-200/80 pt-8 dark:border-cyan-300/10 sm:flex-row sm:items-center">
+        <p class="text-sm">The portfolio has a working copy of the dashboard with made-up data.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="../index.html#workbench" class="btn-ghost btn-sm">Try the dashboard</a>
+          <a href="./multi-step-wizard-laravel-inertia.html" class="btn-primary btn-sm">Next note →</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const root = document.documentElement, themeBtn = document.getElementById('theme-toggle');
+    const sync = () => themeBtn.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+    sync();
+    themeBtn.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+      sync();
+    });
+  </script>
+</body>
+</html>
+
