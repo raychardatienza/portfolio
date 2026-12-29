@@ -34,19 +34,19 @@
   const warn = '<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></svg>';
   const spark = (t, c) => { const hi = Math.max(...t), lo = Math.min(...t), r = hi - lo || 1; return `<svg class="h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><polyline points="${t.map((v, i) => `${((i / (t.length - 1)) * 100).toFixed(1)},${(88 - ((v - lo) / r) * 62).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`; };
   const blocks = (s) => Array.from({ length: 48 }, (_, i) => { const st = s.status === 'offline' && i > 45 ? 'offline' : s.status === 'degraded' && i > 44 ? 'degraded' : s.status === 'maintenance' && i > 45 ? 'maintenance' : s.dip && i === 24 ? 'offline' : 'online'; return `<i class="h-full flex-1 rounded-[1.5px]" style="background:${COLOR[st]}${st === 'online' ? 'd0' : ''}"></i>`; }).join('');
-  const stat = (k, v) => `<div class="rounded-xl border border-white/5 bg-white/[0.03] p-2"><span class="text-[10px] text-white/60">${k}</span><p class="mt-1 text-[13px] font-bold tabular-nums ${good(v)}">${v}%</p></div>`;
+  const stat = (k, v) => `<div class="rounded-xl border border-white/5 bg-white/[0.03] p-2"><span class="text-xs text-white/60">${k}</span><p class="mt-1 text-[13px] font-bold tabular-nums ${good(v)}">${v}%</p></div>`;
   const card = (s) => `
     <button type="button" class="pulse-site" data-id="${s.id}" data-state="${s.status}" aria-label="${esc(s.name)}, ${LABEL[s.status]}, ${s.ms} milliseconds. Open report.">
       <span class="flex items-start justify-between gap-2">
-        <span class="min-w-0"><b class="block truncate text-sm text-white">${esc(s.name)}</b><span class="block truncate text-[10.5px] text-white/60">${s.host}</span></span>
-        <span class="sc inline-flex flex-none items-center gap-1.5 text-[10.5px] font-bold"><i class="dot"></i>${LABEL[s.status]}</span>
+        <span class="min-w-0"><b class="block truncate text-sm text-white">${esc(s.name)}</b><span class="block truncate text-xs text-white/60">${s.host}</span></span>
+        <span class="sc inline-flex flex-none items-center gap-1.5 text-xs font-bold"><i class="dot"></i>${LABEL[s.status]}</span>
       </span>
       <span class="mt-3.5 grid grid-cols-4 gap-1.5">
-        <span class="relative overflow-hidden rounded-xl border border-white/5 bg-white/[0.03] p-2"><span class="absolute inset-0 top-4 opacity-25">${spark(s.times, COLOR[s.status])}</span><span class="relative text-[10px] text-white/60">Ping</span><span class="sc relative mt-1 block text-[13px] font-bold tabular-nums">${s.ms}<small class="ml-0.5 text-[9px] text-white/60">ms</small></span></span>
+        <span class="relative overflow-hidden rounded-xl border border-white/5 bg-white/[0.03] p-2"><span class="absolute inset-0 top-4 opacity-25">${spark(s.times, COLOR[s.status])}</span><span class="relative text-xs text-white/60">Ping</span><span class="sc relative mt-1 block text-[13px] font-bold tabular-nums">${s.ms}<small class="ml-0.5 text-xs text-white/60">ms</small></span></span>
         ${stat('24h', s.d1)}${stat('7d', s.d7)}${stat('30d', s.d30)}
       </span>
       <span class="mt-3.5 flex h-5 w-full gap-[2px] rounded-lg border border-white/5 bg-black/50 p-1">${blocks(s)}</span>
-      <span class="mt-1.5 flex justify-between text-[10px] text-white/60"><span>24h ago</span><span>${s.ssl}d left on SSL · HTTP ${s.http}</span></span>
+      <span class="mt-1.5 flex justify-between text-xs text-white/60"><span>24h ago</span><span>${s.ssl}d left on SSL · HTTP ${s.http}</span></span>
     </button>`;
   const renderSites = () => {
     const n = (st) => sites.filter((s) => s.status === st).length, c = { online: n('online'), degraded: n('degraded'), offline: n('offline'), maintenance: n('maintenance') };
@@ -59,14 +59,14 @@
     const m = sites.find((s) => s.status === 'maintenance'); if (m) $('pulse-maint-target').textContent = m.name;
 
     const list = sites.filter((s) => (filter === 'all' || s.status === filter) && (!query || `${s.name} ${s.host}`.toLowerCase().includes(query))).sort((a, b) => (a.status === 'online') - (b.status === 'online'));
-    const short = !expanded && !query && filter === 'all', shown = short ? list.slice(0, 6) : list;
+    const short = !expanded && !query && filter === 'all', shown = short ? list.slice(0, innerWidth < 640 ? 3 : 6) : list;
     grid.innerHTML = shown.length ? shown.map(card).join('') : '<p class="col-span-full rounded-2xl border border-white/10 bg-white/[0.02] p-10 text-center text-xs text-white/70">No system matches. Clear the search or pick another status.</p>';
     const more = $('pulse-more-btn'); more.classList.toggle('hidden', !!query || filter !== 'all'); more.textContent = short ? `Show all ${sites.length} systems` : 'Show fewer';
 
     const issues = sites.filter((s) => s.status !== 'online'), why = { offline: 'No answer within 10 seconds.', degraded: 'Slower than the 1,500 ms limit.', maintenance: 'Planned maintenance is running.' };
-    $('pulse-active-anomalies').innerHTML = issues.length ? issues.map((s) => `<div class="rounded-xl border border-white/15 bg-black p-3.5"><p class="flex items-center justify-between text-xs font-bold" style="color:${COLOR[s.status]}">${esc(s.name)}<span>${LABEL[s.status]}</span></p><p class="mt-1 text-[11px] text-white/70">${why[s.status]}</p></div>`).join('') : '<p class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-center text-[11px] text-[#7dffe4]">Nothing to report. Every system is healthy.</p>';
+    $('pulse-active-anomalies').innerHTML = issues.length ? issues.map((s) => `<div class="rounded-xl border border-white/15 bg-black p-3.5"><p class="flex items-center justify-between text-xs font-bold" style="color:${COLOR[s.status]}">${esc(s.name)}<span>${LABEL[s.status]}</span></p><p class="mt-1 text-xs text-white/70">${why[s.status]}</p></div>`).join('') : '<p class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-center text-xs text-[#7dffe4]">Nothing to report. Every system is healthy.</p>';
   };
-  $('pulse-historical-logs').innerHTML = INCIDENTS.slice(0, 2).map((i) => `<div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5"><p class="flex justify-between gap-2 text-xs font-bold text-white">${i.target}<span class="font-normal text-[#7dffe4]">Resolved</span></p><dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[11px]"><dt class="text-white/60">Started</dt><dd class="text-right text-white/85">${i.started}</dd><dt class="text-white/60">Lasted</dt><dd class="text-right text-white/85">${i.duration}</dd></dl></div>`).join('');
+  $('pulse-historical-logs').innerHTML = INCIDENTS.slice(0, 2).map((i) => `<div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5"><p class="flex justify-between gap-2 text-xs font-bold text-white">${i.target}<span class="font-normal text-[#7dffe4]">Resolved</span></p><dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs"><dt class="text-white/60">Started</dt><dd class="text-right text-white/85">${i.started}</dd><dt class="text-white/60">Lasted</dt><dd class="text-right text-white/85">${i.duration}</dd></dl></div>`).join('');
   grid.addEventListener('click', (e) => { const c = e.target.closest('.pulse-site'); if (c) report(sites.find((s) => s.id === Number(c.dataset.id))); });
   $('pulse-more-btn').addEventListener('click', () => { expanded = !expanded; renderSites(); });
   $('pulse-search-input').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); renderSites(); });
@@ -77,13 +77,13 @@
   const view = (id) => { document.querySelectorAll('.pulse-tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pulseTab === id))); ['monitors', 'cloudflare', 'security'].forEach((p) => $(`pulse-panel-${p}`).classList.toggle('hidden', p !== id)); };
   document.querySelectorAll('.pulse-tab-btn').forEach((b) => b.addEventListener('click', () => view(b.dataset.pulseTab)));
   const EDGE = { requests: 248310, visits: 6120, gb: 9.4, blocked: SEED.reduce((a, s) => a + s[7], 0), challenged: 3480, success: 99.97, ms: 3.1 }, COUNTRIES = [['Philippines', 168420], ['United States', 38110], ['Singapore', 17940], ['Japan', 9820], ['Everywhere else', 14020]];
-  const kpi = (label, value, note, cls) => `<div class="p-box"><span class="p-label">${label}</span><p class="mt-2 text-2xl font-black tabular-nums ${cls}">${value}</p><p class="mt-1 text-[11px] text-white/65">${note}</p></div>`;
+  const kpi = (label, value, note, cls) => `<div class="p-box"><span class="p-label">${label}</span><p class="mt-2 text-2xl font-black tabular-nums ${cls}">${value}</p><p class="mt-1 text-xs text-white/65">${note}</p></div>`;
   const bars = (rows, cls, unit) => { const max = Math.max(...rows.map((r) => r[1])); return rows.map(([n, v]) => `<div><p class="mb-1.5 flex justify-between gap-3"><span class="text-white/85">${n}</span><b class="tabular-nums text-white">${v.toLocaleString()}${unit}</b></p><div class="h-2 overflow-hidden rounded-full bg-white/[0.07]"><div class="h-full rounded-full ${cls}" style="width:${((v / max) * 100).toFixed(1)}%"></div></div></div>`).join(''); };
   $('pulse-edge-kpis').innerHTML = kpi('Requests, 24 hours', EDGE.requests.toLocaleString(), `${EDGE.visits.toLocaleString()} visits`, 'text-[#00ffcc]') + kpi('Bandwidth', `${EDGE.gb} GB`, 'All of it over TLS', 'text-cyan-300') + kpi('Blocked at the edge', EDGE.blocked.toLocaleString(), `${EDGE.challenged.toLocaleString()} challenged`, 'text-rose-300') + kpi('Successful', `${EDGE.success}%`, `${EDGE.ms} ms average at the edge`, 'text-emerald-300');
   $('pulse-edge-countries').innerHTML = bars(COUNTRIES, 'bg-[#00ffcc]', ''); $('pulse-edge-hosts').innerHTML = bars(SEED.filter((s) => s[7]).sort((a, b) => b[7] - a[7]).slice(0, 5).map((s) => [`${s[1]}.agency.example`, s[7]]), 'bg-rose-400', '');
   const CHECKS = [['Certificates valid', '16 of 16', 1, 'Every service has a certificate with more than 30 days left.'], ['HTTPS enforced (HSTS)', '16 of 16', 1, 'Browsers are told to refuse unencrypted connections.'], ['TLS 1.2 or newer', '16 of 16', 1, 'Older protocol versions are switched off at the edge.'], ['Origins behind the proxy', '16 of 16', 1, 'Server addresses are hidden and floods are absorbed before they arrive.'], ['Admin access through a tunnel', '16 of 16', 1, 'Management pages need a private tunnel and multi-factor sign-in.'], ['Certificates to renew next', '3 services', 0, 'Regional Portal, Timekeeping and Employee Self-Service expire in 33 days.']];
   $('pulse-sec-kpis').innerHTML = kpi('Checks', CHECKS.length, 'Run every day', 'text-white') + kpi('Passed', 5, 'Nothing to do', 'text-emerald-300') + kpi('To plan', 1, 'Within 33 days', 'text-[#ffcc00]') + kpi('Critical', 0, 'None', 'text-[#00ffcc]');
-  $('pulse-sec-checks').innerHTML = CHECKS.map(([t, n, ok, d]) => `<div class="p-box"><p class="flex items-center justify-between gap-3 text-xs font-bold text-white">${t}<span class="rounded px-2 py-0.5 text-[10.5px] ${ok ? 'bg-emerald-400/15 text-emerald-300' : 'bg-[#ffcc00]/15 text-[#ffcc00]'}">${n}</span></p><p class="mt-2 font-sans text-[13px] leading-relaxed text-white/70">${d}</p></div>`).join('');
+  $('pulse-sec-checks').innerHTML = CHECKS.map(([t, n, ok, d]) => `<div class="p-box"><p class="flex items-center justify-between gap-3 text-xs font-bold text-white">${t}<span class="rounded px-2 py-0.5 text-xs ${ok ? 'bg-emerald-400/15 text-emerald-300' : 'bg-[#ffcc00]/15 text-[#ffcc00]'}">${n}</span></p><p class="mt-2 font-sans text-[13px] leading-relaxed text-white/70">${d}</p></div>`).join('');
 
   /* ---------- sync, voice, full screen, simulations ---------- */
   const sync = (manual) => {
@@ -149,7 +149,7 @@
     $('pulse-modal-latency-stats').innerHTML = `Average <b class="text-[#00ffcc]">${Math.round(t.reduce((a, b) => a + b) / t.length)} ms</b>, highest <b class="text-[#ffcc00]">${hi} ms</b>`;
     $('pulse-modal-area-chart').innerHTML = `<svg viewBox="0 0 600 130" class="h-full w-full" preserveAspectRatio="none" role="img" aria-label="Response time over 24 hours"><defs><linearGradient id="latfill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00ffcc" stop-opacity=".35"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient></defs><path d="M0 40H600M0 85H600" stroke="rgb(255 255 255/.07)"/><polygon points="0,130 ${pts} 600,130" fill="url(#latfill)"/><polyline points="${pts}" fill="none" stroke="#00ffcc" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
     const dns = Math.round(s.ms * 0.09), tcp = Math.round(s.ms * 0.16), tls = Math.round(s.ms * 0.24);
-    $('pulse-modal-phases').innerHTML = [['DNS lookup', dns, 'text-[#00ffcc]'], ['Connect', tcp, 'text-[#a6ff40]'], ['TLS handshake', tls, 'text-[#c9b5ff]'], ['First byte', s.ms - dns - tcp - tls, 'text-[#ffcc00]']].map(([n, v, c]) => `<div class="rounded-lg border border-white/5 bg-white/[0.02] p-3"><span class="text-[10.5px] text-white/65">${n}</span><p class="mt-1 text-lg font-bold tabular-nums ${c}">${v} <small class="text-xs font-normal text-white/60">ms</small></p></div>`).join('');
+    $('pulse-modal-phases').innerHTML = [['DNS lookup', dns, 'text-[#00ffcc]'], ['Connect', tcp, 'text-[#a6ff40]'], ['TLS handshake', tls, 'text-[#c9b5ff]'], ['First byte', s.ms - dns - tcp - tls, 'text-[#ffcc00]']].map(([n, v, c]) => `<div class="rounded-lg border border-white/5 bg-white/[0.02] p-3"><span class="text-xs text-white/65">${n}</span><p class="mt-1 text-lg font-bold tabular-nums ${c}">${v} <small class="text-xs font-normal text-white/60">ms</small></p></div>`).join('');
     const lost = Math.round((100 - s.d30) * 9), dips = new Set(Array.from({ length: Math.min(6, lost) }, (_, i) => (s.id * 13 + i * 17) % 88)); if (s.dip) dips.add(0);
     $('pulse-modal-heatmap').innerHTML = Array.from({ length: 90 }, (_, i) => { const ago = 89 - i, dip = dips.has(ago), day = new Date(Date.now() - ago * 864e5).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); return `<i class="h-4 w-4 rounded-[4px]" style="background:${dip ? '#ffcc00' : '#00ffcc'};opacity:${dip ? 1 : 0.8}" title="${day}: ${dip ? 'short outage' : '100%'}"></i>`; }).join('');
     $('pulse-heatmap-perfect').textContent = 90 - dips.size; $('pulse-heatmap-avg').textContent = `${s.d30}%`;
@@ -162,8 +162,8 @@
     const list = INCIDENTS.filter((i) => i.target === s.name); $('pulse-modal-inc-badge').textContent = list.length;
     $('pulse-modal-incidents-list').innerHTML = list.length ? list.map((i) => `
       <div class="p-box space-y-4 !p-5">
-        <p class="flex justify-between gap-3 text-sm font-bold text-white">${i.target} was unreachable<span class="rounded bg-[#00ffcc]/15 px-2 py-0.5 text-[10.5px] text-[#00ffcc]">Resolved</span></p>
-        <dl class="grid grid-cols-3 gap-3 text-[11px]"><div><dt class="text-white/60">Started</dt><dd class="mt-0.5 text-white">${i.started}</dd></div><div><dt class="text-white/60">Resolved</dt><dd class="mt-0.5 text-white">${i.resolved}</dd></div><div><dt class="text-white/60">Lasted</dt><dd class="mt-0.5 text-white">${i.duration}</dd></div></dl>
+        <p class="flex justify-between gap-3 text-sm font-bold text-white">${i.target} was unreachable<span class="rounded bg-[#00ffcc]/15 px-2 py-0.5 text-xs text-[#00ffcc]">Resolved</span></p>
+        <dl class="grid grid-cols-3 gap-3 text-xs"><div><dt class="text-white/60">Started</dt><dd class="mt-0.5 text-white">${i.started}</dd></div><div><dt class="text-white/60">Resolved</dt><dd class="mt-0.5 text-white">${i.resolved}</dd></div><div><dt class="text-white/60">Lasted</dt><dd class="mt-0.5 text-white">${i.duration}</dd></div></dl>
         <p class="border-t border-white/10 pt-4 font-sans text-sm leading-relaxed text-white/80"><b class="text-[#c9b5ff]">Cause:</b> ${i.cause}</p>
         <form class="border-t border-white/10 pt-4" data-id="${i.id}"><label class="p-label" for="note-${i.id}">Admin note (kept until you reload)</label><textarea id="note-${i.id}" rows="2" class="p-field mt-2 w-full font-sans">${esc(comments[i.id] || 'Recovered by itself. Watching it for a day.')}</textarea><button type="submit" class="p-btn is-mint mt-2">Save note</button></form>
       </div>`).join('') : `<p class="rounded-xl border border-dashed border-white/15 py-12 text-center text-xs text-white/75">No incidents for ${esc(s.name)} in the last 90 days.</p>`;
@@ -196,5 +196,31 @@
   $('api-send-btn').addEventListener('click', () => { sync(false); send(); }); sel.addEventListener('change', send);
   $('api-copy-btn').addEventListener('click', async () => { await copyText(body.textContent); toast('JSON copied'); });
 
-  sync(false); send();
+  /* ---------- version 2 (2027): what each version says about the same problem ---------- */
+  const V2 = { // lan / wan: response time in ms, or 0 for no answer. t: DNS, connect, encryption, server
+    ok: { lan: 96, wan: 184, t: [12, 24, 38, 110], v1: ['ok', 'Online', 'One check, made from inside the office.'], v2: ['ok', 'Online on both sides', 'Reached from the office and from the internet, and the page content looks normal.'] },
+    wan: { lan: 96, wan: 0, t: [4, 9, 21, 62], v1: ['ok', 'Online', 'Its only check runs from inside the office, so nothing looks wrong.'], v2: ['warn', 'Down from the internet only', 'The system still works inside the office. Look at the internet line or the firewall.'] },
+    lan: { lan: 0, wan: 184, t: [12, 24, 38, 110], v1: ['bad', 'Offline', 'It reports a full outage, even though the public can still open the site.'], v2: ['warn', 'Down inside the office only', 'The public is not affected. Look at the office network.'] },
+    deface: { lan: 101, wan: 190, t: [12, 25, 39, 114], mid: 'bad', v1: ['ok', 'Online', 'The page answered "200 OK". It passes, unless someone set a key phrase for that page.'], v2: ['bad', 'Signs of defacement', 'The site loads, but its text contains a known sign of defacement. It is flagged for a person to check.'] },
+    blank: { lan: 88, wan: 171, t: [12, 23, 37, 99], mid: 'bad', v1: ['ok', 'Online', 'The server answered "200 OK". It passes, unless someone set a key phrase for that page.'], v2: ['bad', 'Offline: the page is blank', 'The server answers, but sends an empty page or its default page instead of the system.'] },
+    slow: { lan: 3105, wan: 3240, t: [12, 26, 42, 3160], mid: 'warn', v1: ['warn', 'Degraded', 'Slow, with no reason given.'], v2: ['warn', 'Degraded: the server is slow', 'It times each step, so the team can see that the system or its database is slow, not the network.'] },
+    shared: { lan: 0, wan: 0, t: null, mid: 'bad', name: '5 systems', v1: ['bad', '5 separate outages', 'One email for each system.'], v2: ['bad', '1 shared outage', 'All five sit on the same network, so the team gets one email that names the likely cause.'] },
+    dns: { lan: 96, wan: 188, t: [14, 24, 38, 112], v1: ['ok', 'Online', 'It does not keep track of addresses.'], v2: ['warn', 'Online, but the public address changed', 'If nobody planned the move, someone may have tampered with the domain records. The team gets a warning.'] },
+  };
+  const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const GLOBE = svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.400 5.700 12 3"/>');
+  const node = (art, name, state = '') => `<div class="v2-node" data-state="${state}"><span class="ic">${art}</span><b>${name}</b></div>`;
+  const wire = (ms, from) => `<div class="v2-wire" data-state="${ms ? 'ok' : 'bad'}"><span><small>${from}</small>${ms ? `${ms.toLocaleString()} ms` : 'No answer'}</span><i></i></div>`;
+  const showV2 = (id) => {
+    const s = V2[id], mid = s.mid || (s.lan || s.wan ? 'ok' : 'bad'), total = s.t && s.t.reduce((a, b) => a + b, 0);
+    document.querySelectorAll('[data-v2]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v2 === id)));
+    $('v2-path').innerHTML = node(icon('building'), 'Office') + wire(s.lan, 'From inside') + node(icon('server'), s.name || 'Main Website', mid) + wire(s.wan, 'From outside') + node(GLOBE, 'Internet');
+    $('v2-result').innerHTML = [['Version 1 says', s.v1], ['Version 2 says', s.v2]].map(([t, [st, head, why]]) => `<div data-state="${st}"><p class="who">${t}</p><p class="say">${esc(head)}</p><p class="why">${esc(why)}</p></div>`).join('');
+    const names = ['Find the address', 'Connect', 'Encrypt', 'Server']; // widths keep a floor, so short steps stay visible
+    $('v2-timing').innerHTML = `<p><b>Where the time goes</b> <span>${total ? `${total.toLocaleString()} ms` : 'No timing, because nothing answered'}</span></p>` + (total ? `<div class="bar" aria-hidden="true">${s.t.map((v) => `<i style="flex:${v} 1 6px"></i>`).join('')}</div><ul>${s.t.map((v, i) => `<li>${names[i]} <b>${v.toLocaleString()} ms</b></li>`).join('')}</ul>` : '');
+  };
+  $('v2-scenarios').addEventListener('click', (e) => { const b = e.target.closest('[data-v2]'); if (b) showV2(b.dataset.v2); });
+  const launch = PROJECTS.find((p) => p.versionOf === 'NCIP-PULSE'); if (launch) $('v2-launch').textContent = launchText(launch);
+
+  showV2('wan'); sync(false); send();
 })();

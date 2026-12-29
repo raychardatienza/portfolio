@@ -6,7 +6,7 @@
   <title>Building a multi-step form wizard with Laravel, Inertia and React | Raychard Atienza</title>
   <meta name="description" content="A practical pattern for long, multi-step forms in Laravel + Inertia + React: one record, per-step validation, no skipping ahead, drafts that survive a closed tab, and Pest tests." />
   <meta name="author" content="Raychard E. Atienza" />
-  <meta name="theme-color" content="#07090e" />
+  <meta name="theme-color" content="#f4f7fb" />
   <link rel="canonical" href="https://raychardatienza.github.io/portfolio/notes/multi-step-wizard-laravel-inertia.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building a multi-step form wizard with Laravel, Inertia and React" />
@@ -20,7 +20,7 @@
       var root = document.documentElement, saved = null;
       root.classList.add('js');
       try { saved = localStorage.getItem('theme'); } catch (e) {}
-      if (saved !== 'light') root.classList.add('dark');
+      if (saved === 'dark') { root.classList.add('dark'); document.querySelector('meta[name=theme-color]').content = '#07090e'; }
     })();
   </script>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -37,7 +37,7 @@
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         All notes
       </a>
-      <span class="hidden font-mono text-[11px] uppercase tracking-[0.2em] text-slate-600 sm:block">notes · laravel × inertia</span>
+      <span class="hidden font-mono text-xs uppercase tracking-[0.2em] text-slate-600 sm:block">notes · laravel × inertia</span>
       <button id="theme-toggle" type="button" class="icon-btn h-9 w-9" aria-label="Toggle dark mode" aria-pressed="true">
         <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -51,7 +51,7 @@
         <p class="eyebrow">[note] // laravel · inertia · react</p>
         <h1 class="note-title">Building a multi-step form wizard with <span class="text-neon">Laravel, Inertia and React</span></h1>
         <p class="mt-5 text-lg leading-relaxed">Long government forms are easier to finish in steps. Here is the pattern I use: one record, validation per step, no skipping ahead, and drafts that survive a closed browser tab.</p>
-        <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-600">Raychard Atienza · Oct 2026 · 6 min read</p>
+        <p class="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-slate-600">Raychard Atienza · Oct 2026 · 6 min read</p>
       </header>
 
       <div class="prose-note mx-auto mt-12 max-w-3xl">
@@ -197,7 +197,7 @@ it('validates only the current step', function () {
     const sync = () => themeBtn.setAttribute('aria-pressed', String(root.classList.contains('dark')));
     sync();
     themeBtn.addEventListener('click', () => {
-      root.classList.toggle('dark');
+      root.classList.toggle('dark'); document.querySelector('meta[name=theme-color]').content = root.classList.contains('dark') ? '#07090e' : '#f4f7fb';
       try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
       sync();
     });

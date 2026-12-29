@@ -14,12 +14,54 @@ const GITLAB = 'https://gitlab.com/b279-atienza';
 const BOOKING_URL = '';
 const ROLES = ['Information System Analyst II', 'Full-Stack Developer', 'Laravel Developer', 'Certified Project Management Specialist', 'Certified Agile Scrum Master'];
 
-/* PROJECTS: cat is gov | web | eng. featured: true puts it in the big showcase
-   (short: name in the showcase bar, color: its accent). links: [{ label, href, icon, internal }] */
+/* PROJECTS: cat is gov | web | eng. featured: true puts it in the big showcase (four reads best).
+   Showcase fields: short (name in the bar), color (accent), headline (the big line above the official title).
+   links: [{ label, href, icon, internal }]
+   versionOf: a new version of a system that is already listed. It gets its own row but is not counted twice in the totals.
+   live: the launch date (year-month-day). Before that day the page says "Deploys in 2027"; from that day it says "Deployed 2027".
+   To show a real screenshot instead of the 3D picture, save it as 1600 x 1000 in assets/images/work/shots/ and add
+     shot: './assets/images/work/shots/pdmis.webp', shotAlt: 'What the picture shows'
+   Use test data only, and get your office's approval before publishing a screen of an internal system. */
 const PROJECTS = [
+  // ---------- Public sector (2027) ----------
+  {
+    cat: 'gov', versionOf: 'NCIP-PULSE', acronym: 'PULSE v2', short: 'PULSE v2', color: '#00ffcc', image: './assets/images/work/pulse-v2.webp',
+    title: 'NCIP-PULSE v2',
+    org: 'Public sector', year: '2027', live: '2027-01-01', role: 'Creator & Lead Architect',
+    description: 'The next version of the monitoring platform. It checks each system from inside the office network and from the internet, so an alert says which side is down. It also reads the page it gets back, and flags signs of defacement, exposed error messages and blank pages that still answer "200 OK".',
+    impact: 'Built so the team can tell a network problem from a system problem at a glance, and notice a changed page even while the site looks online.',
+    tech: ['Laravel 12', 'React.js', 'Inertia.js', 'Tailwind CSS', 'Cloudflare GraphQL API', 'DNS over HTTPS', 'Recharts'],
+    links: [{ label: 'See what version 2 adds', href: '#pulse-v2', icon: 'target', internal: true }],
+  },
+  {
+    cat: 'gov', acronym: 'IPS', short: 'IPS', color: '#a78bfa', image: './assets/images/work/ips.webp',
+    title: 'IPS Information System',
+    org: 'Public sector', year: '2027', live: '2027-01-01', role: 'Lead Developer',
+    description: 'Led the development of an information system managing records of Indigenous Political Structures (IPS), covering registration, profiles and status in one place.',
+    impact: 'Consistent IPS data that field and central offices can retrieve and report on quickly.',
+    tech: ['Laravel', 'PHP', 'MySQL', 'Responsive Web App'],
+  },
+  {
+    cat: 'gov', acronym: 'IPO', short: 'IPO', color: '#fbbf24', image: './assets/images/work/ipo.webp',
+    title: 'IPO Information System',
+    org: 'Public sector', year: '2027', live: '2027-01-01', role: 'Lead Developer',
+    description: 'Led the development of an information system managing records of Indigenous Peoples Organizations (IPO), covering registration, profiles and status in one place.',
+    impact: 'Consistent IPO data that field and central offices can retrieve and report on quickly.',
+    tech: ['Laravel', 'PHP', 'MySQL', 'Responsive Web App'],
+  },
+  {
+    cat: 'gov', acronym: 'SSO', short: 'SSO', color: '#2dd4bf', image: './assets/images/work/sso.webp',
+    title: 'IPSGSIS Single Sign-On Website',
+    org: 'Public sector', year: '2027', live: '2027-01-01', role: 'Developer',
+    description: 'A Single Sign-On (SSO) website for the IPSGSIS. Users authenticate once and move securely between the agency\'s systems.',
+    impact: 'Fewer passwords to manage, centralized access control, and one consistent login experience across every platform.',
+    tech: ['Laravel', 'Single Sign-On', 'MySQL'],
+  },
   // ---------- Public sector (2026) ----------
   {
     cat: 'gov', featured: true, acronym: 'NCIP-PULSE', short: 'PULSE', color: '#00ffcc', image: './assets/images/work/pulse.webp',
+    shot: './assets/images/work/shots/pulse.webp', shotAlt: 'NCIP-PULSE dashboard with made-up services: overall status, uptime and response time cards',
+    headline: 'Know about an outage before the phone rings.',
     title: 'Pulsing Uptime, Latency & Server Endpoints',
     org: 'Public sector', year: '2026', role: 'Creator & Lead Architect',
     description: 'Designed and built the agency-wide monitoring platform. It checks 16 agency systems every 60 seconds over HTTP and ICMP, keeps 24-hour, 7-day and 30-day uptime, counts down SSL certificate expiry, reads Cloudflare edge analytics and speaks its alerts out loud.',
@@ -28,10 +70,12 @@ const PROJECTS = [
     links: [
       { label: 'Try the dashboard', href: '#monitoring-sandbox', icon: 'target', internal: true },
       { label: 'Read how it works', href: './notes/ncip-pulse-observability-cloudflare.html', icon: 'book', internal: true },
+      { label: 'Version 2 (2027)', href: '#pulse-v2', icon: 'shield', internal: true },
     ],
   },
   {
     cat: 'gov', featured: true, acronym: 'PDMIS', short: 'PDMIS', color: '#ff5a4d', image: './assets/images/work/pdmis.webp',
+    headline: 'One workflow, from proposal to signature.',
     title: 'Project Development & Management Information System',
     org: 'Public sector', year: '2026', role: 'Lead Developer',
     description: 'Led the development of the agency-wide system that plans, tracks and monitors projects end-to-end, including proposals, Work & Financial Plans (WFP) and PPMP, with dashboards, calendars and Excel/PDF reports.',
@@ -41,6 +85,7 @@ const PROJECTS = [
   },
   {
     cat: 'gov', featured: true, acronym: 'DRIP', short: 'DRIP', color: '#38bdf8', image: './assets/images/work/drip.webp',
+    headline: 'One home for Indigenous Peoples data.',
     title: 'Data Repository on Indigenous Peoples',
     org: 'Public sector', year: '2026', role: 'Co-creator',
     description: 'A centralized repository that consolidates Indigenous Peoples data gathered across regional and field offices into one structured, searchable system.',
@@ -48,28 +93,13 @@ const PROJECTS = [
     tech: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS'],
   },
   {
-    cat: 'gov', featured: true, acronym: 'SSO', short: 'SSO', color: '#2dd4bf', image: './assets/images/work/sso.webp',
-    title: 'IPSGSIS Single Sign-On Website',
-    org: 'Public sector', year: '2026', role: 'Developer',
-    description: 'A Single Sign-On (SSO) website for the IPSGSIS. Users authenticate once and move securely between the agency\'s systems.',
-    impact: 'Fewer passwords to manage, centralized access control, and one consistent login experience across every platform.',
-    tech: ['Laravel', 'Single Sign-On', 'MySQL'],
-  },
-  {
     cat: 'gov', featured: true, acronym: 'COC', short: 'COC', color: '#34d399', image: './assets/images/work/coc.webp',
+    headline: 'Check a certificate in seconds.',
     title: 'Certificate of Confirmation (COC) System',
     org: 'Public sector', year: '2026', role: 'Lead Developer',
     description: 'Led the development to digitize the processing and issuance of Certificates of Confirmation, with QR-based verification built on the earlier QRAS authenticator.',
     impact: 'Faster certificate processing, and partner agencies can confirm a COC\'s authenticity in seconds.',
     tech: ['Laravel', 'PHP', 'MySQL', 'QR Code Verification'],
-  },
-  {
-    cat: 'gov', featured: true, acronym: 'IPS · IPO', short: 'IPS · IPO', color: '#a78bfa', image: './assets/images/work/ips-ipo.webp',
-    title: 'IPS & IPO Information System',
-    org: 'Public sector', year: '2026', role: 'Lead Developer',
-    description: 'Led the development of an enterprise information system managing records of Indigenous Political Structures (IPS) and Indigenous Peoples Organizations (IPO), covering registration, profiles and status in one place.',
-    impact: 'Consistent IPS/IPO data that field and central offices can retrieve and report on quickly.',
-    tech: ['Laravel', 'PHP', 'MySQL', 'Responsive Web App'],
   },
   // ---------- Public sector (2024–2025) ----------
   {
@@ -107,7 +137,7 @@ const PROJECTS = [
 
   // ---------- Web development ----------
   {
-    cat: 'web', featured: true, short: 'E-COMMERCE', color: '#fbbf24', image: './assets/images/work/shop.webp',
+    cat: 'web', short: 'E-COMMERCE', color: '#fbbf24', image: './assets/images/work/shop.webp',
     title: 'E-commerce Website (Full-stack Capstone)',
     org: 'Zuitt Coding Bootcamp', year: '2023',
     description: 'A full-stack online store with product catalog, user accounts, checkout and an admin dashboard for managing products.',
@@ -241,8 +271,9 @@ const TIMELINE = [
     org: 'In-house government development team',
     bullets: [
       'Designed and built NCIP-PULSE (SystemOnlineHealth), which watches 16 agency systems around the clock: uptime, response time, SSL expiry and Cloudflare edge analytics.',
-      'Led the development and launch of PDMIS, the COC System, and the IPS & IPO Information System; co-developed DRIP.',
-      'Built the Single Sign-On (SSO) website for the IPSGSIS, giving users one login across the agency\'s systems.',
+      'Led the development and launch of PDMIS and the COC System; co-developed DRIP.',
+      'Led the IPS Information System and the IPO Information System, and built the IPSGSIS Single Sign-On (SSO) website, one login across the agency\'s systems. All three are 2027 deployments.',
+      'Built NCIP-PULSE v2 for 2027: checks from inside and outside the network, defacement and blank-page detection, DNS change alerts and one grouped alert for a shared outage.',
     ],
     tags: ['Laravel 12', 'React.js', 'Cloudflare API', 'ICMP Telemetry', 'MySQL', 'SSO'],
   },
@@ -263,7 +294,7 @@ const TIMELINE = [
     bullets: [
       'Created NCIP-PULSE (SystemOnlineHealth): 60-second HTTP and ICMP checks, 90-day uptime history and SSL certificate tracking across 16 agency platforms.',
       'Led the development of the Project Development and Management Information System (PDMIS); co-develop the Data Repository on Indigenous Peoples (DRIP).',
-      'Led the development of the COC System and the IPS & IPO Information System; developed the IPSGSIS SSO website (2026).',
+      'Led the development of the COC System (2026), the IPS Information System and the IPO Information System (both 2027 deployments); developed the IPSGSIS SSO website (2027 deployment).',
       'Technical lead and focal person for the Accounting and Budget Information System (ABIS).',
       'Conducted user training for employees on the Document Tracking System (DOTS v2).',
       'Develop, enhance and maintain other in-house information systems.',
@@ -392,20 +423,24 @@ const DISCIPLINES = [
 ];
 const SYSTEM_ERAS = [
   { era: '2024 – 2025', role: 'as Project Development Officer II', systems: ['DOTS v2', 'QRAS', 'EAIS v3', 'ABIS'] },
-  { era: '2026', role: 'as Information System Analyst II', systems: ['NCIP-PULSE', 'DRIP', 'PDMIS', 'IPSGSIS SSO', 'COC System', 'IPS & IPO System'] },
+  { era: '2026', role: 'as Information System Analyst II', systems: ['NCIP-PULSE', 'DRIP', 'PDMIS', 'COC System'] },
+  { era: '2027', role: 'as Information System Analyst II', live: '2027-01-01', systems: ['PULSE v2', 'IPS System', 'IPO System', 'IPSGSIS SSO'] }, // live: see the note above PROJECTS
 ];
 
-/* IMPACT: real numbers from your work */
-const IMPACT = [
-  { value: 16, label: 'agency systems watched around the clock', note: 'by NCIP-PULSE' },
-  { value: 60, suffix: 's', label: 'between health checks', note: 'HTTP, ICMP and SSL expiry' },
-  { value: 90, suffix: 'd', label: 'of uptime history for every system', note: 'daily availability, one square per day' },
-  { value: 10, label: 'government platforms built, enhanced or deployed', note: 'PULSE, PDMIS, DRIP, SSO, COC, IPS/IPO, DOTS v2, QRAS, EAIS v3, ABIS' },
+/* NCIP-PULSE facts, shown beside the demo */
+const PULSE_FACTS = [
+  { value: 16, label: 'agency systems watched' },
+  { value: 60, suffix: 's', label: 'between health checks' },
+  { value: 90, suffix: 'd', label: 'of uptime history' },
 ];
+
+/* RESULTS: add numbers you can prove and are cleared to publish, and the "What changed after launch"
+   section appears after About. Good ones: people trained, offices using a system, days of processing saved.
+   { value: 0, suffix: '', label: 'employees trained on DOTS v2', note: 'where the number comes from' } */
+const IMPACT = [];
 
 const MARQUEE = [
   ['Laravel', 'PHP', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Inertia.js', 'C# / ASP.NET'],
-  ['Full-stack', 'Front-end', 'Back-end', 'Back-end API', 'Responsive Web App', 'Web Design', 'Git', 'GitHub', 'GitLab', 'Postman', 'Vercel', 'Heroku', 'Agile Scrum', 'Project Management'],
 ];
 
 /* TESTIMONIALS: add real quotes (with permission) and the section appears.
@@ -438,7 +473,7 @@ const I18N_FIL = {
   bio: 'Ako si <strong class="font-semibold text-slate-900 dark:text-ink">Raychard Atienza</strong>, Information System Analyst II at Computer Engineer. Gumagawa ako ng mga data platform, approval workflow, single sign-on at mga API sa likod ng mga ito, at tinuturuan ko ang mga taong gumagamit nito araw-araw.',
   'cta-resume': 'I-download ang Resume',
   'cta-work': 'Tingnan ang mga Gawa',
-  about: 'Gumagawa ako ng software na <span class="text-neon">inaasahan ng mga tao araw-araw</span>, at hindi ako umaalis hangga\'t hindi nila ito natututunang gamitin.',
+  about: 'Nagsisimula ako sa pakikinig, at nananatili ako hanggang <span class="text-neon">kaya na itong gamitin ng lahat</span>.',
   why: 'Tahimik ang mahusay na software sa gobyerno. Napapatunayan ang isang sertipiko sa loob ng ilang segundo sa halip na ilang araw, naaaprubahan ang isang plano nang walang patong-patong na papel, at naipoproseso sa tamang oras ang tulong para sa isang estudyante. Iyan ang epektong gusto kong maibigay ng aking code.',
   'contact-title': 'Bumuo tayo ng <span class="text-neon">isang bagay na makabuluhan</span>.',
   'contact-lead': 'May proyekto, trabaho, o information system na kailangang ayusin? Magpadala ng mensahe at babalikan kita.',
@@ -451,7 +486,9 @@ const ANSWERS = [
   { k: ['stack', 'tech', 'strongest', 'framework', 'laravel', 'language', 'skills', 'tools'], a: 'Laravel is my daily driver: Laravel 12 + Inertia.js + React + Tailwind CSS on MySQL. I also build Node.js / Express APIs with MongoDB, and I test with Pest.' },
   { k: ['where', 'based', 'location', 'remote', 'hybrid', 'onsite', 'relocate'], a: 'I\'m based in Quezon City, Philippines. Happy to talk about remote, hybrid or on-site setups.' },
   { k: ['experience', 'years', 'background', 'career', 'history'], a: 'In tech since 2015: systems engineering (CCTV, access control, networks), on-call hardware and system maintenance, then full-stack development. I\'ve built public-sector platforms since 2024.' },
-  { k: ['project', 'proud', 'pdmis', 'built', 'highlight', 'pulse', 'health', 'monitoring'], a: 'NCIP-PULSE: it checks 16 agency systems every 60 seconds, tracks uptime and SSL expiry, and speaks its alerts. I also led PDMIS, the COC System and the IPS & IPO system, and co-created DRIP.' },
+  { k: ['2027', 'upcoming'], a: 'Four systems are 2027 deployments: NCIP-PULSE v2, the IPS system, the IPO system and the IPSGSIS Single Sign-On website.' },
+  { k: ['v2', 'version 2', 'deface', 'internal', 'external', 'inside', 'outside'], a: 'NCIP-PULSE v2 is the 2027 version. It checks every system from inside the office and from the internet, flags signs of defacement and blank pages, warns when a public address changes, and sends one alert when several systems fail together. Open "New in v2" in the demo to compare it with version 1.' },
+  { k: ['project', 'proud', 'pdmis', 'built', 'highlight', 'pulse', 'health', 'monitoring'], a: 'NCIP-PULSE: it checks 16 agency systems every 60 seconds, tracks uptime and SSL expiry, and speaks its alerts. I also led PDMIS, the COC System, the IPS system and the IPO system, and co-created DRIP.' },
   { k: ['why', 'public', 'government', 'motivat', 'mission'], a: 'Good public-sector software is quiet: certificates verified in seconds, plans approved without paper stacks, assistance processed on time. That\'s the impact I want my code to have.' },
   { k: ['cert', 'pm', 'project management', 'scrum', 'agile', 'qualif'], a: 'CPMS (Certified Project Management Specialist), CASM (Certified Agile Scrum Master) and CPSCA (Certified Project Scheduling and Controls Analyst), all 2026, plus Career Service Professional eligibility.' },
   { k: ['school', 'education', 'degree', 'college', 'study', 'studied'], a: 'BS Computer Engineering, De La Salle Lipa (2016), plus 540+ hours of full-stack training at Zuitt Coding Bootcamp and Udemy in 2023.' },

@@ -10,6 +10,7 @@ Plain HTML, CSS and JavaScript. There is no framework, no tracking and nothing t
 
 - The 3D background is written directly in WebGL2. About 23,600 particles form the Philippines from real elevation data, then change shape in each section.
 - The NCIP-PULSE dashboard on the page is a demo. Its services, addresses and figures are made up, and it never contacts a server.
+- The page opens in light mode. The moon button switches to dark, and the choice is remembered.
 - Visitors whose device asks for less motion get a still version, with a button to turn the animation on.
 
 ## Where to edit
@@ -22,6 +23,14 @@ Plain HTML, CSS and JavaScript. There is no framework, no tracking and nothing t
 | 3D scene and camera positions | `assets/js/scene.js` |
 | Dashboard demo | `assets/js/pulse.js` |
 | Resume and certificates | replace the PDFs in `assets/resume` and `assets/certificates` |
+
+## Add real material
+
+These places are ready in `assets/js/content.js`. They stay hidden until you fill them in.
+
+- **A real screenshot for a featured project.** Save a 1600 × 1000 image in `assets/images/work/shots/`, then add `shot` and `shotAlt` to that project. NCIP-PULSE already has one to copy from. Use test data only, and get your office's approval first.
+- **Results.** Add measured before-and-after figures to `IMPACT`. A commented example shows the format.
+- **Quotes.** Add colleagues' words to `TESTIMONIALS`, with their permission.
 
 ## Rebuild the stylesheet
 

@@ -190,8 +190,7 @@ function setMotion(level) {
 function syncMotion() {
   const btn = $('motion-toggle'), on = motionOn();
   btn.setAttribute('aria-pressed', String(on));
-  btn.title = `Animations: ${on ? 'on' : 'off'}`;
-  btn.classList.toggle('opacity-50', !on);
+  $('motion-label').textContent = `Animations ${on ? 'on' : 'off'}`;
 }
 function setupMotion() {
   syncMotion();
@@ -209,19 +208,28 @@ function setupMotion() {
    PROJECTS: showcase, index and archive
    ===================================================================== */
 const projectLinks = (p) => (p.links || []).map((l) => `<a href="${l.href}" ${l.internal ? '' : 'target="_blank" rel="noopener"'} class="btn-ghost btn-sm">${icon(l.icon || 'external', 'h-3.5 w-3.5')} ${l.label}</a>`).join('')
-  + (p.cat === 'gov' ? `<span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-slate-400">${icon('lock', 'h-3.5 w-3.5')} internal government system</span>` : '');
+  + (p.cat === 'gov' ? `<span class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-600 dark:text-slate-400">${icon('lock', 'h-3.5 w-3.5')} internal government system</span>` : '');
 const impactLine = (p) => (p.impact ? `<p class="mt-5 flex gap-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300"><span class="mt-0.5 flex-none text-cyan-700 dark:text-cyan-300">${icon('target', 'h-4 w-4')}</span><span><span class="font-semibold text-slate-900 dark:text-ink">Impact:</span> ${p.impact}</span></p>` : '');
+
+// A new version of a listed system is shown, but not counted again
+const SYSTEMS = PROJECTS.filter((p) => !p.versionOf);
+
+// Each project has a daylight picture and a night picture. The hidden one is never downloaded.
+const artwork = (p, cls = '', alt = '') => (p.image.includes('/work/')
+  ? `<img src="${p.image.replace('/work/', '/work/light/')}" alt="${esc(alt)}" width="1280" height="800" loading="lazy" decoding="async" class="${cls} dark:hidden" /><img src="${p.image}" alt="${esc(alt)}" width="1280" height="800" loading="lazy" decoding="async" class="${cls} hidden dark:block" />`
+  : `<img src="${p.image}" alt="${esc(alt)}" loading="lazy" decoding="async" class="${cls} line-art" />`);
 
 function setupShowcase() {
   const items = PROJECTS.filter((p) => p.featured), sec = $('showcase'), pin = sec.querySelector('.show-pin'), track = $('work-track'), tabs = $('show-tabs');
   track.innerHTML = items.map((p) => `
     <article class="show-panel" style="--pc:${p.color || '#22d3ee'}">
       <span class="show-ghost" aria-hidden="true">${p.short || ''}</span>
-      <div class="show-art"><img src="${p.image}" alt="3D illustration for ${esc(p.title)}" width="1280" height="800" loading="lazy" decoding="sync" /></div>
+      ${p.shot ? `<figure class="show-art is-shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>${p.acronym || p.title}</span></div><img src="${p.shot}" alt="${esc(p.shotAlt || p.title)}" width="1600" height="1000" loading="lazy" decoding="async" /></figure>` : `<div class="show-art">${artwork(p, '', `3D illustration for ${p.title}`)}</div>`}
       <div class="show-copy">
         <p class="meta"><b>${p.acronym || p.short || ''}</b> ${[p.year, p.role || p.org].filter(Boolean).join(' · ')}</p>
-        <h3>${p.title}</h3>
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-700 dark:text-slate-300">${p.description}</p>
+        <h3>${p.headline || p.title}</h3>
+        ${p.headline ? `<p class="mt-4 font-display text-lg font-semibold leading-snug text-slate-800 dark:text-slate-200">${p.title}</p>` : ''}
+        <p class="mt-3 max-w-xl text-base leading-relaxed text-slate-700 dark:text-slate-300">${p.description}</p>
         ${impactLine(p)}
         <div class="mt-5 flex flex-wrap gap-1.5">${p.tech.slice(0, 6).map(chip).join('')}</div>
         <div class="mt-6 flex flex-wrap items-center gap-3">${projectLinks(p)}</div>
@@ -256,7 +264,7 @@ function setupShowcase() {
     if (want !== pinned) { pinned = want; sec.classList.toggle('is-pinned', pinned); track.scrollLeft = 0; if (!pinned) { track.style.transform = ''; sec.style.height = ''; panels.forEach((p) => p.style.removeProperty('--c')); } }
     stops = panels.map((p) => p.offsetLeft - panels[0].offsetLeft);
     travel = stops[stops.length - 1];
-    if (pinned) { sec.style.height = `${Math.round(travel * 0.82 + innerHeight)}px`; onScroll(); x = goal; paint(); } else mark(posOf(track.scrollLeft));
+    if (pinned) { sec.style.height = `${Math.round(travel * 0.62 + innerHeight)}px`; onScroll(); x = goal; paint(); } else mark(posOf(track.scrollLeft));
   };
   const goTo = (i) => {
     i = clamp(i, 0, panels.length - 1);
@@ -265,8 +273,9 @@ function setupShowcase() {
     else track.scrollTo({ left: stops[i], behavior });
   };
   btns.forEach((b, i) => b.addEventListener('click', () => goTo(i)));
+  window.showProject = (p) => { const i = items.indexOf(p); if (!pinned) sec.scrollIntoView(); goTo(i); };
   // Load all the artwork just before the section arrives, so nothing pops in while it slides
-  if (hasIO) new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); track.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; }); } }, { rootMargin: '400% 0px' }).observe(sec);
+  if (hasIO) new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); track.querySelectorAll('img').forEach((im) => { if (getComputedStyle(im).display !== 'none') im.loading = 'eager'; }); } }, { rootMargin: '400% 0px' }).observe(sec);
   document.querySelectorAll('[data-scroll-work]').forEach((b) => b.addEventListener('click', () => goTo(now + Number(b.dataset.scrollWork))));
   track.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); goTo(now + d); } });
   track.addEventListener('scroll', () => { if (!pinned) mark(posOf(track.scrollLeft)); }, { passive: true });
@@ -278,21 +287,24 @@ function setupShowcase() {
   measure();
 }
 
+// Systems with a launch date say so honestly: "Deploys in 2027" before the day, "Deployed 2027" from then on
+const isLive = (x) => !x.live || new Date() >= new Date(x.live + 'T00:00:00');
+const launchText = (x) => (x.live ? `${isLive(x) ? 'Deployed' : 'Deploys in'} ${x.live.slice(0, 4)}` : x.year);
 let projectFilter = 'all', projectQuery = '';
 function renderProjects(filter, query) {
   if (filter !== undefined) projectFilter = filter;
   if (query !== undefined) projectQuery = query.trim().toLowerCase();
   $('project-search-clear').classList.toggle('hidden', !projectQuery); $('project-search-clear').classList.toggle('flex', !!projectQuery);
-  const base = PROJECTS.filter((p) => p.cat !== 'eng' && (projectFilter === 'all' || p.cat === projectFilter));
+  const base = PROJECTS.filter((p) => p.cat !== 'eng' && (projectQuery || !p.featured) && (projectFilter === 'all' || p.cat === projectFilter));
   const list = base.filter((p) => !projectQuery || [p.title, p.description, p.org, p.acronym, p.short, ...p.tech].join(' ').toLowerCase().includes(projectQuery));
-  $('project-search-count').textContent = projectQuery ? `${list.length} of ${base.length} projects match "${projectQuery}"` : `${base.length} projects. Open one for the details.`;
+  $('project-search-count').textContent = projectQuery ? `${list.length} of ${base.length} projects match "${projectQuery}"` : `${base.length} more projects. Open one for the details, or search all ${PROJECTS.filter((p) => p.cat !== 'eng').length}.`;
   $('project-grid').innerHTML = list.length ? list.map((p) => `
     <details class="index-row" data-img="${p.image}">
       <summary><h4>${p.title}${p.acronym && !p.title.includes(p.acronym.split(' ')[0]) ? ` <span class="whitespace-nowrap text-slate-600 dark:text-slate-400">${p.acronym}</span>` : ''}</h4><span class="role">${p.role || p.org}</span><span class="year">${p.year}</span><span class="plus" aria-hidden="true"></span></summary>
       <div class="index-body">
-        <img src="${p.image}" alt="" width="1280" height="800" loading="lazy" decoding="async" />
+        <div>${artwork(p)}</div>
         <div>
-          <p class="font-mono text-[11px] text-cyan-700 dark:text-cyan-300">${[p.org, p.year].filter(Boolean).join(' · ')}</p>
+          <p class="font-mono text-xs text-cyan-700 dark:text-cyan-300">${[p.org, launchText(p)].filter(Boolean).join(' · ')}</p>
           <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">${p.description}</p>
           ${impactLine(p)}
           <div class="mt-5 flex flex-wrap gap-1.5">${p.tech.map(chip).join('')}</div>
@@ -310,7 +322,7 @@ function renderProjects(filter, query) {
 function setupFilters() {
   const buttons = document.querySelectorAll('.filter-btn'), input = $('project-search');
   buttons.forEach((b) => {
-    const n = PROJECTS.filter((p) => (b.dataset.filter === 'all' ? p.cat !== 'eng' : p.cat === b.dataset.filter)).length;
+    const n = PROJECTS.filter((p) => !p.featured && (b.dataset.filter === 'all' ? p.cat !== 'eng' : p.cat === b.dataset.filter)).length;
     b.insertAdjacentHTML('beforeend', ` <span class="opacity-60">${n}</span>`);
     b.addEventListener('click', () => { buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); renderProjects(b.dataset.filter); });
   });
@@ -334,7 +346,8 @@ function setupIndexPreview() {
   grid.addEventListener('pointermove', (e) => {
     const sum = e.target.closest('summary'), row = sum && sum.parentElement;
     if (!row || row.open || !motionOn() || innerWidth < 1024) return hide();
-    if (img.dataset.src !== row.dataset.img) { img.dataset.src = row.dataset.img; img.src = row.dataset.img; }
+    const src = root.classList.contains('dark') ? row.dataset.img : row.dataset.img.replace('/work/', '/work/light/');
+    if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; }
     tx = Math.min(innerWidth - 380, e.clientX + 36); ty = clamp(e.clientY - 120, 90, innerHeight - 260);
     if (!on) { x = tx; y = ty; }
     on = true; box.classList.add('is-on');
@@ -347,9 +360,9 @@ function renderArchive() {
   document.getElementById('archive-count').textContent = items.length;
   document.getElementById('archive-grid').innerHTML = items.map((p) => `
     <article class="flex gap-4 rounded-xl border border-slate-200/70 bg-white/50 p-3 transition hover:border-cyan-500/40 dark:border-cyan-300/10 dark:bg-white/[0.02] dark:hover:border-cyan-300/30">
-      <img src="${p.image}" alt="" loading="lazy" decoding="async" class="h-16 w-24 flex-none rounded-lg object-cover" />
+      ${artwork(p, 'h-16 w-24 flex-none rounded-lg object-cover')}
       <div class="min-w-0">
-        <p class="font-mono text-[10.5px] text-cyan-700 dark:text-cyan-300">${[p.org, p.year].filter(Boolean).join(' · ')}</p>
+        <p class="font-mono text-xs text-cyan-700 dark:text-cyan-300">${[p.org, launchText(p)].filter(Boolean).join(' · ')}</p>
         <h4 class="text-sm font-bold leading-snug">${p.title}</h4>
         <p class="mt-0.5 line-clamp-2 text-xs leading-relaxed">${p.description}</p>
       </div>
@@ -359,57 +372,65 @@ function renderArchive() {
 /* =====================================================================
    EXPERIENCE, IMPACT, NOTES, TESTIMONIALS, MARQUEE
    ===================================================================== */
-function timelineItem(t) {
+function timelineItem(t, open) {
   const isRole = t.type === 'role';
   const dot = isRole
     ? `<span class="relative z-10 grid h-10 w-10 flex-none place-items-center rounded-xl border border-slate-300/80 bg-white text-cyan-700 shadow-sm dark:border-cyan-300/20 dark:bg-void-900 dark:text-cyan-300 sm:h-12 sm:w-12">${icon('briefcase', 'h-5 w-5')}</span>`
     : `<span class="relative z-10 grid h-10 w-10 flex-none place-items-center rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 text-white shadow-[0_0_24px_-4px_rgba(34,211,238,0.7)] sm:h-12 sm:w-12">${icon(t.icon || 'star', 'h-5 w-5')}</span>`;
 
   const bullets = t.bullets && t.bullets.length
-    ? `<ul class="mt-4 max-w-[72ch] space-y-2 text-sm leading-relaxed">${t.bullets.map((b) => `<li class="flex gap-2.5"><span class="mt-1 flex-none text-cyan-700 dark:text-cyan-300">${icon('check', 'h-3.5 w-3.5')}</span><span>${b}</span></li>`).join('')}</ul>`
+    ? `<ul class="mt-3 max-w-[72ch] space-y-2 text-[15px] leading-relaxed">${t.bullets.map((b) => `<li class="flex gap-2.5"><span class="mt-1 flex-none text-cyan-700 dark:text-cyan-300">${icon('check', 'h-3.5 w-3.5')}</span><span>${b}</span></li>`).join('')}</ul>`
     : '';
   const tags = t.tags ? `<div class="mt-4 flex flex-wrap gap-1.5">${t.tags.map(chip).join('')}</div>` : '';
   const sub = [t.location, t.status].filter(Boolean).join(' · ');
 
+  const body = sub || bullets || tags, card = isRole ? 'card card-hover spot' : 'rounded-2xl border border-dashed border-violet-600/40 bg-violet-50/90 dark:border-violet-300/30 dark:bg-[#0e0c1b]/90';
+  const head = `<span class="min-w-0 flex-1">
+          <span class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[13px] font-medium text-cyan-700 dark:text-cyan-300">${t.date}</span>
+            ${t.current ? '<span class="tl-badge border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Current</span>' : ''}
+            ${!isRole ? '<span class="tl-badge border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300">Milestone</span>' : ''}
+          </span>
+          <h3 class="mt-1.5 text-lg font-bold leading-snug tracking-tight sm:text-xl">${t.title}</h3>
+          <span class="mt-0.5 block text-sm font-medium text-slate-700 dark:text-slate-300">${t.org}</span>
+        </span>`;
   return `
     <li class="reveal relative flex gap-4 sm:gap-6" data-year="${(t.date.match(/\d{4}/) || [''])[0]}" data-title="${esc(t.title)}">
       ${dot}
-      <div class="${isRole ? 'card card-hover spot p-5 sm:p-6' : 'rounded-2xl border border-dashed border-violet-600/40 bg-violet-50/90 p-5 dark:border-violet-300/30 dark:bg-[#0e0c1b]/90 sm:p-6'} flex-1">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-cyan-700 dark:text-cyan-300">${t.date}</span>
-          ${t.current ? '<span class="rounded border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-700 dark:text-emerald-300">current</span>' : ''}
-          ${!isRole ? '<span class="rounded border border-violet-500/40 bg-violet-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-violet-700 dark:text-violet-300">milestone</span>' : ''}
-        </div>
-        <h3 class="mt-2 text-xl font-bold tracking-tight sm:text-2xl">${t.title}</h3>
-        <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">${t.org}</p>
-        ${sub ? `<p class="mt-0.5 text-xs">${sub}</p>` : ''}
-        ${bullets}
-        ${tags}
-      </div>
+      ${body ? `<details class="tl-card ${card}"${open ? ' open' : ''}>
+        <summary>${head}<span class="tl-plus" aria-hidden="true"></span></summary>
+        <div class="tl-body">${sub ? `<p class="text-sm">${sub}</p>` : ''}${bullets}${tags}</div>
+      </details>` : `<div class="tl-card ${card}"><div class="tl-plain">${head}</div></div>`}
     </li>`;
 }
 
 function renderTimeline() {
   const el = document.getElementById('timeline');
-  el.innerHTML = TIMELINE.map(timelineItem).join('');
+  const latest = TIMELINE.filter((t) => t.type === 'role').slice(0, innerWidth < 640 ? 1 : 2);
+  el.innerHTML = TIMELINE.map((t) => timelineItem(t, latest.includes(t))).join('');
   observeReveals(el);
+  const all = $('tl-all'), cards = [...el.querySelectorAll('details')], isAll = () => cards.every((d) => d.open);
+  const sync = () => { all.textContent = isAll() ? 'Close every entry' : 'Open every entry'; all.setAttribute('aria-expanded', String(isAll())); };
+  all.addEventListener('click', () => { const to = !isAll(); cards.forEach((d) => { d.open = to; }); sync(); });
+  cards.forEach((d) => d.addEventListener('toggle', sync));
 
   document.getElementById('training-list').innerHTML = TRAINING.map(([title, by]) => `
     <li class="flex gap-3">
       <span class="mt-0.5 flex-none text-cyan-700 dark:text-cyan-300">${icon('check', 'h-4 w-4')}</span>
-      <span><span class="block text-sm font-semibold leading-snug text-slate-900 dark:text-ink">${title}</span><span class="font-mono text-[11px]">${by}</span></span>
+      <span><span class="block text-sm font-semibold leading-snug text-slate-900 dark:text-ink">${title}</span><span class="font-mono text-xs">${by}</span></span>
     </li>`).join('');
 }
 
 function renderImpact() {
+  $('pulse-facts').innerHTML = PULSE_FACTS.map((m) => `<div><dt>${esc(m.label)}</dt><dd data-count="${m.value}" data-suffix="${esc(m.suffix || '')}">${m.value}${esc(m.suffix || '')}</dd></div>`).join('');
   if (!IMPACT.length) return;
   $('impact').classList.remove('hidden');
   $('impact-grid').innerHTML = IMPACT.map((m) => `<div><dt>${esc(m.label)}</dt><dd><span data-count="${m.value}" data-suffix="${esc(m.suffix || '')}">${m.value}${esc(m.suffix || '')}</span></dd><dd>${esc(m.note || '')}</dd></div>`).join('');
 }
 function renderNotes() {
   $('notes-grid').innerHTML = NOTES.map((n) => `
-    <a href="${n.href}" class="group reveal card card-hover spot flex min-h-[24rem] flex-col p-7">
-      <p class="font-mono text-[11px] text-cyan-700 dark:text-cyan-300">${n.date} · ${n.read} read</p>
+    <a href="${n.href}" class="group reveal card card-hover spot flex flex-col p-7">
+      <p class="font-mono text-xs text-cyan-700 dark:text-cyan-300">${n.date} · ${n.read} read</p>
       <h3 class="mt-4 text-2xl font-bold leading-tight tracking-tight group-hover:text-cyan-700 dark:group-hover:text-cyan-300">${n.title}</h3>
       <p class="mt-4 flex-1 text-base leading-relaxed">${n.summary}</p>
       <div class="mt-6 flex flex-wrap items-center gap-1.5">${n.tags.map(chip).join('')}</div>
@@ -425,7 +446,7 @@ function renderTestimonials() {
       <blockquote class="mt-2 flex-1 text-base leading-relaxed text-slate-700 dark:text-slate-300">${esc(t.quote)}</blockquote>
       <figcaption class="mt-6 border-t border-slate-200/70 pt-4 dark:border-cyan-300/10">
         <span class="block font-semibold text-slate-900 dark:text-ink">${esc(t.name)}</span>
-        <span class="font-mono text-[11px]">${esc(t.role)}</span>
+        <span class="font-mono text-xs">${esc(t.role)}</span>
       </figcaption>
     </figure>`).join('');
 }
@@ -457,7 +478,7 @@ const fmtDuration = (mo) => {
 const tipAttrs = (title, body) => `tabindex="0" data-tip-title="${esc(title)}" data-tip-body="${esc(body)}" aria-label="${esc(title + '. ' + body)}"`;
 const dataTable = (caption, head, rows) => `
   <details class="mt-6 border-t border-slate-200/70 pt-4 dark:border-cyan-300/10">
-    <summary class="cursor-pointer select-none font-mono text-[11px] uppercase tracking-wider text-slate-600 hover:text-cyan-700 dark:hover:text-cyan-300">view data table</summary>
+    <summary class="cursor-pointer select-none font-mono text-xs uppercase tracking-wider text-slate-600 hover:text-cyan-700 dark:hover:text-cyan-300">view data table</summary>
     <div class="mt-3 overflow-x-auto">
       <table class="w-full text-left text-xs">
         <caption class="sr-only">${caption}</caption>
@@ -481,7 +502,7 @@ function renderCareer() {
       <span class="absolute top-0 -left-[1px] h-1.5 w-[3px] bg-slate-400/40 dark:bg-cyan-400/30"></span>
     </span>`).join('');
   const axis = years.map((y, i) => `
-    <span class="axis absolute -translate-x-1/2 font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-400 ${i % 2 ? 'max-sm:hidden' : ''}" style="left:${pos(`${y}-01`)}%">${y}</span>`).join('');
+    <span class="axis absolute -translate-x-1/2 font-mono text-xs font-semibold text-slate-600 dark:text-slate-400 ${i % 2 ? 'max-sm:hidden' : ''}" style="left:${pos(`${y}-01`)}%">${y}</span>`).join('');
 
   const rows = CAREER.map((r, i) => {
     const end = r.end || now;
@@ -509,7 +530,7 @@ function renderCareer() {
       <div class="group grid items-center gap-x-4 gap-y-1.5 py-1 px-2 -mx-2 rounded-lg transition-colors hover:bg-cyan-500/[0.04] sm:grid-cols-[210px_1fr]">
         <div class="min-w-0 leading-tight">
           <span class="block truncate text-[13px] font-semibold text-slate-900 transition-colors group-hover:text-cyan-600 dark:text-ink dark:group-hover:text-cyan-300">${esc(r.label)}</span>
-          <span class="block truncate font-mono text-[10.5px] text-slate-600 dark:text-slate-400">${esc(r.org)}</span>
+          <span class="block truncate font-mono text-xs text-slate-600 dark:text-slate-400">${esc(r.org)}</span>
         </div>
         <div class="relative h-7 flex items-center">
           <!-- Track guide -->
@@ -519,7 +540,7 @@ function renderCareer() {
             ${extraInside}
           </span>
           ${r.note ? `
-            <span class="fade pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-mono text-[10px] font-semibold text-violet-600 dark:text-violet-300 bg-violet-500/10 dark:bg-violet-950/60 border border-violet-500/30 px-2 py-0.5 rounded-full shadow-sm max-sm:hidden" style="left:calc(${left + width}% + 8px); --d:${800 + i * 120}ms">
+            <span class="fade pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-mono text-xs font-semibold text-violet-600 dark:text-violet-300 bg-violet-500/10 dark:bg-violet-950/60 border border-violet-500/30 px-2 py-0.5 rounded-full shadow-sm max-sm:hidden" style="left:calc(${left + width}% + 8px); --d:${800 + i * 120}ms">
               ✦ ${esc(r.note)}
             </span>` : ''}
         </div>
@@ -538,12 +559,12 @@ function renderCareer() {
         ${gridLines}
         <!-- NOW marker line -->
         <span class="absolute inset-y-0 w-px bg-cyan-400 dark:bg-cyan-300" style="left:${pos(now)}%; box-shadow: 0 0 12px rgb(34 211 238 / 1)"></span>
-        <span class="absolute -top-6 -translate-x-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider bg-cyan-500/15 border border-cyan-400/40 text-cyan-700 dark:text-cyan-300 shadow-[0_0_10px_rgba(34,211,238,0.4)]" style="left:${pos(now)}%">
+        <span class="absolute -top-6 -translate-x-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-cyan-500/15 border border-cyan-400/40 text-cyan-700 dark:text-cyan-300 shadow-[0_0_10px_rgba(34,211,238,0.4)]" style="left:${pos(now)}%">
           <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse"></span> now
         </span>
         <!-- Interactive timeline scrubber line (follows mouse) -->
         <div id="career-scrubber" class="hidden absolute inset-y-0 w-px bg-white/40 dark:bg-cyan-300/60 pointer-events-none z-20">
-          <span id="career-scrubber-badge" class="absolute -top-6 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded font-mono text-[9.5px] font-bold bg-slate-900 text-cyan-300 border border-cyan-400/50 shadow-md"></span>
+          <span id="career-scrubber-badge" class="absolute -top-6 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded font-mono text-xs font-bold bg-slate-900 text-cyan-300 border border-cyan-400/50 shadow-md"></span>
         </div>
       </div>
       <div class="relative space-y-2">
@@ -551,7 +572,7 @@ function renderCareer() {
         <div class="grid items-center gap-x-4 gap-y-1.5 border-t border-dashed pt-4 sm:grid-cols-[210px_1fr]" style="border-color:var(--baseline)">
           <div class="flex items-center gap-2">
             <span class="h-2 w-2 rotate-45 bg-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.8)]"></span>
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Milestones</span>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Milestones</span>
           </div>
           <div class="relative h-6">${ms}</div>
         </div>
@@ -597,7 +618,7 @@ function renderHours() {
 
   const grid = ticks.map((t) => `
     <div class="absolute inset-x-0 flex items-center pointer-events-none" style="bottom:${(t / max) * 100}%">
-      <span class="axis w-10 -translate-y-1/2 pr-2.5 text-right font-mono text-[11px] font-medium" style="font-variant-numeric: tabular-nums">${t}</span>
+      <span class="axis w-10 -translate-y-1/2 pr-2.5 text-right font-mono text-xs font-medium" style="font-variant-numeric: tabular-nums">${t}</span>
       <span class="h-px flex-1 -translate-y-1/2 ${t === 0 ? 'bg-slate-400/40 dark:bg-white/20' : 'border-b border-dashed border-slate-300/50 dark:border-white/[0.07]'}"></span>
     </div>`).join('');
 
@@ -623,7 +644,7 @@ function renderHours() {
         <!-- Floating Metric Badge Pill -->
         <div class="fade absolute flex flex-col items-center z-10 pointer-events-none transition-transform duration-200 group-hover:-translate-y-1" style="bottom:calc(${h}% + 8px); --d:${400 + i * 120}ms;">
           ${d.note ? `
-            <span class="inline-flex items-center gap-1 mb-1 px-2 py-0.5 rounded-full font-mono text-[9.5px] font-semibold whitespace-nowrap shadow-sm ${
+            <span class="inline-flex items-center gap-1 mb-1 px-2 py-0.5 rounded-full font-mono text-xs font-semibold whitespace-nowrap shadow-sm ${
               isCert
                 ? 'bg-violet-500/15 border border-violet-500/30 text-violet-700 dark:text-violet-300'
                 : 'bg-cyan-500/15 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300'
@@ -632,7 +653,7 @@ function renderHours() {
               ${esc(d.note)}
             </span>` : ''}
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-xs font-bold bg-white/95 dark:bg-void-900 border border-slate-200 dark:border-cyan-400/40 text-slate-900 dark:text-cyan-300 shadow-md tabular-nums">
-            ${d.hours} <span class="ml-1 text-[9px] font-normal text-slate-600 dark:text-cyan-400/70">HRS</span>
+            ${d.hours} <span class="ml-1 text-xs font-normal text-slate-600 dark:text-cyan-400/70">HRS</span>
           </span>
         </div>
 
@@ -667,7 +688,7 @@ function renderConstellation() {
   if (!graph) return;
   const norm = (t) => (TECH_ALIASES[t] || t.replace(/\s+\d+(\.\d+)?$/, '')).replace(/^Socialite.*/, 'Socialite').trim();
   const SKIP = new Set(['Requirements Analysis', 'Procurement', 'UAT', 'Deployment', 'Responsive Web App', 'Web Design', 'Single Sign-On', 'QR Code', 'QR Code Verification', 'SQLite']);
-  const projects = PROJECTS.filter((p) => p.cat !== 'eng');
+  const projects = SYSTEMS.filter((p) => p.cat !== 'eng');
   const counts = new Map();
   projects.forEach((p) => new Set(p.tech.map(norm)).forEach((t) => { if (!SKIP.has(t)) counts.set(t, (counts.get(t) || 0) + 1); }));
   const techs = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([t]) => t);
@@ -716,7 +737,7 @@ function renderTech() {
   const normalize = (t) => t.replace(/\s+\d+(\.\d+)?$/, '').replace(/^Socialite.*/, 'Socialite').trim();
   const SKIP = new Set(['Requirements Analysis', 'Procurement', 'UAT', 'Deployment', 'Responsive Web App', 'Web Design']);
   const counts = new Map();
-  PROJECTS.forEach((p) => new Set(p.tech.map(normalize)).forEach((t) => { if (!SKIP.has(t)) counts.set(t, (counts.get(t) || 0) + 1); }));
+  SYSTEMS.forEach((p) => new Set(p.tech.map(normalize)).forEach((t) => { if (!SKIP.has(t)) counts.set(t, (counts.get(t) || 0) + 1); }));
   const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
   const max = top[0][1];
 
@@ -785,7 +806,7 @@ function renderTech() {
         <div class="relative h-4 rounded-full bg-slate-200/60 dark:bg-white/[0.04] p-0.5 border border-slate-300/40 dark:border-white/[0.05] overflow-hidden">
           <span class="hit mark-hover grow-x absolute inset-y-0.5 left-0.5 rounded-full transition-all duration-200 group-hover:brightness-110" 
                 style="width:calc(${pct}% - 4px); background:${brand.gradient}; box-shadow:${brand.glow}; --d:${i * 90}ms;" 
-                ${tipAttrs(name, `Used in ${n} of ${PROJECTS.length} projects (${Math.round((n / PROJECTS.length) * 100)}%)`)}>
+                ${tipAttrs(name, `Used in ${n} of ${SYSTEMS.length} projects (${Math.round((n / SYSTEMS.length) * 100)}%)`)}>
             <!-- Inner light sheen -->
             <span class="absolute inset-0 bg-gradient-to-b from-white/25 to-transparent pointer-events-none rounded-full"></span>
           </span>
@@ -804,7 +825,7 @@ function renderTech() {
 }
 
 function renderMix() {
-  const parts = DISCIPLINES.map((d) => ({ ...d, n: PROJECTS.filter((p) => p.cat === d.key).length }));
+  const parts = DISCIPLINES.map((d) => ({ ...d, n: SYSTEMS.filter((p) => p.cat === d.key).length }));
   const total = parts.reduce((s, p) => s + p.n, 0);
   document.getElementById('mix-total').textContent = total;
 
@@ -829,7 +850,7 @@ function renderMix() {
            style="flex:${p.n} 1 0%; background:${grad}; box-shadow:${glow}; --d:${i * 160}ms;" 
            ${tipAttrs(p.label, `${p.n} of ${total} projects · ${pct}%`)}>
         <span class="font-display text-xl sm:text-2xl font-black drop-shadow-sm leading-none">${p.n}</span>
-        <span class="mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white/90 bg-black/20 px-1.5 py-0.5 rounded-full whitespace-nowrap">${pct}%</span>
+        <span class="mt-1 font-mono text-xs font-bold uppercase tracking-wider text-white/90 bg-black/20 px-1.5 py-0.5 rounded-full whitespace-nowrap">${pct}%</span>
       </div>`;
   }).join('');
 
@@ -850,7 +871,7 @@ function renderMix() {
             </div>
             <div class="flex items-center gap-1.5 font-mono text-xs">
               <span class="font-bold text-slate-900 dark:text-ink">${p.n}</span>
-              <span class="text-[10px] text-slate-600">(${pct}%)</span>
+              <span class="text-xs text-slate-600">(${pct}%)</span>
             </div>
           </div>`;
       }).join('')}
@@ -877,14 +898,14 @@ function renderMix() {
 function renderSystems() {
   let k = 0;
   document.getElementById('systems-chart').innerHTML = SYSTEM_ERAS.map((e, ei) => {
-    const isLatest = ei === SYSTEM_ERAS.length - 1;
+    const last = ei === SYSTEM_ERAS.length - 1, isLatest = ei > 0;
     return `
-      <div class="relative">
+      <div class="relative min-w-0">
         <div class="flex items-baseline gap-3">
           <span class="font-display text-5xl font-bold ${isLatest ? 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-indigo-600 dark:from-cyan-300 dark:to-indigo-300' : 'text-slate-900 dark:text-ink'}" data-count="${e.systems.length}">${e.systems.length}</span>
           <div class="leading-tight">
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider ${isLatest ? 'text-cyan-700 dark:text-cyan-300' : 'text-slate-600 dark:text-slate-400'}">
-              ${isLatest ? '<span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping"></span>' : ''}
+              ${last ? '<span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping"></span>' : ''}
               ${esc(e.era)}
             </span>
             <span class="block text-xs font-sans text-slate-600 dark:text-slate-400">${esc(e.role)}</span>
@@ -902,12 +923,12 @@ function renderSystems() {
                     ? 'bg-gradient-to-tr from-cyan-400 to-white shadow-[0_0_12px_rgba(34,211,238,0.9),0_0_0_2px_rgba(11,16,32,0.8)]'
                     : 'bg-slate-400 dark:bg-slate-500 border-2 border-white dark:border-void-950'
                 }"></span>
-                <div class="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/70 px-3.5 py-2.5 font-mono text-xs font-semibold text-slate-800 transition-all duration-200 hover:border-cyan-500/50 hover:bg-white hover:shadow-md dark:border-white/5 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:border-cyan-300/40 dark:hover:bg-white/[0.06]">
+                <div class="flex items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-slate-200/80 bg-white/70 px-3 py-2.5 font-mono text-xs font-semibold text-slate-800 transition-all duration-200 hover:border-cyan-500/50 hover:bg-white hover:shadow-md dark:border-white/5 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:border-cyan-300/40 dark:hover:bg-white/[0.06]">
                   <span class="flex items-center gap-2">
                     <span class="text-cyan-700 dark:text-cyan-400 opacity-70">#</span>
                     <span>${esc(s)}</span>
                   </span>
-                  <span class="text-[10px] font-normal uppercase tracking-wider text-slate-600 dark:text-slate-400">Deployed</span>
+                  <span class="text-xs font-normal uppercase tracking-wider text-slate-600 dark:text-slate-400">${isLive(e) ? 'Deployed' : 'Upcoming'}</span>
                 </div>
               </li>`).join('')}
           </ul>
@@ -984,11 +1005,13 @@ function lightText() {
 }
 
 const pageFx = { nav: document.querySelector('#site-header > nav'), bar: $('progress'), top: $('to-top'), wrap: $('tl-wrap'), fill: $('tl-fill'), meter: $('tl-meter'), year: $('tl-year'), now: $('tl-now'), bench: document.querySelector('.bench-tilt'), show: $('showcase') };
+let lastY = scrollY, goingUp = false;
 function onScroll() {
+  if (Math.abs(scrollY - lastY) > 6) { goingUp = scrollY < lastY; lastY = scrollY; }
   const max = root.scrollHeight - innerHeight, f = pageFx;
   f.bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   f.nav.classList.toggle('nav-scrolled', scrollY > 20);
-  const sr = f.show.getBoundingClientRect(), show = scrollY > innerHeight && !(sr.top < innerHeight * 0.4 && sr.bottom > innerHeight * 0.8); // the showcase has its own arrows in that corner
+  const sr = f.show.getBoundingClientRect(), show = scrollY > innerHeight && (goingUp || scrollY > max - 40) && !(sr.top < innerHeight * 0.4 && sr.bottom > innerHeight * 0.8); // the showcase has its own arrows in that corner
   f.top.classList.toggle('opacity-0', !show); f.top.classList.toggle('translate-y-4', !show); f.top.classList.toggle('pointer-events-none', !show);
   if (motionOn()) lightText();
   // Timeline: fill the line, and show the year of the entry being read
@@ -1241,7 +1264,7 @@ function runBoot() {
   const h1 = document.querySelector('.hero-title'), go = () => { h1.classList.add('play'); if (window.Scene) Scene.start(); };
   if (!root.classList.contains('is-booting')) return go();
   const boot = $('boot'), log = $('boot-log'), bar = $('boot-bar');
-  const lines = ['> booting raychard.os v2026.12', '> loading modules ........ laravel react mysql node', `> mounting /projects ..... ${PROJECTS.filter((p) => p.cat !== 'eng').length} found, ${PROJECTS.filter((p) => p.cat === 'eng').length} archived`, '> verifying credentials .. cpms casm cpsca  ok', '> establishing network ... 7,641 islands  ok', '> ready. welcome.'];
+  const lines = ['> booting raychard.os v2026.12', '> loading modules ........ laravel react mysql node', `> mounting /projects ..... ${SYSTEMS.filter((p) => p.cat !== 'eng').length} found, ${PROJECTS.filter((p) => p.cat === 'eng').length} archived`, '> verifying credentials .. cpms casm cpsca  ok', '> establishing network ... 7,641 islands  ok', '> ready. welcome.'];
   const events = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
   let i = 0, done = false;
   const finish = () => {
@@ -1278,7 +1301,7 @@ function setupScrollSpy() {
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
-      const id = e.target.id === 'cta' ? '#contact' : '#' + e.target.id;
+      const id = '#' + ({ cta: 'contact', insights: links.some((l) => l.closest('#mobile-menu')?.offsetParent) ? 'insights' : 'experience' }[e.target.id] || e.target.id);
       links.forEach((l) => {
         const active = l.getAttribute('href') === id;
         l.classList.toggle('is-active', active);
@@ -1289,7 +1312,7 @@ function setupScrollSpy() {
   ['home', 'about', 'insights', 'stack', 'projects', 'experience', 'notes', 'contact', 'cta'].forEach((id) => spy.observe(document.getElementById(id)));
 }
 function setupTheme() {
-  const btn = $('theme-toggle'), sync = () => { const dark = root.classList.contains('dark'); btn.setAttribute('aria-pressed', String(dark)); if (window.Scene) Scene.setTheme(dark); };
+  const btn = $('theme-toggle'), sync = () => { const dark = root.classList.contains('dark'); btn.setAttribute('aria-pressed', String(dark)); document.querySelector('meta[name=theme-color]').content = dark ? '#07090e' : '#f4f7fb'; if (window.Scene) Scene.setTheme(dark); };
   sync();
   btn.addEventListener('click', () => { root.classList.toggle('dark'); try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {} sync(); });
 }
@@ -1361,35 +1384,28 @@ function setupLanguage() {
 }
 
 /* =====================================================================
-   LENS: "View as"
+   LENS: "View as", from search and the terminal
    ===================================================================== */
 function setupPersonaLens() {
-  const buttons = document.querySelectorAll('.lens-btn');
-  const statusEl = document.getElementById('lens-status');
-  if (!buttons.length) return;
 
   const LENSES = {
     all: {
       name: "All-Rounder",
-      desc: "Viewing full-profile perspective",
       role: "Information System Analyst II",
       toast: "Viewing the full profile"
     },
     dev: {
       name: "Full-Stack Developer",
-      desc: "Focusing on Laravel 12, React, MySQL & APIs",
       role: "Full-Stack Developer · Laravel × React",
       toast: "Viewing as: full-stack developer. Web projects first."
     },
     sec: {
       name: "Systems & Security",
-      desc: "Focusing on digital signatures, firewalls & infrastructure",
       role: "Systems & Security Engineer",
       toast: "Viewing as: systems and security. Government systems first."
     },
     pm: {
       name: "Project Manager",
-      desc: "Focusing on Agile Scrum, CPMS, CASM & WFP/PPMP",
       role: "Certified Agile Scrum Master · CPMS · CASM",
       toast: "Viewing as: project manager. Government systems first."
     }
@@ -1397,12 +1413,6 @@ function setupPersonaLens() {
 
   window.setLens = function(lensId) {
     const lens = LENSES[lensId] || LENSES.all;
-    buttons.forEach((btn) => {
-      const active = btn.dataset.lens === lensId;
-      btn.setAttribute('aria-pressed', String(active));
-    });
-
-    if (statusEl) statusEl.textContent = lens.desc;
     document.documentElement.dataset.portfolioLens = lensId;
 
     const typer = document.getElementById('typer');
@@ -1414,9 +1424,6 @@ function setupPersonaLens() {
     toast(lens.toast);
   };
 
-  buttons.forEach((b) => {
-    b.addEventListener('click', () => window.setLens(b.dataset.lens));
-  });
 }
 
 /* =====================================================================
@@ -1426,7 +1433,7 @@ function showBench(id) {
   document.querySelectorAll('.bench-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.bench === id)));
   document.querySelectorAll('.bench-pane').forEach((p) => p.classList.toggle('hidden', p.id !== `bench-${id}`));
 }
-function openBench(id) { showBench(id); $('workbench').scrollIntoView(); }
+function openBench(id) { showBench(id); $(id === 'v2' ? 'bench-tabs' : 'workbench').scrollIntoView(); }
 function setupWorkbench() {
   document.querySelectorAll('.bench-tab').forEach((b) => b.addEventListener('click', () => showBench(b.dataset.bench)));
   document.querySelectorAll('.diff-tab-btn').forEach((b) => b.addEventListener('click', () => {
@@ -1437,7 +1444,9 @@ function setupWorkbench() {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], tabs = [...list.querySelectorAll('[role="tab"]')], i = tabs.indexOf(document.activeElement);
     if (d && i >= 0) { e.preventDefault(); const t = tabs[(i + d + tabs.length) % tabs.length]; t.focus(); t.click(); }
   }));
-  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#monitoring-sandbox"]')) { e.preventDefault(); openBench('dashboard'); } });
+  const LINKS = { '#monitoring-sandbox': 'dashboard', '#pulse-v2': 'v2' };
+  document.addEventListener('click', (e) => { const id = LINKS[e.target.closest('a[href^="#"]')?.getAttribute('href')]; if (id) { e.preventDefault(); openBench(id); } });
+  if (location.hash === '#pulse-v2') { showBench('v2'); addEventListener('load', () => openBench('v2')); }
 }
 
 /* =====================================================================
@@ -1454,7 +1463,7 @@ function setupTelemetry() {
     const m = measurePage();
     $('tel-paint').textContent = `${m.paint} ms`; $('tel-load').textContent = `${m.load} ms`; $('tel-fps').textContent = m.fps ? `${m.fps} fps` : 'resting'; $('tel-particles').textContent = m.particles.toLocaleString();
     $('tel-requests').textContent = m.files.length; $('tel-size').textContent = `${m.kb} KB`; $('tel-dom').textContent = m.dom.toLocaleString();
-    $('tel-trace-list').innerHTML = m.files.map((f) => `<div class="flex justify-between gap-3 rounded border border-white/5 bg-white/[0.02] px-2.5 py-1.5"><span class="truncate text-slate-200">${esc(f.name)}</span><span class="flex-none tabular-nums text-slate-400">${f.size ? `${(f.size / 1024).toFixed(1)} KB` : 'cached'} · <b class="font-semibold text-cyan-300">${f.ms.toFixed(0)} ms</b></span></div>`).join('');
+    $('tel-trace-list').innerHTML = m.files.map((f) => `<div class="flex justify-between gap-3 rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-white/5 dark:bg-white/[0.02]"><span class="truncate text-slate-800 dark:text-slate-200">${esc(f.name)}</span><span class="flex-none tabular-nums text-slate-600 dark:text-slate-400">${f.size ? `${(f.size / 1024).toFixed(1)} KB` : 'cached'} · <b class="font-semibold text-cyan-800 dark:text-cyan-300">${f.ms.toFixed(0)} ms</b></span></div>`).join('');
     try { const t = performance.now(); await fetch(`./robots.txt?t=${Date.now()}`, { cache: 'no-store' }); $('tel-ping').textContent = `${Math.round(performance.now() - t)} ms`; } catch (e) { $('tel-ping').textContent = 'offline'; }
   };
   window.openTelemetry = () => { Dialog.open(dlg); fill(); };
@@ -1543,6 +1552,12 @@ function setupContactForm() {
   });
 }
 
+// On phones the long lists start short
+function setupMore() {
+  const more = (btn, box, label) => $(btn).addEventListener('click', () => { const on = $(box).classList.toggle('is-all'); $(btn).textContent = on ? 'Show fewer' : label; $(btn).setAttribute('aria-expanded', String(on)); });
+  more('more-charts-btn', 'more-charts', 'Show more charts'); more('training-all', 'training-list', 'Show all training');
+}
+
 /* =====================================================================
    SEARCH (Ctrl+K)
    ===================================================================== */
@@ -1551,8 +1566,8 @@ function setupSearch() {
   const go = (id) => () => $(id).scrollIntoView(), open = (href, tab) => () => (tab ? window.open(href, '_blank', 'noopener') : (location.href = href));
   const ITEMS = [
     ...[['Home', 'The 3D map', 'home'], ['About', 'Who I am and why this work', 'about'], ['Insights', 'Career, training and projects as charts', 'insights'], ['Stack', 'Front-end, back-end, databases, tools', 'stack'], ['Projects', 'Featured systems', 'projects'], ['All projects', 'Search and filter the full list', 'all-projects'], ['Experience', 'Roles and milestones', 'experience'], ['Notes', 'Technical write-ups', 'notes'], ['Contact', 'Send a message', 'contact']].map(([t, s, id]) => ['Go to', t, s, go(id)]),
-    ...PROJECTS.filter((p) => p.cat !== 'eng').map((p) => ['Projects', p.acronym ? `${p.acronym}: ${p.title}` : p.title, [p.role || p.org, p.tech.slice(0, 3).join(', ')].join(' · '), () => { renderProjects('all', ''); $('project-search').value = ''; const row = [...document.querySelectorAll('.index-row')].find((r) => r.querySelector('h4').textContent.includes(p.title)); if (row) { row.open = true; row.scrollIntoView({ block: 'center' }); } }]),
-    ['NCIP-PULSE demo', 'Dashboard', 'Use it with simulated data', () => openBench('dashboard')], ['NCIP-PULSE demo', 'Before and after', 'What it changed', () => openBench('before')], ['NCIP-PULSE demo', 'API explorer', 'Send a request, read the JSON', () => openBench('api')],
+    ...PROJECTS.filter((p) => p.cat !== 'eng').map((p) => ['Projects', p.acronym && !p.title.includes(p.acronym) ? `${p.acronym}: ${p.title}` : p.title, [p.role || p.org, p.tech.slice(0, 3).join(', ')].join(' · '), () => { if (p.featured) return window.showProject(p); renderProjects('all', ''); $('project-search').value = ''; const row = [...document.querySelectorAll('.index-row')].find((r) => r.querySelector('h4').textContent.includes(p.title)); if (row) { row.open = true; row.scrollIntoView({ block: 'center' }); } }]),
+    ['NCIP-PULSE demo', 'Dashboard', 'Use it with simulated data', () => openBench('dashboard')], ['NCIP-PULSE demo', 'New in version 2', 'Inside and outside checks, defacement, 2027', () => openBench('v2')], ['NCIP-PULSE demo', 'Before and after', 'What it changed', () => openBench('before')], ['NCIP-PULSE demo', 'API explorer', 'Send a request, read the JSON', () => openBench('api')],
     ['Read', 'Case study: PDMIS', 'Project planning, approvals and signing', open('./case-studies/pdmis.html')], ...NOTES.map((n) => ['Read', n.title, `${n.date} · ${n.read}`, open(n.href)]),
     ...[['Full-Stack Developer', 'dev'], ['Systems and Security', 'sec'], ['Project Manager', 'pm'], ['Everything', 'all']].map(([t, id]) => ['View as', t, 'Changes the role line and project filter', () => window.setLens(id)]),
     ['Actions', 'Download resume', 'PDF', () => { const a = document.createElement('a'); a.href = './assets/resume/Raychard-Atienza-Resume.pdf'; a.download = ''; a.click(); toast('Resume download started'); }],
@@ -1564,7 +1579,7 @@ function setupSearch() {
   const run = (i) => { const it = list[i]; if (!it) return; Dialog.close(dlg); setTimeout(it[3], 20); };
   const draw = () => {
     let group = '';
-    out.innerHTML = list.map((it, i) => `${it[0] !== group ? `<p class="px-3 pb-1 pt-3 font-mono text-[10.5px] uppercase tracking-wider text-slate-600">${(group = it[0])}</p>` : ''}<div class="cmd-item cursor-pointer rounded-xl border border-transparent px-3 py-2 ${i === sel ? 'is-selected' : ''}" role="option" id="cmd-${i}" aria-selected="${i === sel}" data-i="${i}"><p class="text-sm font-semibold text-slate-900 dark:text-ink">${esc(it[1])}</p>${it[2] ? `<p class="text-xs text-slate-600 dark:text-slate-400">${esc(it[2])}</p>` : ''}</div>`).join('') || '<p class="p-8 text-center text-sm">Nothing matches. Try a tool, a project or a section name.</p>';
+    out.innerHTML = list.map((it, i) => `${it[0] !== group ? `<p class="px-3 pb-1 pt-3 font-mono text-xs uppercase tracking-wider text-slate-600">${(group = it[0])}</p>` : ''}<div class="cmd-item cursor-pointer rounded-xl border border-transparent px-3 py-2 ${i === sel ? 'is-selected' : ''}" role="option" id="cmd-${i}" aria-selected="${i === sel}" data-i="${i}"><p class="text-sm font-semibold text-slate-900 dark:text-ink">${esc(it[1])}</p>${it[2] ? `<p class="text-xs text-slate-600 dark:text-slate-400">${esc(it[2])}</p>` : ''}</div>`).join('') || '<p class="p-8 text-center text-sm">Nothing matches. Try a tool, a project or a section name.</p>';
     input.setAttribute('aria-activedescendant', list.length ? `cmd-${sel}` : '');
     const on = out.querySelector('.is-selected'); if (on) on.scrollIntoView({ block: 'nearest' });
   };
@@ -1572,6 +1587,7 @@ function setupSearch() {
   input.addEventListener('input', () => { const q = input.value.toLowerCase().trim().split(/\s+/); list = ITEMS.filter((it) => q.every((w) => `${it[0]} ${it[1]} ${it[2]}`.toLowerCase().includes(w))); sel = 0; draw(); });
   input.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && list.length) { e.preventDefault(); sel = (sel + d + list.length) % list.length; draw(); } else if (e.key === 'Enter') { e.preventDefault(); run(sel); } });
   out.addEventListener('click', (e) => { const it = e.target.closest('.cmd-item'); if (it) run(Number(it.dataset.i)); });
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) $('cmd-key').textContent = '⌘';
   $('cmd-btn').addEventListener('click', show);
   document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); Dialog.current === dlg ? Dialog.close(dlg) : show(); } });
 }
@@ -1754,6 +1770,7 @@ setupSpotlight();
 setupWorkbench();
 setupTelemetry();
 setupVcard();
+setupMore();
 setupPersonaLens();
 setupSearch();
 setupTerminal();

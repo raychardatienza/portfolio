@@ -8,6 +8,7 @@
      helix   two strands for the career timeline
      dust    a quiet field behind the project work
    Sections opt in with data-scene="hero|dive|wave|layers|dust|helix|contact|finale".
+   Text blocks marked data-quiet keep the particles behind them faint, so words stay readable.
 
    Motion modes: full (default), calm (default when the system asks for reduced
    motion: no camera flights, only twinkle and data pulses) and off (still image).
@@ -138,6 +139,7 @@
   uniform mat4 uView, uProj; uniform vec4 uAmtF, uAmtT;   // map, wave, layers, helix
   uniform vec3 uMouse; uniform vec2 uShift, uHome;
   uniform float uTime, uMix, uIntro, uPx, uFocus, uAper, uAlpha, uDpr, uDark, uSpin;
+  uniform vec4 uQuiet[6]; uniform vec2 uRes; uniform float uHush;   // text boxes in pixels: centre, half size
   out vec4 vCol; out float vSoft;
   const float PI = 3.14159265;
   void main() {
@@ -170,7 +172,7 @@
     p.y += lift * (.22 + h * .35) * (1. - step(1.5, kind)); glow += lift * 1.1;
 
     // colour and size by role
-    vec3 col; float size, al;
+    vec3 col; float size, al, pulse = 0.;
     if (kind < .5) {
       col = mix(vec3(.03, .33, .45), vec3(.10, .80, .93), smoothstep(.0, .42, h));
       col = mix(col, vec3(.78, .97, 1.), smoothstep(.42, .95, h));
@@ -181,7 +183,7 @@
       col = mix(vec3(.10, .26, .50), vec3(.24, .30, .72), r); size = .026; al = .62 * h;
     } else if (kind < 2.5) {
       float pos = fract(uTime * (.16 + fract(aArc.y) * .07) + aArc.y * .37) * 1.35;
-      float tail = pos - aArc.x, pulse = step(0., tail) * exp(-tail * 13.);
+      float tail = pos - aArc.x; pulse = step(0., tail) * exp(-tail * 13.);
       col = mix(vec3(.13, .72, .90), vec3(.62, .50, 1.), aArc.x); col = mix(col, vec3(1.), pulse);
       size = .028 + pulse * .07; al = (.42 + pulse) * amt.x;
       al *= smoothstep(.45, .95, uIntro);
@@ -199,7 +201,13 @@
     size = mix(size, .030 + r * r * .035, other); al = mix(al * mix(1., k, amt.x), .30 + r * .5, other);
 
     col = mix(col, vec3(1.), clamp(glow * .35, 0., .6)); al *= 1. + glow; size *= 1. + glow * .4;
-    if (uDark < .5) { col = mix(col * mix(vec3(.42, .52, .62), vec3(.80, .62, .74), amt.z), vec3(.02, .30, .40), .25 - amt.z * .18); if (kind > 3.5) col = vec3(.90, .20, .13); al *= 1.15; }
+    if (uDark < .5) { // ink on paper: deep teal land, pale sea, coral data pulses
+      vec3 L = kind < .5 ? (r > .93 ? vec3(.42, .30, .92) : mix(vec3(.05, .64, .75), vec3(.02, .25, .42), smoothstep(.02, .5, h))) : kind < 1.5 ? mix(vec3(.42, .60, .76), vec3(.50, .50, .84), r)
+        : kind < 2.5 ? mix(mix(vec3(.08, .60, .74), vec3(.46, .34, .92), aArc.x), vec3(.95, .25, .16), clamp(pulse * 1.3, 0., 1.)) : kind < 3.5 ? vec3(.02, .25, .42) : vec3(.93, .22, .14);
+      L = mix(L, mix(vec3(.06, .58, .74), vec3(.44, .32, .90), r * r), 1. - amt.x);
+      L = mix(L, lc * vec3(.82, .72, .86), amt.z); L = mix(L, mix(vec3(.03, .56, .72), vec3(.44, .28, .90), smoothstep(-7., 7., p.y)), amt.w);
+      col = mix(L, col, .12); al *= 1.12; size *= 1. + .12 * amt.x;
+    }
 
     vec4 mv = uView * vec4(p, 1.); float depth = -mv.z;
     gl_Position = uProj * mv; gl_Position.xy += uShift * gl_Position.w;
@@ -208,6 +216,9 @@
     gl_PointSize = min(full, 46. * uDpr);
     vSoft = clamp(coc / full, 0., 1.);
     al *= smoothstep(.6, 2.2, depth);
+    vec2 sp = (gl_Position.xy / gl_Position.w * .5 + .5) * uRes; float q = 1.;
+    for (int i = 0; i < 6; i++) { vec2 e = abs(sp - uQuiet[i].xy) - uQuiet[i].zw; q = min(q, smoothstep(-8., 72., (length(max(e, 0.)) + min(max(e.x, e.y), 0.)) / uDpr)); }
+    al *= mix(uHush, 1., q);
     vCol = vec4(col, clamp(al * uAlpha, 0., 1.));
   }`;
   const FS = `#version 300 es
@@ -243,9 +254,9 @@
     dust:    { shape: 'dust',   eye: [0, 1, 15],         look: [0, 0, 0],        shift: [0, 0],        alpha: 0.28, aper: 0.8 },
     helix:   { shape: 'helix',  eye: [0, 0, 13],         look: [0, 0, 0],        shift: [-0.66, 0],    alpha: 0.4,  aper: 0.7 },
     contact: { shape: 'wave',   eye: [2, 3.2, 12],       look: [0, -0.4, -4],    shift: [0, -0.4],     alpha: 0.32, aper: 0.9 },
-    finale:  { shape: 'map',    eye: [4.6, 8.6, 15.2],   look: [0, 0.2, 0],      shift: [0, 0.2],      alpha: 0.95, aper: 0.7 },
+    finale:  { shape: 'map',    eye: [4.8, 13.4, 22.4],  look: [0, 0.2, 0],      shift: [0, 0.46],      alpha: 0.95, aper: 0.7 },
   };
-  const narrow = { hero: { shift: [0.12, -0.04], alpha: 0.4, eye: [-3.4, 19, 17.6] }, dive: { shift: [-0.1, 0.42], alpha: 0.75 }, layers: { shift: [0.1, 0.1], alpha: 0.3 }, helix: { shift: [0.4, 0], alpha: 0.16 }, wave: { alpha: 0.3 }, contact: { alpha: 0.28 }, finale: { alpha: 0.6, eye: [5.4, 8.4, 19] } };
+  const narrow = { hero: { shift: [0.02, 0.5], alpha: 1, eye: [-3.6, 32, 25], aper: 0.25 }, dive: { shift: [-0.1, 0.42], alpha: 0.85 }, layers: { shift: [0.1, 0.1], alpha: 0.3 }, helix: { shift: [0.55, 0], alpha: 0.22 }, wave: { alpha: 0.3 }, contact: { alpha: 0.28 }, finale: { shift: [0, 0.42], alpha: 0.9, eye: [5.4, 11, 24] } };
 
   /* ---------- state ---------- */
   let W = 1, H = 1, dpr = 1, quality = 1, small = false, anchors = [], pos = 0, target = 0, dark = true;
@@ -257,6 +268,26 @@
   const mix3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
   const keyOf = (name) => (small && narrow[name] ? { ...KEY[name], ...narrow[name] } : KEY[name]);
 
+  const quiet = new Float32Array(24); let blocks = [];
+  function textBox(el) { // union of the text lines, not of the full-width blocks around them
+    const r = document.createRange(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const add = (b) => { if (b.width && b.height) { x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom); } };
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) if (walk.currentNode.data.trim()) { r.selectNodeContents(walk.currentNode); add(r.getBoundingClientRect()); }
+    return x1 < x0 ? null : [x0, y0, x1, y1];
+  }
+  function measureQuiet() {
+    blocks = [...document.querySelectorAll('[data-quiet]')].map((el) => { const b = textBox(el), e = el.getBoundingClientRect(); return b && { el, dx: b[0] - e.left, dy: b[1] - e.top, w: b[2] - b[0], h: b[3] - b[1], sticky: getComputedStyle(el).position === 'sticky', x: e.left, y: e.top + scrollY }; }).filter(Boolean);
+  }
+  function placeQuiet() {
+    let n = 0; quiet.fill(0); for (let i = 0; i < 6; i++) { quiet[i * 4] = quiet[i * 4 + 1] = -1e5; }
+    for (const b of blocks) {
+      if (n > 5) break;
+      let x = b.x, y = b.y - scrollY; if (b.sticky) { const e = b.el.getBoundingClientRect(); x = e.left; y = e.top; }
+      y += b.dy; if (y > H + 80 || y + b.h < -80) continue;
+      quiet.set([(x + b.dx + b.w / 2) * dpr, (H - y - b.h / 2) * dpr, (b.w / 2) * dpr, (b.h / 2) * dpr], n++ * 4);
+    }
+  }
   function measure() {
     small = innerWidth < 1024;
     dpr = Math.min(devicePixelRatio || 1, small ? 1.75 : 2) * quality;
@@ -269,7 +300,7 @@
       return { name: el.dataset.scene, a: top + pad, b: top + r.height - pad };
     }).sort((x, y) => x.a - y.a);
     if (anchors[0]) anchors[0].a = -1e6;
-    dirty = true; locate();
+    measureQuiet(); dirty = true; locate();
   }
   function locate() {
     const c = scrollY + H * 0.5;
@@ -306,8 +337,9 @@
     if (tag !== bound) { attr(0, buf[c.A.shape], 3); attr(1, buf[c.B.shape], 3); gl.uniform4fv(U.uAmtF, AMT[c.A.shape]); gl.uniform4fv(U.uAmtT, AMT[c.B.shape]); bound = tag; }
     gl.uniform2fv(U.uShift, c.shift); gl.uniform2fv(U.uHome, home); gl.uniform3f(U.uMouse, ptr.gx, ptr.gz, ptr.amt);
     gl.uniform1f(U.uTime, t); gl.uniform1f(U.uMix, c.k); gl.uniform1f(U.uIntro, intro); gl.uniform1f(U.uPx, canvas.height / (2 * tan)); gl.uniform1f(U.uFocus, fl);
-    gl.uniform1f(U.uAper, c.aper); gl.uniform1f(U.uAlpha, c.alpha * fade * (dark ? 1 : 0.55 + 0.3 * mapAmt)); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uDark, dark ? 1 : 0);
+    gl.uniform1f(U.uAper, c.aper); gl.uniform1f(U.uAlpha, c.alpha * fade * (dark ? 1 : c.A.shape === 'dust' && c.B.shape === 'dust' ? 0.34 : 0.62 + 0.38 * mapAmt)); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uDark, dark ? 1 : 0);
     gl.uniform1f(U.uSpin, 0.6 + t * 0.09 + scrollY * 0.0011);
+    placeQuiet(); gl.uniform4fv(U.uQuiet, quiet); gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform1f(U.uHush, dark ? 0.1 : 0.07);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, FIXED + Math.round((N - FIXED) * (small ? 0.55 : quality < 0.8 ? 0.7 : 1)));
     overlay(now);

@@ -7,7 +7,7 @@
   <meta name="description" content="Raychard Atienza, Information System Analyst II in Quezon City, Philippines (CPMS · CASM · CPSCA). I analyse, design and build data platforms, approval workflows, single sign-on and APIs with Laravel, React and MySQL." />
   <meta name="keywords" content="Raychard Atienza, Information System Analyst II, Full-stack Developer, Laravel Developer, Front-end, Back-end, Back-end API, Responsive web app, Web Design, Git, HTML5, CSS3, Bootstrap, JavaScript, React.js, Node.js, Express.js, MongoDB, MySQL, Postman, Vercel, PHP, Certified Project Management Specialist, Certified Agile Scrum Master, CPMS, CASM, CPSCA, Public sector, Quezon City, Philippines" />
   <meta name="author" content="Raychard E. Atienza" />
-  <meta name="theme-color" content="#07090e" />
+  <meta name="theme-color" content="#f4f7fb" />
 
   <!-- SITE URL: if you deploy somewhere else, replace https://raychardatienza.github.io/portfolio/ in this file, content.js, robots.txt and sitemap.xml -->
   <link rel="canonical" href="https://raychardatienza.github.io/portfolio/" />
@@ -60,12 +60,12 @@
   }
   </script>
 
-  <!-- Runs before paint: theme (dark by default), motion level and the one-time intro -->
+  <!-- Runs before paint: theme (light by default), motion level and the one-time intro -->
   <script>
     (function () {
       var root = document.documentElement, get = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
       root.classList.add('js');
-      if (get(localStorage, 'theme') !== 'light') root.classList.add('dark');
+      if (get(localStorage, 'theme') === 'dark') { root.classList.add('dark'); document.querySelector('meta[name=theme-color]').content = '#07090e'; }
       // Motion: full, calm (default when the device asks for reduced motion) or off. ?motion=full sets it for this browser.
       var asked = new URLSearchParams(location.search).get('motion');
       if (/^(full|calm|off)$/.test(asked || '')) { try { localStorage.setItem('motion', asked); } catch (e) {} }
@@ -90,11 +90,11 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:text-void-950">Skip to content</a>
 
   <!-- Boot intro: first visit per session, about 1.4s, any key or click skips -->
-  <div id="boot" class="fixed inset-0 z-[110] place-items-center bg-void-950 font-mono text-[13px] text-cyan-300 transition-opacity duration-500" aria-hidden="true">
+  <div id="boot" class="fixed inset-0 z-[110] place-items-center bg-[#f4f7fb] font-mono text-[13px] text-cyan-800 transition-opacity dark:bg-void-950 dark:text-cyan-300 duration-500" aria-hidden="true">
     <div class="w-[min(90vw,520px)]">
       <pre id="boot-log" class="min-h-[9.5rem] whitespace-pre-wrap leading-relaxed"></pre>
-      <div class="mt-4 h-0.5 overflow-hidden rounded bg-cyan-300/15"><div id="boot-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-violet-500 to-laravel transition-[width] duration-200"></div></div>
-      <p class="mt-3 text-[11px] text-slate-600">press any key to skip</p>
+      <div class="mt-4 h-0.5 overflow-hidden rounded bg-cyan-700/15 dark:bg-cyan-300/15"><div id="boot-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-violet-500 to-laravel transition-[width] duration-200"></div></div>
+      <p class="mt-3 text-xs text-slate-600">press any key to skip</p>
     </div>
   </div>
 
@@ -118,7 +118,7 @@
         </span>
         <span class="hidden whitespace-nowrap leading-tight sm:block">
           <span class="block font-display text-[15px] font-bold tracking-tight text-slate-900 transition-colors group-hover:text-cyan-600 dark:text-ink dark:group-hover:text-cyan-300">Raychard Atienza</span>
-          <span class="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400">
+          <span class="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-slate-600 dark:text-slate-400">
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-cyan-500"></span>
             IS ANALYST II // QC-PH
           </span>
@@ -128,32 +128,23 @@
       <!-- Recessed Capsule Dock -->
       <ul class="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/70 p-1 dark:border-white/[0.08] dark:bg-void-950/70 xl:flex">
         <li><a class="nav-link" href="#about">about</a></li>
-        <li><a class="nav-link" href="#insights">insights</a></li>
-        <li><a class="nav-link" href="#stack">stack</a></li>
         <li><a class="nav-link" href="#projects">projects</a></li>
+        <li><a class="nav-link" href="#stack">stack</a></li>
         <li><a class="nav-link" href="#experience">experience</a></li>
         <li><a class="nav-link" href="#notes">notes</a></li>
-        <li><a class="nav-link" href="#contact">contact</a></li>
       </ul>
 
       <!-- Action Cluster -->
       <div class="flex items-center gap-2">
-        <button type="button" id="cmd-btn" class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-100/70 px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-600 transition-all duration-200 hover:border-cyan-500/50 hover:text-cyan-700 dark:border-white/[0.08] dark:bg-void-950/70 dark:text-slate-400 dark:hover:border-cyan-400/40 dark:hover:text-cyan-300 dark:hover:shadow-[0_0_15px_-3px_rgba(34,211,238,0.25)]" aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)">
-          <span class="text-[11px] font-sans">Search</span>
-          <kbd class="flex items-center gap-0.5 rounded border border-slate-300/80 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600 shadow-xs dark:border-white/[0.1] dark:bg-white/[0.06] dark:text-slate-300">
-            <span class="text-cyan-700 dark:text-cyan-400 font-bold">⌘</span>K
+        <button type="button" id="cmd-btn" class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-100/70 px-2.5 py-1.5 font-mono text-xs font-medium text-slate-600 transition-all duration-200 hover:border-cyan-500/50 hover:text-cyan-700 dark:border-white/[0.08] dark:bg-void-950/70 dark:text-slate-400 dark:hover:border-cyan-400/40 dark:hover:text-cyan-300 dark:hover:shadow-[0_0_15px_-3px_rgba(34,211,238,0.25)]" aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)">
+          <span class="text-xs font-sans">Search</span>
+          <kbd class="flex items-center gap-0.5 rounded border border-slate-300/80 bg-white px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-600 shadow-xs dark:border-white/[0.1] dark:bg-white/[0.06] dark:text-slate-300">
+            <span id="cmd-key">Ctrl</span> K
           </kbd>
         </button>
 
         <div class="flex items-center gap-0.5 rounded-xl border border-slate-200/80 bg-slate-100/70 p-0.5 dark:border-white/[0.08] dark:bg-void-950/70 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
-          <button id="sound-toggle" type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:text-cyan-600 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300" aria-label="Toggle procedural audio haptics" title="Toggle audio haptics (Muted by default)" aria-pressed="false">
-            <span class="soundwave" aria-hidden="true"><span class="soundwave-bar"></span><span class="soundwave-bar"></span><span class="soundwave-bar"></span><span class="soundwave-bar"></span></span>
-          </button>
-          <button id="motion-toggle" type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:text-cyan-600 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300" aria-label="Animations" title="Animations: on" aria-pressed="true">
-            <i data-icon="orbit" class="h-4 w-4"></i>
-          </button>
-          <button type="button" data-open-terminal class="inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-semibold text-slate-600 transition hover:bg-white hover:text-cyan-600 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300" aria-label="Open terminal (press /)" title="Terminal ( / )">›_</button>
-          <button id="lang-toggle" type="button" class="inline-flex h-8 w-auto px-2 items-center justify-center rounded-lg font-mono text-[11px] font-semibold text-slate-600 transition hover:bg-white hover:text-cyan-600 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300" aria-label="Lumipat sa Filipino" title="English / Filipino">FIL</button>
+          <button id="lang-toggle" type="button" class="inline-flex h-8 w-auto px-2 items-center justify-center rounded-lg font-mono text-xs font-semibold text-slate-600 transition hover:bg-white hover:text-cyan-600 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300" aria-label="Lumipat sa Filipino" title="English / Filipino">FIL</button>
           <button id="theme-toggle" type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:text-cyan-600 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-cyan-300" aria-label="Toggle dark mode" aria-pressed="true">
             <i data-icon="moon" class="h-4 w-4 dark:hidden"></i>
             <i data-icon="sun" class="hidden h-4 w-4 dark:block"></i>
@@ -172,9 +163,9 @@
     <div id="mobile-menu" class="glass mx-auto mt-2 hidden max-w-screen-2xl overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 shadow-2xl dark:border-white/[0.09] dark:bg-void-950 dark:shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] xl:hidden">
       <ul class="flex flex-col gap-1">
         <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#about">about</a></li>
-        <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#insights">insights</a></li>
-        <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#stack">stack</a></li>
         <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#projects">projects</a></li>
+        <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#stack">stack</a></li>
+        <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#insights">insights</a></li>
         <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#experience">experience</a></li>
         <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#notes">notes</a></li>
         <li><a class="nav-link block rounded-xl px-4 py-2.5 text-sm" href="#contact">contact</a></li>
@@ -185,13 +176,13 @@
 
   <main id="main">
     <!-- ============ HERO: the archipelago as a live data network (assets/js/scene.js) ============ -->
-    <section id="home" data-scene="hero" class="relative flex min-h-[100svh] flex-col overflow-x-clip pt-24 sm:pt-28">
+    <section id="home" data-scene="hero" class="hero relative flex flex-col overflow-x-clip">
       <div id="map-wrap" class="map-pad" tabindex="0" role="group" aria-label="3D map of the Philippines, drawn as a glowing data network with Quezon City as home base. Drag it, or use the arrow keys, to turn it."></div>
       <p class="map-note">ph // 7,641 islands · one network</p>
 
-      <div class="container-x pointer-events-none relative flex flex-1 flex-col justify-center py-8">
-        <div class="hero-copy pointer-events-auto">
-          <p class="inline-flex items-center gap-2.5 rounded-lg border border-cyan-600/30 bg-cyan-50/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-cyan-800 dark:border-cyan-300/20 dark:bg-cyan-300/[0.06] dark:text-cyan-200">
+      <div class="container-x pointer-events-none relative flex flex-1 flex-col justify-end pb-8 pt-0 lg:justify-center lg:py-8">
+        <div class="hero-copy pointer-events-auto" data-quiet>
+          <p class="hidden sm:inline-flex items-center gap-2.5 rounded-lg border border-cyan-600/30 bg-cyan-50/80 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-cyan-800 dark:border-cyan-300/20 dark:bg-cyan-300/[0.06] dark:text-cyan-200">
             <span class="relative flex h-2 w-2"><span class="ping-soft absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
             <span id="hero-badge" data-i18n="badge">online · laravel × react · quezon city, ph</span>
           </p>
@@ -215,24 +206,6 @@
         </div>
       </div>
 
-      <!-- Lens and quick tools -->
-      <div class="container-x relative pb-5">
-        <div class="hero-bar">
-          <div class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-            <span id="lens-label" class="font-mono text-[11px] uppercase tracking-wider text-slate-600">View as</span>
-            <div id="lens-dock" class="lens-dock no-scrollbar" role="group" aria-labelledby="lens-label">
-              <button type="button" class="lens-btn" data-lens="all" aria-pressed="true">All-Rounder</button><button type="button" class="lens-btn" data-lens="dev" aria-pressed="false">Full-Stack Dev</button><button type="button" class="lens-btn" data-lens="sec" aria-pressed="false">Systems &amp; Security</button><button type="button" class="lens-btn" data-lens="pm" aria-pressed="false">Project Manager</button>
-            </div>
-            <span id="lens-status" class="hidden font-mono text-[11px] text-cyan-700 dark:text-cyan-300 2xl:inline">Viewing full-profile perspective</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" id="open-telemetry-btn" class="tool-btn"><i data-icon="pulse" class="h-3.5 w-3.5"></i>Page telemetry</button>
-            <button type="button" id="open-vcard-btn" class="tool-btn"><i data-icon="qr" class="h-3.5 w-3.5"></i>Connect &amp; QR</button>
-            <button type="button" id="print-dossier-btn" class="tool-btn"><i data-icon="file" class="h-3.5 w-3.5"></i>1-page dossier</button>
-            <button type="button" data-open-terminal class="tool-btn max-sm:hidden"><span aria-hidden="true">›_</span>Terminal <kbd>/</kbd></button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Labels that follow places on the 3D map -->
@@ -243,15 +216,14 @@
     </div>
 
     <!-- ============ TECH MARQUEE ============ -->
-    <section aria-label="Technologies I work with" class="relative border-y border-slate-200/70 bg-white/70 py-6 dark:border-cyan-300/10 dark:bg-void-950/70">
-      <div class="marquee" style="--dur:60s"><div id="mq-1" class="marquee-track"></div></div>
-      <div class="marquee reverse mt-3" style="--dur:70s"><div id="mq-2" class="marquee-track"></div></div>
+    <section aria-label="Technologies I work with" class="relative border-y border-slate-200/70 bg-white/70 py-4 dark:border-cyan-300/10 dark:bg-void-950/70">
+      <div class="marquee" style="--dur:80s"><div id="mq-1" class="marquee-track"></div></div>
     </section>
 
     <!-- ============ NUMBERS: the camera drops to ground level here ============ -->
     <section data-scene="dive" aria-label="At a glance" class="scrim relative flex min-h-[92svh] items-end pb-16 pt-40 sm:pb-24">
-      <dl class="container-x kpis">
-        <div><dt>Gov't systems</dt><dd><span data-count="10">10</span></dd><dd>built, enhanced or deployed</dd></div>
+      <dl class="container-x kpis" data-quiet>
+        <div><dt>Gov't systems</dt><dd><span data-count="11">11</span></dd><dd>built, enhanced or deployed</dd></div>
         <div><dt>Training</dt><dd><span data-count="780" data-suffix="+">780+</span><small>hrs</small></dd><dd>training &amp; certification since 2023</dd></div>
         <div><dt>PM certifications</dt><dd><span data-count="3">3</span></dd><dd>CPMS · CASM · CPSCA (2026)</dd></div>
         <div><dt>Civil service</dt><dd class="is-word">Eligible</dd><dd>Career Service Professional</dd></div>
@@ -260,34 +232,34 @@
 
     <!-- ============ ABOUT ============ -->
     <section id="about" data-scene="wave" class="section">
-      <div class="container-x">
+      <div class="container-x" data-quiet>
         <p class="eyebrow">[01] // about</p>
-        <p data-i18n="about" class="lit-text">I build software people <span class="text-neon">rely on every day</span>, and I stay until they know how to use it.</p>
+        <p data-i18n="about" class="lit-text">I start by listening, and I stay until <span class="text-neon">everyone can use it</span>.</p>
       </div>
-      <div class="container-x mt-20 grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-24">
+      <div class="container-x mt-14 grid gap-12 sm:mt-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-24">
         <div class="reveal lg:sticky lg:top-28 lg:self-start">
           <div id="portrait" class="portrait">
             <div class="portrait-glow" aria-hidden="true"></div>
             <div class="portrait-frame ring-spin"><div class="ring-inner bg-slate-200 dark:bg-void-800">
               <picture>
                 <source srcset="./assets/images/profile.webp" type="image/webp" />
-                <img src="./assets/images/profile.jpg" alt="Portrait of Raychard Atienza" width="640" height="640" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover" />
+                <img src="./assets/images/profile.jpg" alt="Portrait of Raychard Atienza" width="640" height="640" loading="lazy" decoding="async" class="aspect-square w-full object-cover sm:aspect-[4/5]" />
               </picture>
             </div></div>
             <p class="portrait-tag is-a"><i data-icon="shield" class="h-4 w-4 text-violet-600 dark:text-violet-300"></i>CPMS · CASM · CPSCA</p>
             <p class="portrait-tag is-b"><i data-tech="Laravel" class="h-4 w-4"></i>Laravel 12 + React</p>
-            <p class="portrait-tag is-c"><i data-icon="building" class="h-4 w-4 text-cyan-700 dark:text-cyan-300"></i>10 public-sector systems</p>
+            <p class="portrait-tag is-c"><i data-icon="building" class="h-4 w-4 text-cyan-700 dark:text-cyan-300"></i>11 public-sector systems</p>
           </div>
-          <p class="mt-6 font-mono text-[10.5px] uppercase tracking-[0.22em] text-slate-600">id: raychard.e.atienza // qc-ph</p>
+          <p class="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-slate-600">id: raychard.e.atienza // qc-ph</p>
         </div>
         <div>
-          <div class="reveal max-w-2xl space-y-6 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+          <div class="reveal max-w-2xl space-y-6 text-lg leading-relaxed sm:text-xl sm:leading-relaxed" data-quiet>
             <p>I started out in the field as a <strong class="font-semibold text-slate-900 dark:text-ink">Systems Engineer</strong>, deploying CCTV, access control and network solutions with a 100% project completion record. That hands-on hardware background taught me to think about systems end-to-end, from the device to the user.</p>
             <p>In 2023 I trained intensively in <strong class="font-semibold text-slate-900 dark:text-ink">full-stack web development</strong> (MERN, JavaScript OOP, unit testing, C#/ASP.NET), then moved into public-sector software. Today I co-build government platforms with <strong class="font-semibold text-laravel">Laravel</strong>, React and MySQL: I gather requirements, write code, run QA, and train the people who use what we ship.</p>
             <p>In 2026 I added project management credentials (<strong class="font-semibold text-slate-900 dark:text-ink">CPMS, CASM and CPSCA</strong>), so I can plan, schedule and run delivery as well as build.</p>
           </div>
-          <figure class="reveal mt-14 max-w-2xl border-l-2 border-cyan-500 pl-6 sm:pl-8">
-            <figcaption class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">why this work</figcaption>
+          <figure class="reveal mt-12 max-w-2xl border-l-2 border-cyan-500 pl-6 sm:pl-8" data-quiet>
+            <figcaption class="font-mono text-xs uppercase tracking-[0.14em] text-cyan-700 dark:text-cyan-300">why this work</figcaption>
             <blockquote data-i18n="why" class="mt-3 font-display text-xl leading-snug text-slate-800 dark:text-slate-200 sm:text-2xl">Good public-sector software is quiet. A certificate is verified in seconds instead of days, a plan is approved without a stack of paper, and a student's assistance is processed on time. That's the impact I want my code to have.</blockquote>
           </figure>
           <div class="reveal mt-12 flex max-w-2xl flex-wrap gap-2">
@@ -297,183 +269,21 @@
       </div>
     </section>
 
-    <!-- ============ IMPACT (numbers live in content.js) ============ -->
+    <!-- ============ RESULTS (appears when IMPACT in content.js has entries) ============ -->
     <section id="impact" class="section hidden" aria-labelledby="impact-title">
       <div class="container-x">
-        <p class="eyebrow">[+] // impact</p>
-        <h2 id="impact-title" class="section-title">Results, <span class="text-neon">in numbers</span>.</h2>
+        <p class="eyebrow">[+] // results</p>
+        <h2 id="impact-title" class="section-title">What changed <span class="text-neon">after launch</span>.</h2>
         <dl id="impact-grid" class="impact"></dl>
-      </div>
-    </section>
-
-    <!-- ============ INSIGHTS (infographics) ============ -->
-    <section id="insights" data-scene="wave" class="section">
-      <div class="container-x">
-        <div>
-          <p class="eyebrow">[02] // insights</p>
-          <h2 class="section-title">My career, <span class="text-neon">in data</span>.</h2>
-          <p class="section-lead">Hover or tab through any chart for details. Every chart has a data table underneath.</p>
-        </div>
-
-        <!-- Career timeline -->
-        <article class="reveal viz card relative mt-16 p-5 sm:p-8" id="viz-career">
-          <span class="hud-corners" aria-hidden="true"></span>
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h3 class="viz-title">Career timeline, 2015 → now</h3>
-              <p class="viz-sub">Roles and training on one time axis, with key milestones marked.</p>
-            </div>
-            <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px]" aria-label="Legend">
-              <li class="flex items-center gap-2"><span class="h-2 w-4 rounded-full bg-gradient-to-r from-cyan-500 to-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.7)]"></span>Current role</li>
-              <li class="flex items-center gap-2"><span class="h-2 w-4 rounded-full bg-slate-500/60 dark:bg-slate-600/80 border border-white/10"></span>Past role</li>
-              <li class="flex items-center gap-2"><span class="h-2 w-4 rounded-full bg-gradient-to-r from-violet-600 to-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.5)]"></span>Training</li>
-              <li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rotate-45 rounded-[2px] bg-gradient-to-tr from-cyan-400 to-white shadow-[0_0_8px_rgba(34,211,238,0.9)]"></span>Milestone</li>
-            </ul>
-          </div>
-          <div id="career-chart" class="viz-plot mt-8"></div>
-          <div id="career-table"></div>
-        </article>
-
-        <div class="mt-6 grid gap-6 lg:grid-cols-12">
-          <!-- Learning hours -->
-          <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-7" id="viz-hours">
-            <h3 class="viz-title">Training hours by year</h3>
-            <p class="viz-sub"><span class="font-semibold text-slate-900 dark:text-ink" id="hours-total">789</span> hours of formal training and certification since 2023.</p>
-            <div id="hours-chart" class="viz-plot mt-8"></div>
-            <div id="hours-table"></div>
-          </article>
-
-          <!-- Tech usage -->
-          <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-5" id="viz-tech">
-            <h3 class="viz-title">Most-used technologies</h3>
-            <p class="viz-sub">How many of my projects use each one. <span class="font-semibold text-laravel">Laravel</span> is highlighted.</p>
-            <div id="tech-chart" class="viz-plot mt-7 space-y-3"></div>
-            <div id="tech-table"></div>
-          </article>
-
-          <!-- Portfolio composition -->
-          <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-6" id="viz-mix">
-            <h3 class="viz-title">Portfolio by discipline</h3>
-            <p class="viz-sub"><span class="font-semibold text-slate-900 dark:text-ink" id="mix-total">25</span> projects across three disciplines.</p>
-            <div id="mix-chart" class="viz-plot mt-8"></div>
-            <div id="mix-table"></div>
-          </article>
-
-          <!-- Systems delivered -->
-          <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-6" id="viz-systems">
-            <span class="hud-corners" aria-hidden="true"></span>
-            <h3 class="viz-title">Public-sector systems delivered</h3>
-            <p class="viz-sub">Each node is a system I built, enhanced or deployed for a national government agency.</p>
-            <div id="systems-chart" class="mt-8 grid gap-8 sm:grid-cols-2"></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TECH STACK: four particle planes, one per layer ============ -->
-    <section id="stack" class="section">
-      <div data-scene="layers" class="container-x">
-        <p class="eyebrow">[03] // stack</p>
-        <h2 class="section-title max-w-5xl">Tools I use to <span class="text-neon">ship reliable systems</span>.</h2>
-        <p class="section-lead">Front-end to back-end API to database: the full stack, with Laravel as my daily driver.</p>
-        <div class="layers">
-            <article class="layer is-front">
-              <span class="layer-ico"><i data-icon="layout" class="h-5 w-5"></i></span>
-              <div>
-                <h3>Front-end</h3>
-                <div class="mt-3 flex flex-wrap gap-2"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript (ES6+)</span><span class="chip">React.js</span><span class="chip">Bootstrap</span><span class="chip">Tailwind CSS</span><span class="chip">Inertia.js</span><span class="chip">Chart.js</span></div>
-              </div>
-            </article>
-            <article class="layer is-back">
-              <span class="layer-ico"><i data-icon="server" class="h-5 w-5"></i></span>
-              <div>
-                <h3>Back-end</h3>
-                <div class="mt-3 flex flex-wrap gap-2"><span class="chip !border-laravel/50 !text-laravel">Laravel</span><span class="chip">PHP</span><span class="chip">CodeIgniter</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Back-end API (REST)</span><span class="chip">C#</span><span class="chip">ASP.NET</span></div>
-              </div>
-            </article>
-            <article class="layer is-data">
-              <span class="layer-ico"><i data-icon="database" class="h-5 w-5"></i></span>
-              <div>
-                <h3>Databases</h3>
-                <div class="mt-3 flex flex-wrap gap-2"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Eloquent ORM</span><span class="chip">Mongoose</span><span class="chip">Data Modeling</span></div>
-              </div>
-            </article>
-            <article class="layer is-tools">
-              <span class="layer-ico"><i data-icon="wrench" class="h-5 w-5"></i></span>
-              <div>
-                <h3>Tools &amp; DevOps</h3>
-                <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Postman</span><span class="chip">Vercel</span><span class="chip">Heroku</span><span class="chip">Vite</span><span class="chip">VS Code</span><span class="chip">Visual Studio</span></div>
-              </div>
-            </article>
-        </div>
-      </div>
-      <div data-scene="dust" class="container-x mt-24">
-        <!-- Laravel spotlight -->
-        <article class="reveal card spot relative overflow-hidden p-6 sm:p-8">
-          <span class="hud-corners" style="--hud: rgb(255 45 32 / .8)" aria-hidden="true"></span>
-          <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-laravel/15 blur-3xl" aria-hidden="true"></div>
-          <div class="relative grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center">
-            <div class="grid h-20 w-20 place-items-center rounded-2xl bg-gradient-to-br from-laravel to-rose-700 shadow-[0_0_40px_-6px_rgba(255,45,32,0.7)]"><i data-tech="Laravel" data-color="#ffffff" class="h-11 w-11"></i></div>
-            <div>
-              <div class="flex flex-wrap items-center gap-3">
-                <h3 class="text-2xl font-bold">Laravel</h3>
-                <span class="rounded-md border border-laravel/40 bg-laravel/10 px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.15em] text-laravel">primary stack</span>
-              </div>
-              <p class="mt-3 max-w-3xl leading-relaxed">
-                Laravel 12 + Inertia.js + React + Tailwind CSS on MySQL is the stack behind NCIP-PULSE, PDMIS and my 2026 public-sector platforms. I work with Eloquent ORM and migrations,
-                system health monitoring, multi-level approval workflows, REST APIs, digital document signing, PDF and Excel report generation, and automated alerting.
-              </p>
-              <div class="mt-5 flex flex-wrap gap-2">
-                <span class="chip">Laravel 12</span><span class="chip">PHP 8.2</span><span class="chip">Eloquent ORM</span><span class="chip">Inertia.js</span>
-                <span class="chip">Sanctum (API auth)</span><span class="chip">Approval Workflows</span><span class="chip">DomPDF · PhpSpreadsheet</span><span class="chip">Pest</span><span class="chip">Vite</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Constellation: which technologies power which projects -->
-        <article id="constellation" class="reveal card relative mt-6 p-6 sm:p-8">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h3 class="text-xl font-bold">How my stack connects to my work</h3>
-              <p class="mt-1 text-sm">Hover or tap a technology to light up the projects that use it, or a project to see its stack.</p>
-            </div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-600"><span id="c-count">0</span> links</p>
-          </div>
-          <div id="constellation-graph" class="relative mt-8 grid grid-cols-[minmax(0,1fr)] gap-x-24 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-            <svg id="constellation-lines" class="pointer-events-none absolute inset-0 h-full w-full max-lg:hidden" aria-hidden="true"></svg>
-            <div id="c-tech" class="relative flex flex-wrap content-start gap-2 lg:flex-col lg:items-end"></div>
-            <div id="c-proj" class="relative flex flex-col gap-2"></div>
-          </div>
-        </article>
-
-        <div class="mt-6 grid gap-6 lg:grid-cols-2">
-          <article class="reveal card card-hover spot p-6">
-            <h3 class="flex items-center gap-2 text-lg font-bold"><i data-icon="code" class="h-5 w-5 text-cyan-700 dark:text-cyan-300"></i> Development focus</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip">Full-stack</span><span class="chip">Front-end</span><span class="chip">Back-end</span><span class="chip">Back-end API</span>
-              <span class="chip">Responsive Web App</span><span class="chip">Web Design</span><span class="chip">Unit Testing</span><span class="chip">JavaScript OOP</span>
-            </div>
-          </article>
-          <article class="reveal card card-hover spot p-6">
-            <h3 class="flex items-center gap-2 text-lg font-bold"><i data-icon="shield" class="h-5 w-5 text-cyan-700 dark:text-cyan-300"></i> Systems, data, security &amp; delivery</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip">Microsoft Power BI</span><span class="chip">PNPKI Digital Signatures</span><span class="chip">Data Privacy</span>
-              <span class="chip">Sophos Firewall</span><span class="chip">CCTV &amp; Access Control</span><span class="chip">Hardware Troubleshooting</span>
-              <span class="chip">Project Scheduling &amp; Controls</span><span class="chip">Agile Scrum</span>
-            </div>
-          </article>
-        </div>
-
       </div>
     </section>
 
     <!-- ============ PROJECTS ============ -->
     <section id="projects" data-scene="dust" class="section !pb-0">
-      <div class="container-x">
-        <p class="eyebrow">[04] // projects</p>
-        <h2 class="section-title max-w-6xl">Systems people <span class="text-neon">actually use</span>.</h2>
-        <p class="section-lead">Public-sector platforms I led and engineered, full-stack web apps, and the technical work where it all started.</p>
+      <div data-quiet class="container-x">
+        <p class="eyebrow">[02] // projects</p>
+        <h2 class="section-title max-w-6xl">Less paper, <span class="text-neon">faster answers</span>.</h2>
+        <p class="section-lead">Four government systems I built or led, a dashboard you can try, and the work that came before them.</p>
       </div>
 
       <!-- Showcase: scrolling down moves sideways through the featured projects -->
@@ -491,14 +301,15 @@
       </div>
 
       <!-- Workbench: NCIP-PULSE you can use -->
-      <div id="workbench" class="relative py-24 sm:py-32">
+      <div id="workbench" class="relative py-16 sm:py-24">
         <div class="container-x">
           <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div class="max-w-3xl">
-              <h3 class="display-3">Take NCIP-PULSE for a spin</h3>
+            <div class="max-w-3xl" data-quiet>
+              <h3 class="display-3">Take <span class="whitespace-nowrap">NCIP-PULSE</span> for a spin</h3>
               <p class="mt-4 text-base leading-relaxed sm:text-lg">The dashboard I built to watch 16 agency systems, rebuilt here with made-up services. Search it, open a system, or break something and watch it react.</p>
+              <dl id="pulse-facts" class="facts"></dl>
             </div>
-            <div class="seg flex-none" role="tablist" aria-label="Workbench"><button type="button" role="tab" id="bench-tab-dashboard" aria-controls="bench-dashboard" aria-selected="true" data-bench="dashboard" class="bench-tab">Dashboard</button><button type="button" role="tab" id="bench-tab-before" aria-controls="bench-before" aria-selected="false" data-bench="before" class="bench-tab">Before &amp; after</button><button type="button" role="tab" id="bench-tab-api" aria-controls="bench-api" aria-selected="false" data-bench="api" class="bench-tab">API explorer</button></div>
+            <div id="bench-tabs" class="seg bench-tabs flex-none" role="tablist" aria-label="Workbench"><button type="button" role="tab" id="bench-tab-dashboard" aria-controls="bench-dashboard" aria-selected="true" data-bench="dashboard" class="bench-tab">Dashboard</button><button type="button" role="tab" id="bench-tab-v2" aria-controls="bench-v2" aria-selected="false" data-bench="v2" class="bench-tab">New in v2</button><button type="button" role="tab" id="bench-tab-before" aria-controls="bench-before" aria-selected="false" data-bench="before" class="bench-tab">Before &amp; after</button><button type="button" role="tab" id="bench-tab-api" aria-controls="bench-api" aria-selected="false" data-bench="api" class="bench-tab">API explorer</button></div>
           </div>
           <div class="bench-stage">
             <div id="bench-dashboard" role="tabpanel" aria-labelledby="bench-tab-dashboard" class="bench-pane bench-tilt">
@@ -508,12 +319,12 @@
               <div class="flex items-center gap-3">
                 <span class="grid h-10 w-10 place-items-center rounded-lg border border-[#00ffcc]/40 bg-[#00ffcc]/10 text-[#00ffcc] shadow-[0_0_15px_rgba(0,255,204,0.2)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></span>
                 <div>
-                  <h3 class="flex flex-wrap items-baseline gap-2 text-lg font-bold tracking-wider !text-white"><span>NCIP<span class="text-[#00ffcc]">-PULSE</span></span><span class="hidden text-[10px] font-normal tracking-widest text-white/60 sm:inline">(Pulsing Uptime, Latency &amp; Server Endpoints)</span></h3>
-                  <p class="mt-0.5 flex flex-wrap items-center gap-2 text-[10px] text-white/60"><span class="rounded border border-[#ffcc00]/40 bg-[#ffcc00]/10 px-1.5 py-0.5 font-bold uppercase tracking-wider text-[#ffcc00]">Simulated data</span>Made-up services and figures, same interface.</p>
+                  <h3 class="flex flex-wrap items-baseline gap-2 text-lg font-bold tracking-wider !text-white"><span>NCIP<span class="text-[#00ffcc]">-PULSE</span></span><span class="hidden text-xs font-normal tracking-widest text-white/60 sm:inline">(Pulsing Uptime, Latency &amp; Server Endpoints)</span></h3>
+                  <p class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-white/60"><span class="rounded border border-[#ffcc00]/40 bg-[#ffcc00]/10 px-1.5 py-0.5 font-bold uppercase tracking-wider text-[#ffcc00]">Simulated data</span>Made-up services and figures, same interface.</p>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="p-pill hidden sm:inline-flex" title="30-day uptime across all services"><span class="text-[10px] uppercase tracking-wider text-white/60">30D uptime</span><b id="pulse-global-sla" class="text-[#00ffcc]"></b></span>
+                <span class="p-pill hidden sm:inline-flex" title="30-day uptime across all services"><span class="text-xs uppercase tracking-wider text-white/60">30D uptime</span><b id="pulse-global-sla" class="text-[#00ffcc]"></b></span>
                 <button type="button" id="pulse-countdown-btn" class="p-pill" aria-label="Pause automatic sync"><i id="pulse-countdown-dot" class="h-2 w-2 rounded-full bg-[#00ffcc]"></i><b id="pulse-countdown" class="tabular-nums text-[#00ffcc]">60s</b><span class="text-white/25" aria-hidden="true">|</span><span id="pulse-last-updated" class="tabular-nums">SYNCED</span></button>
                 <button type="button" id="pulse-voice-btn" class="p-btn" aria-pressed="false" title="Speak alerts out loud"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span id="pulse-voice-label" class="hidden xl:inline">Voice</span><span class="sr-only xl:hidden">Voice alerts</span></button>
                 <button type="button" id="pulse-subscribe-btn" class="p-btn is-violet" title="Email alerts"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="hidden xl:inline">Alerts</span><span class="sr-only xl:hidden">Email alerts</span></button>
@@ -563,7 +374,7 @@
               <div class="no-scrollbar -mx-4 flex max-w-[100vw] items-center gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Dashboard views">
                 <button type="button" role="tab" id="pulse-tab-monitors" aria-controls="pulse-panel-monitors" aria-selected="true" data-pulse-tab="monitors" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>Health monitors</button><button type="button" role="tab" id="pulse-tab-cloudflare" aria-controls="pulse-panel-cloudflare" aria-selected="false" data-pulse-tab="cloudflare" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Edge analytics</button><button type="button" role="tab" id="pulse-tab-security" aria-controls="pulse-panel-security" aria-selected="false" data-pulse-tab="security" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Security checks</button>
               </div>
-              <div class="flex flex-wrap items-center gap-2 py-2 text-[11px]">
+              <div class="flex flex-wrap items-center gap-2 py-2 text-xs">
                 <button type="button" id="simulate-spike-btn" class="p-sim is-amber">Simulate an outage</button>
                 <button type="button" id="simulate-maint-btn" class="p-sim is-orange">Maintenance</button>
                 <button type="button" id="reset-monitor-btn" class="p-sim">Reset</button>
@@ -575,7 +386,7 @@
             <div id="pulse-ai-drawer" class="hidden border-b border-[#88ff00]/30 bg-[#070b06] p-4 sm:px-6">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <p class="text-xs font-bold uppercase tracking-wider text-[#88ff00]">SysAdmin assistant</p>
-                <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <div class="flex flex-wrap gap-1.5 text-xs">
                   <button type="button" data-ai-prompt="What is the overall uptime?" class="pulse-ai-chip">Overall uptime?</button><button type="button" data-ai-prompt="Which system is slowest?" class="pulse-ai-chip">Slowest system?</button><button type="button" data-ai-prompt="What happened to Human Resources?" class="pulse-ai-chip">Human Resources incident?</button><button type="button" data-ai-prompt="Check SSL certificate expirations" class="pulse-ai-chip">SSL status?</button>
                 </div>
               </div>
@@ -595,7 +406,7 @@
                   <label for="pulse-search-input" class="sr-only">Search monitored systems</label>
                   <input type="search" id="pulse-search-input" placeholder="Search systems by name or address" autocomplete="off" class="p-field w-full pl-10" />
                 </div>
-                <div class="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.03] p-1 text-[11px]" role="group" aria-label="Filter by status">
+                <div class="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.03] p-1 text-xs" role="group" aria-label="Filter by status">
                   <button type="button" data-pulse-filter="all" class="pulse-filter-btn" aria-pressed="true">All <i id="pulse-fcount-all">0</i></button><button type="button" data-pulse-filter="online" class="pulse-filter-btn" aria-pressed="false">Online <i id="pulse-fcount-online">0</i></button><button type="button" data-pulse-filter="degraded" class="pulse-filter-btn" aria-pressed="false">Degraded <i id="pulse-fcount-degraded">0</i></button><button type="button" data-pulse-filter="offline" class="pulse-filter-btn" aria-pressed="false">Offline <i id="pulse-fcount-offline">0</i></button><button type="button" data-pulse-filter="maintenance" class="pulse-filter-btn" aria-pressed="false">Maintenance <i id="pulse-fcount-maintenance">0</i></button>
                 </div>
               </div>
@@ -608,8 +419,8 @@
                   <h4 class="border-b border-white/10 pb-3.5 text-sm font-bold uppercase tracking-widest !text-white">System events</h4>
                   <h5 class="p-label mb-2.5 mt-4 flex items-center gap-1.5"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>Active</h5>
                   <div id="pulse-active-anomalies" class="space-y-2.5"></div>
-                  <h5 class="p-label mb-2.5 mt-5 flex items-center gap-1.5"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Resolved</h5>
-                  <div id="pulse-historical-logs" class="space-y-3"></div>
+                  <h5 class="p-label mb-2.5 mt-5 hidden sm:flex items-center gap-1.5"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Resolved</h5>
+                  <div id="pulse-historical-logs" class="hidden space-y-3 sm:block"></div>
                 </aside>
               </div>
             </div>
@@ -628,6 +439,41 @@
               <div id="pulse-sec-kpis" class="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4"></div>
               <div id="pulse-sec-checks" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
             </div>
+          </article>
+            </div>
+            <div id="bench-v2" role="tabpanel" aria-labelledby="bench-tab-v2" class="bench-pane hidden">
+          <article id="pulse-v2" class="bench-card">
+            <div class="border-b border-slate-200/80 pb-5 dark:border-white/10">
+              <p id="v2-launch" class="v2-launch">2027</p>
+              <h3 class="mt-3 text-2xl font-bold sm:text-3xl">What version 2 adds</h3>
+              <p class="mt-2 max-w-3xl text-sm sm:text-base">Version 2 checks each system from two sides and reads the page it gets back. Pick a problem and compare what each version tells the team. The system and figures here are made up.</p>
+            </div>
+            <div class="v2-grid">
+              <div id="v2-scenarios" class="v2-list" role="group" aria-label="Pick a problem">
+                <button type="button" data-v2="ok" aria-pressed="true">Everything is fine</button>
+                <button type="button" data-v2="wan" aria-pressed="false">Internet link is down</button>
+                <button type="button" data-v2="lan" aria-pressed="false">Office network is down</button>
+                <button type="button" data-v2="deface" aria-pressed="false">Page was defaced</button>
+                <button type="button" data-v2="blank" aria-pressed="false">Page is blank</button>
+                <button type="button" data-v2="slow" aria-pressed="false">Page is slow</button>
+                <button type="button" data-v2="shared" aria-pressed="false">Five systems fail together</button>
+                <button type="button" data-v2="dns" aria-pressed="false">Public address changed</button>
+              </div>
+              <div class="min-w-0">
+                <div id="v2-path" class="v2-path"></div>
+                <div id="v2-result" class="v2-result" aria-live="polite"></div>
+                <div id="v2-timing" class="v2-timing"></div>
+              </div>
+            </div>
+            <h4 class="mt-10 text-lg font-bold">Also in version 2</h4>
+            <dl class="v2-more">
+              <div><dt>Tests twice before saying "down"</dt><dd>A path that fails is tested again right away, so one lost packet is not an outage.</dd></div>
+              <div><dt>Internal-only systems</dt><dd>Systems that are not on the internet are checked from inside only, so they never show a false outage.</dd></div>
+              <div><dt>Network map</dt><dd>A new view groups systems by the network they sit on, with both sides shown for each.</dd></div>
+              <div><dt>One-click acknowledge</dt><dd>Whoever takes an incident can say so straight from the alert email.</dd></div>
+              <div><dt>The monitor watches itself</dt><dd>The dashboard warns when its own data is out of date, and a report that missed its time goes out on the next run.</dd></div>
+              <div><dt>Lighter history</dt><dd>Healthy checks are saved in half-hour blocks: about 48 records a day for each system instead of 1,440.</dd></div>
+            </dl>
           </article>
             </div>
             <div id="bench-before" role="tabpanel" aria-labelledby="bench-tab-before" class="bench-pane hidden">
@@ -653,7 +499,7 @@
               </div>
             </div>
             <div id="diff-code" class="mt-6 hidden rounded-xl border border-white/10 bg-[#070b14] p-4 font-mono text-xs text-slate-300 sm:p-5">
-              <p class="flex flex-wrap justify-between gap-2 border-b border-white/10 pb-3 text-[11px] text-slate-400"><span>CheckWebsitesCommand.php, simplified</span><span class="text-emerald-300">Laravel 12 · scheduled every minute</span></p>
+              <p class="flex flex-wrap justify-between gap-2 border-b border-white/10 pb-3 text-xs text-slate-400"><span>CheckWebsitesCommand.php, simplified</span><span class="text-emerald-300">Laravel 12 · scheduled every minute</span></p>
               <pre class="mt-3 overflow-x-auto text-[12px] leading-relaxed" tabindex="0" aria-label="Code comparison"><span class="diff-del block px-2 py-0.5">- // Before: ping from one PC, one host at a time</span><span class="diff-del block px-2 py-0.5">- $output = shell_exec("ping -n 1 " . escapeshellarg($host));</span><span class="diff-del block px-2 py-0.5">- // No HTTP status, no certificate date, no history</span><span class="diff-context block px-2 py-0.5"> </span><span class="diff-add block px-2 py-0.5">+ // After: probe every site, store status, timing and history</span><span class="diff-add block px-2 py-0.5">+ $start = microtime(true);</span><span class="diff-add block px-2 py-0.5">+ $response = Http::timeout(10)-&gt;get($website-&gt;url);</span><span class="diff-add block px-2 py-0.5">+ $ms = round((microtime(true) - $start) * 1000);</span><span class="diff-add block px-2 py-0.5">+</span><span class="diff-add block px-2 py-0.5">+ $website-&gt;uptimeChecks()-&gt;create([</span><span class="diff-add block px-2 py-0.5">+     'status'           =&gt; $response-&gt;successful() ? ($ms &gt; 1500 ? 'degraded' : 'online') : 'offline',</span><span class="diff-add block px-2 py-0.5">+     'response_time_ms' =&gt; $ms,</span><span class="diff-add block px-2 py-0.5">+     'http_status_code' =&gt; $response-&gt;status(),</span><span class="diff-add block px-2 py-0.5">+     'checked_at'       =&gt; now(),</span><span class="diff-add block px-2 py-0.5">+ ]);</span></pre>
             </div>
           </article>
@@ -676,7 +522,7 @@
               <button type="button" id="api-send-btn" class="btn-primary btn-sm whitespace-nowrap !px-5">Send request</button>
             </div>
             <div class="mt-4 rounded-xl border border-white/10 bg-[#070b14] p-4 font-mono text-xs text-slate-300">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 text-[11px] text-slate-400">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 text-xs text-slate-400">
                 <span class="flex items-center gap-3"><b id="api-status-pill" class="rounded border border-emerald-500/40 bg-emerald-500/20 px-2 py-0.5 text-emerald-300">200 OK</b><span id="api-latency"></span></span>
                 <button type="button" id="api-copy-btn" class="rounded px-2 py-1 transition-colors hover:text-emerald-300">Copy JSON</button>
               </div>
@@ -689,10 +535,10 @@
       </div>
 
       <!-- Index of every project -->
-      <div id="all-projects" class="container-x pb-24 sm:pb-32">
+      <div id="all-projects" class="container-x pb-20 sm:pb-28">
         <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <h3 class="display-3">All projects</h3>
+            <h3 class="display-3">More projects</h3>
             <p id="project-search-count" class="mt-3 font-mono text-xs text-slate-600" role="status"></p>
           </div>
           <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -713,7 +559,7 @@
         <details class="glass group/arc mt-14">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-7 [&::-webkit-details-marker]:hidden">
             <span>
-              <span class="block font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">archive</span>
+              <span class="block font-mono text-xs uppercase tracking-[0.14em] text-cyan-700 dark:text-cyan-300">archive</span>
               <span class="mt-1 block font-display text-xl font-bold text-slate-900 dark:text-ink sm:text-2xl">Engineering, security &amp; IoT projects</span>
               <span class="mt-1 block text-sm">College and early-career work, 2013–2018 · <span id="archive-count">11</span> projects</span>
             </span>
@@ -725,15 +571,179 @@
       <div id="index-preview" class="index-preview" aria-hidden="true"><img alt="" /></div>
     </section>
 
+    <!-- ============ TECH STACK: four particle planes, one per layer ============ -->
+    <section id="stack" class="section">
+      <div data-quiet data-scene="layers" class="container-x">
+        <p class="eyebrow">[03] // stack</p>
+        <h2 class="section-title max-w-5xl">At home in <span class="text-neon">every layer</span>.</h2>
+        <p class="section-lead">Screen, server, database and the tools around them, with Laravel as my daily driver.</p>
+        <div class="layers">
+            <article class="layer is-front">
+              <span class="layer-ico"><i data-icon="layout" class="h-5 w-5"></i></span>
+              <div>
+                <h3>Front-end</h3>
+                <div class="mt-3 flex flex-wrap gap-2"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript (ES6+)</span><span class="chip">React.js</span><span class="chip">Bootstrap</span><span class="chip">Tailwind CSS</span><span class="chip">Inertia.js</span><span class="chip">Chart.js</span></div>
+              </div>
+            </article>
+            <article class="layer is-back">
+              <span class="layer-ico"><i data-icon="server" class="h-5 w-5"></i></span>
+              <div>
+                <h3>Back-end</h3>
+                <div class="mt-3 flex flex-wrap gap-2"><span class="chip !border-laravel/50 !text-laravel">Laravel</span><span class="chip">PHP</span><span class="chip">CodeIgniter</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Back-end API (REST)</span><span class="chip">C#</span><span class="chip">ASP.NET</span></div>
+              </div>
+            </article>
+            <article class="layer is-data">
+              <span class="layer-ico"><i data-icon="database" class="h-5 w-5"></i></span>
+              <div>
+                <h3>Databases</h3>
+                <div class="mt-3 flex flex-wrap gap-2"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Eloquent ORM</span><span class="chip">Mongoose</span><span class="chip">Data Modeling</span></div>
+              </div>
+            </article>
+            <article class="layer is-tools">
+              <span class="layer-ico"><i data-icon="wrench" class="h-5 w-5"></i></span>
+              <div>
+                <h3>Tools &amp; DevOps</h3>
+                <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Postman</span><span class="chip">Vercel</span><span class="chip">Heroku</span><span class="chip">Vite</span><span class="chip">VS Code</span><span class="chip">Visual Studio</span></div>
+              </div>
+            </article>
+        </div>
+      </div>
+      <div data-scene="dust" class="container-x mt-14 sm:mt-20">
+        <!-- Laravel spotlight -->
+        <article class="reveal card spot relative overflow-hidden p-6 sm:p-8">
+          <span class="hud-corners" style="--hud: rgb(255 45 32 / .8)" aria-hidden="true"></span>
+          <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-laravel/15 blur-3xl" aria-hidden="true"></div>
+          <div class="relative grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center">
+            <div class="grid h-20 w-20 place-items-center rounded-2xl bg-gradient-to-br from-laravel to-rose-700 shadow-[0_0_40px_-6px_rgba(255,45,32,0.7)]"><i data-tech="Laravel" data-color="#ffffff" class="h-11 w-11"></i></div>
+            <div>
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-2xl font-bold">Laravel</h3>
+                <span class="rounded-md border border-laravel/40 bg-laravel/10 px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-laravel">primary stack</span>
+              </div>
+              <p class="mt-3 max-w-3xl leading-relaxed">
+                Laravel 12 + Inertia.js + React + Tailwind CSS on MySQL is the stack behind NCIP-PULSE, PDMIS and my 2026 public-sector platforms. I work with Eloquent ORM and migrations,
+                system health monitoring, multi-level approval workflows, REST APIs, digital document signing, PDF and Excel report generation, and automated alerting.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Laravel 12</span><span class="chip">PHP 8.2</span><span class="chip">Eloquent ORM</span><span class="chip">Inertia.js</span>
+                <span class="chip">Sanctum (API auth)</span><span class="chip">Approval Workflows</span><span class="chip">DomPDF · PhpSpreadsheet</span><span class="chip">Pest</span><span class="chip">Vite</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Constellation: which technologies power which projects -->
+        <article id="constellation" class="reveal card relative mt-6 p-6 max-lg:hidden sm:p-8">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-bold">How my stack connects to my work</h3>
+              <p class="mt-1 text-sm">Hover or tap a technology to light up the projects that use it, or a project to see its stack.</p>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-[0.12em] text-slate-600"><span id="c-count">0</span> links</p>
+          </div>
+          <div id="constellation-graph" class="relative mt-8 grid grid-cols-[minmax(0,1fr)] gap-x-24 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+            <svg id="constellation-lines" class="pointer-events-none absolute inset-0 h-full w-full max-lg:hidden" aria-hidden="true"></svg>
+            <div id="c-tech" class="relative flex flex-wrap content-start gap-2 lg:flex-col lg:items-end"></div>
+            <div id="c-proj" class="relative flex flex-col gap-2"></div>
+          </div>
+        </article>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+          <article class="reveal card card-hover spot p-6">
+            <h3 class="flex items-center gap-2 text-lg font-bold"><i data-icon="code" class="h-5 w-5 text-cyan-700 dark:text-cyan-300"></i> Development focus</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="chip">Full-stack</span><span class="chip">Front-end</span><span class="chip">Back-end</span><span class="chip">Back-end API</span>
+              <span class="chip">Responsive Web App</span><span class="chip">Web Design</span><span class="chip">Unit Testing</span><span class="chip">JavaScript OOP</span>
+            </div>
+          </article>
+          <article class="reveal card card-hover spot p-6">
+            <h3 class="flex items-center gap-2 text-lg font-bold"><i data-icon="shield" class="h-5 w-5 text-cyan-700 dark:text-cyan-300"></i> Systems, data, security &amp; delivery</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="chip">Microsoft Power BI</span><span class="chip">PNPKI Digital Signatures</span><span class="chip">Data Privacy</span>
+              <span class="chip">Sophos Firewall</span><span class="chip">CCTV &amp; Access Control</span><span class="chip">Hardware Troubleshooting</span>
+              <span class="chip">Project Scheduling &amp; Controls</span><span class="chip">Agile Scrum</span>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ INSIGHTS (infographics) ============ -->
+    <section id="insights" data-scene="wave" class="section">
+      <div class="container-x">
+        <div data-quiet>
+          <p class="eyebrow">[04] // insights</p>
+          <h2 class="section-title">From fiber cables <span class="text-neon">to full-stack</span>.</h2>
+          <p class="section-lead">My career in charts. Hover or tap one for details; each has a data table underneath.</p>
+        </div>
+
+        <!-- Career timeline -->
+        <article class="reveal viz card relative mt-16 p-5 sm:p-8" id="viz-career">
+          <span class="hud-corners" aria-hidden="true"></span>
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h3 class="viz-title">Career timeline, 2015 → now</h3>
+              <p class="viz-sub">Roles and training on one time axis, with key milestones marked.</p>
+            </div>
+            <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs" aria-label="Legend">
+              <li class="flex items-center gap-2"><span class="h-2 w-4 rounded-full bg-gradient-to-r from-cyan-500 to-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.7)]"></span>Current role</li>
+              <li class="flex items-center gap-2"><span class="h-2 w-4 rounded-full bg-slate-500/60 dark:bg-slate-600/80 border border-white/10"></span>Past role</li>
+              <li class="flex items-center gap-2"><span class="h-2 w-4 rounded-full bg-gradient-to-r from-violet-600 to-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.5)]"></span>Training</li>
+              <li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rotate-45 rounded-[2px] bg-gradient-to-tr from-cyan-400 to-white shadow-[0_0_8px_rgba(34,211,238,0.9)]"></span>Milestone</li>
+            </ul>
+          </div>
+          <div id="career-chart" class="viz-plot mt-8"></div>
+          <div id="career-table"></div>
+        </article>
+
+        <div id="more-charts" class="more-charts mt-6 grid gap-6 lg:grid-cols-12">
+          <!-- Learning hours -->
+          <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-7" id="viz-hours">
+            <h3 class="viz-title">Training hours by year</h3>
+            <p class="viz-sub"><span class="font-semibold text-slate-900 dark:text-ink" id="hours-total">789</span> hours of formal training and certification since 2023.</p>
+            <div id="hours-chart" class="viz-plot mt-8"></div>
+            <div id="hours-table"></div>
+          </article>
+
+          <!-- Tech usage -->
+          <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-5" id="viz-tech">
+            <h3 class="viz-title">Most-used technologies</h3>
+            <p class="viz-sub">How many of my projects use each one. <span class="font-semibold text-laravel">Laravel</span> is highlighted.</p>
+            <div id="tech-chart" class="viz-plot mt-7 space-y-3"></div>
+            <div id="tech-table"></div>
+          </article>
+
+          <!-- Portfolio composition -->
+          <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-5 xl:col-span-4" id="viz-mix">
+            <h3 class="viz-title">Portfolio by discipline</h3>
+            <p class="viz-sub"><span class="font-semibold text-slate-900 dark:text-ink" id="mix-total">26</span> projects across three disciplines.</p>
+            <div id="mix-chart" class="viz-plot mt-8"></div>
+            <div id="mix-table"></div>
+          </article>
+
+          <!-- Systems delivered -->
+          <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-7 xl:col-span-8" id="viz-systems">
+            <span class="hud-corners" aria-hidden="true"></span>
+            <h3 class="viz-title">Public-sector systems delivered</h3>
+            <p class="viz-sub">Each node is a system, or a new version of one, that I built, enhanced or deployed for a national government agency.</p>
+            <div id="systems-chart" class="mt-8 grid gap-8 sm:grid-cols-2 xl:grid-cols-3 xl:gap-6"></div>
+          </article>
+        </div>
+        <button type="button" id="more-charts-btn" class="btn-ghost mt-6 w-full sm:w-auto" aria-expanded="false" aria-controls="more-charts">Show more charts</button>
+      </div>
+    </section>
+
     <!-- ============ EXPERIENCE ============ -->
     <section id="experience" data-scene="helix" class="section">
       <div class="container-x">
         <!-- Sticky split-screen: heading stays put while the timeline scrolls -->
         <div class="grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.6fr)] lg:gap-16">
-          <div class="lg:sticky lg:top-28 lg:self-start">
+          <div data-quiet class="lg:sticky lg:top-28 lg:self-start">
             <p class="eyebrow">[05] // experience</p>
             <h2 class="section-title">The road <span class="text-neon">so far</span>.</h2>
             <p class="section-lead">Roles, wins and turning points, most recent first.</p>
+            <button type="button" id="tl-all" class="btn-ghost btn-sm mt-6" aria-expanded="false">Open every entry</button>
             <div class="mt-10 hidden lg:block" aria-hidden="true">
               <p id="tl-year" class="tl-year">2026</p>
               <p id="tl-now" class="mt-2 text-base font-semibold text-slate-900 dark:text-ink">Information System Analyst II</p>
@@ -744,13 +754,13 @@
           <div id="tl-wrap" class="relative">
             <div id="tl-fill" class="absolute bottom-2 left-[19px] top-2 z-[1] w-[2px] origin-top scale-y-0 rounded-full bg-gradient-to-b from-cyan-400 via-violet-500 to-laravel shadow-[0_0_14px_rgba(34,211,238,0.85)] sm:left-[22.5px]" aria-hidden="true"></div>
             <div class="bus absolute bottom-2 left-[19px] top-2 w-px bg-gradient-to-b from-cyan-400 via-slate-300 to-transparent dark:via-cyan-300/15 sm:left-[23px]" aria-hidden="true"></div>
-            <ol id="timeline" class="relative space-y-8"></ol>
+            <ol id="timeline" class="relative space-y-4"></ol>
           </div>
         </div>
 
         <!-- Professional certifications -->
-        <div class="mt-32">
-          <div>
+        <div class="mt-20 sm:mt-28">
+          <div data-quiet>
             <h3 class="display-3">Professional certifications</h3>
             <p class="mt-4 max-w-2xl text-base sm:text-lg">Project management credentials earned in August 2026: 108 hours of instructor-led leadership and management training.</p>
           </div>
@@ -758,11 +768,11 @@
             <article class="reveal foil tilt is-amber">
               <div class="flex items-start justify-between gap-3">
                 <span class="holo-badge holo-amber" aria-hidden="true">CPMS</span>
-                <span class="rounded-md border border-slate-900/15 bg-white/60 px-2 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:border-white/15 dark:bg-white/10 dark:text-ink">60 hrs</span>
+                <span class="rounded-md border border-slate-900/15 bg-white/60 px-2 py-1 font-mono text-xs font-semibold text-slate-700 dark:border-white/15 dark:bg-white/10 dark:text-ink">60 hrs</span>
               </div>
               <h4 class="mt-10 text-2xl font-bold leading-tight">Certified Project Management Specialist</h4>
               <p class="mt-1 text-sm">NievGen · Makati City · Aug 26, 2026</p>
-              <p class="mt-3 font-mono text-[11px]">credential_id: <span class="font-semibold text-slate-800 dark:text-ink">CPMS-082626001</span></p>
+              <p class="mt-3 font-mono text-xs">credential_id: <span class="font-semibold text-slate-800 dark:text-ink">CPMS-082626001</span></p>
               <div class="mt-auto flex flex-wrap gap-2 pt-5">
                 <a href="./assets/certificates/CPMS-082626001.pdf" target="_blank" rel="noopener" class="btn-ghost btn-sm"><i data-icon="award" class="h-3.5 w-3.5"></i> View certificate</a>
                 <a href="https://www.nievgen.com/VERIFY.html" target="_blank" rel="noopener" class="btn-ghost btn-sm"><i data-icon="check" class="h-3.5 w-3.5"></i> Verify</a>
@@ -771,11 +781,11 @@
             <article class="reveal foil tilt is-emerald">
               <div class="flex items-start justify-between gap-3">
                 <span class="holo-badge holo-emerald" aria-hidden="true">CASM</span>
-                <span class="rounded-md border border-slate-900/15 bg-white/60 px-2 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:border-white/15 dark:bg-white/10 dark:text-ink">24 hrs</span>
+                <span class="rounded-md border border-slate-900/15 bg-white/60 px-2 py-1 font-mono text-xs font-semibold text-slate-700 dark:border-white/15 dark:bg-white/10 dark:text-ink">24 hrs</span>
               </div>
               <h4 class="mt-10 text-2xl font-bold leading-tight">Certified Agile Scrum Master</h4>
               <p class="mt-1 text-sm">NievGen · Makati City · Aug 13, 2026</p>
-              <p class="mt-3 font-mono text-[11px]">credential_id: <span class="font-semibold text-slate-800 dark:text-ink">CASM-081326001</span></p>
+              <p class="mt-3 font-mono text-xs">credential_id: <span class="font-semibold text-slate-800 dark:text-ink">CASM-081326001</span></p>
               <div class="mt-auto flex flex-wrap gap-2 pt-5">
                 <a href="./assets/certificates/CASM-081326001.pdf" target="_blank" rel="noopener" class="btn-ghost btn-sm"><i data-icon="award" class="h-3.5 w-3.5"></i> View certificate</a>
                 <a href="https://www.nievgen.com/VERIFY.html" target="_blank" rel="noopener" class="btn-ghost btn-sm"><i data-icon="check" class="h-3.5 w-3.5"></i> Verify</a>
@@ -784,11 +794,11 @@
             <article class="reveal foil tilt is-sky">
               <div class="flex items-start justify-between gap-3">
                 <span class="holo-badge holo-sky" aria-hidden="true">CPSCA</span>
-                <span class="rounded-md border border-slate-900/15 bg-white/60 px-2 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:border-white/15 dark:bg-white/10 dark:text-ink">24 hrs</span>
+                <span class="rounded-md border border-slate-900/15 bg-white/60 px-2 py-1 font-mono text-xs font-semibold text-slate-700 dark:border-white/15 dark:bg-white/10 dark:text-ink">24 hrs</span>
               </div>
               <h4 class="mt-10 text-2xl font-bold leading-tight">Certified Project Scheduling and Controls Analyst</h4>
               <p class="mt-1 text-sm">NievGen · Makati City · Aug 5, 2026</p>
-              <p class="mt-3 font-mono text-[11px]">credential_id: <span class="font-semibold text-slate-800 dark:text-ink">CPSCA-080526001</span></p>
+              <p class="mt-3 font-mono text-xs">credential_id: <span class="font-semibold text-slate-800 dark:text-ink">CPSCA-080526001</span></p>
               <div class="mt-auto flex flex-wrap gap-2 pt-5">
                 <a href="./assets/certificates/CPSCA-080526001.pdf" target="_blank" rel="noopener" class="btn-ghost btn-sm"><i data-icon="award" class="h-3.5 w-3.5"></i> View certificate</a>
                 <a href="https://www.nievgen.com/VERIFY.html" target="_blank" rel="noopener" class="btn-ghost btn-sm"><i data-icon="check" class="h-3.5 w-3.5"></i> Verify</a>
@@ -828,6 +838,7 @@
           <article class="reveal card p-6 sm:p-8">
             <h3 class="flex items-center gap-2 text-xl font-bold"><i data-icon="book" class="h-5 w-5 text-cyan-700 dark:text-cyan-300"></i> Training</h3>
             <ul id="training-list" class="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2"></ul>
+            <button type="button" id="training-all" class="btn-ghost btn-sm mt-6 sm:hidden" aria-expanded="false" aria-controls="training-list">Show all training</button>
           </article>
         </div>
       </div>
@@ -837,7 +848,7 @@
     <section id="notes" data-scene="wave" class="section">
       <div class="container-x">
         <div>
-          <div>
+          <div data-quiet>
             <p class="eyebrow">[06] // notes</p>
             <h2 class="section-title max-w-5xl">Things I've <span class="text-neon">learned building</span>.</h2>
             <p class="section-lead">Short, practical write-ups from real projects.</p>
@@ -861,7 +872,7 @@
     <!-- ============ CONTACT ============ -->
     <section id="contact" data-scene="contact" class="section">
       <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <div>
+        <div data-quiet>
           <p class="eyebrow">[07] // contact</p>
           <h2 data-i18n="contact-title" class="section-title">Let's build <span class="text-neon">something useful</span>.</h2>
           <p data-i18n="contact-lead" class="section-lead">Have a project, a role, or an information system that needs work? Send a message and I'll get back to you.</p>
@@ -870,25 +881,25 @@
             <li class="flex items-center gap-4">
               <a href="mailto:raychardatienza@gmail.com" class="group -m-2 flex min-w-0 items-center gap-4 rounded-2xl p-2 transition hover:bg-white/60 dark:hover:bg-white/[0.03]">
                 <span class="grid h-12 w-12 flex-none place-items-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-700 transition group-hover:shadow-[0_0_20px_-4px_rgba(34,211,238,0.6)] dark:text-cyan-300"><i data-icon="mail" class="h-5 w-5"></i></span>
-                <span class="min-w-0"><span class="block font-mono text-[10.5px] uppercase tracking-[0.18em]">email</span><span class="block truncate font-semibold text-slate-900 group-hover:text-cyan-700 dark:text-ink dark:group-hover:text-cyan-300">raychardatienza@gmail.com</span></span>
+                <span class="min-w-0"><span class="block font-mono text-xs uppercase tracking-[0.12em]">email</span><span class="block truncate font-semibold text-slate-900 group-hover:text-cyan-700 dark:text-ink dark:group-hover:text-cyan-300">raychardatienza@gmail.com</span></span>
               </a>
               <button type="button" id="copy-email" class="icon-btn h-9 w-9 flex-none" aria-label="Copy email address" title="Copy email"><i data-icon="copy" class="h-4 w-4"></i></button>
             </li>
             <li>
               <a href="https://www.linkedin.com/in/raychardatienza/" target="_blank" rel="noopener" class="group -m-2 flex items-center gap-4 rounded-2xl p-2 transition hover:bg-white/60 dark:hover:bg-white/[0.03]">
                 <span class="grid h-12 w-12 place-items-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-700 transition group-hover:shadow-[0_0_20px_-4px_rgba(34,211,238,0.6)] dark:text-cyan-300"><i data-icon="linkedin" class="h-5 w-5"></i></span>
-                <span><span class="block font-mono text-[10.5px] uppercase tracking-[0.18em]">linkedin</span><span class="font-semibold text-slate-900 group-hover:text-cyan-700 dark:text-ink dark:group-hover:text-cyan-300">in/raychardatienza</span></span>
+                <span><span class="block font-mono text-xs uppercase tracking-[0.12em]">linkedin</span><span class="font-semibold text-slate-900 group-hover:text-cyan-700 dark:text-ink dark:group-hover:text-cyan-300">in/raychardatienza</span></span>
               </a>
             </li>
             <li>
               <a href="https://github.com/raychardatienza" target="_blank" rel="noopener" class="group -m-2 flex items-center gap-4 rounded-2xl p-2 transition hover:bg-white/60 dark:hover:bg-white/[0.03]">
                 <span class="grid h-12 w-12 place-items-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-700 transition group-hover:shadow-[0_0_20px_-4px_rgba(34,211,238,0.6)] dark:text-cyan-300"><i data-icon="github" class="h-5 w-5"></i></span>
-                <span><span class="block font-mono text-[10.5px] uppercase tracking-[0.18em]">github</span><span class="font-semibold text-slate-900 group-hover:text-cyan-700 dark:text-ink dark:group-hover:text-cyan-300">@raychardatienza</span></span>
+                <span><span class="block font-mono text-xs uppercase tracking-[0.12em]">github</span><span class="font-semibold text-slate-900 group-hover:text-cyan-700 dark:text-ink dark:group-hover:text-cyan-300">@raychardatienza</span></span>
               </a>
             </li>
             <li class="flex items-center gap-4">
               <span class="grid h-12 w-12 place-items-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300"><i data-icon="pin" class="h-5 w-5"></i></span>
-              <span><span class="block font-mono text-[10.5px] uppercase tracking-[0.18em]">based in</span><span class="font-semibold text-slate-900 dark:text-ink">Quezon City, Metro Manila, Philippines</span></span>
+              <span><span class="block font-mono text-xs uppercase tracking-[0.12em]">based in</span><span class="font-semibold text-slate-900 dark:text-ink">Quezon City, Metro Manila, Philippines</span></span>
             </li>
           </ul>
         </div>
@@ -897,7 +908,7 @@
           <span class="hud-corners" aria-hidden="true"></span>
           <div class="flex items-center gap-2 border-b border-slate-200/80 px-5 py-3 dark:border-cyan-300/10">
             <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-            <span class="ml-2 font-mono text-[11px] text-slate-600">~/contact/send-message.sh</span>
+            <span class="ml-2 font-mono text-xs text-slate-600">~/contact/send-message.sh</span>
           </div>
           <form id="contact-form" class="flex flex-1 flex-col gap-5 p-6 sm:p-8" novalidate>
             <!-- Honeypot field for spam bots (Web3Forms) -->
@@ -918,7 +929,7 @@
             </div>
             <div class="flex flex-1 flex-col">
               <label for="cf-message" class="label">message</label>
-              <textarea id="cf-message" name="message" rows="6" class="field flex-1 resize-y" placeholder="Tell me a bit about what you need…" required minlength="10"></textarea>
+              <textarea id="cf-message" name="message" rows="5" class="field flex-1 resize-y" placeholder="Tell me a bit about what you need…" required minlength="10"></textarea>
             </div>
             <div class="flex flex-wrap items-center gap-3">
               <button id="cf-submit" type="submit" class="btn-primary w-full sm:w-auto">
@@ -933,7 +944,7 @@
     </section>
 
     <!-- ============ CLOSING: back over the islands ============ -->
-    <section id="cta" data-scene="finale" class="scrim relative flex min-h-[100svh] flex-col items-center justify-end overflow-x-clip px-4 pb-16 pt-40 text-center sm:pb-20">
+    <section id="cta" data-scene="finale" class="scrim relative flex min-h-[100svh] flex-col items-center justify-end overflow-x-clip px-4 pb-16 pt-40 text-center sm:pb-20" data-quiet>
       <p class="eyebrow justify-center">[end] // thanks for scrolling</p>
       <h2 class="finale-title">Ready when <span class="text-neon">you are</span>.</h2>
       <p class="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">A role, a project, or a system that needs fixing: I reply to every message.</p>
@@ -947,7 +958,15 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="relative border-t border-slate-200/80 bg-white/70 py-10 dark:border-cyan-300/10 dark:bg-void-950/70">
-    <div class="container-x flex flex-col items-center justify-between gap-4 text-sm sm:flex-row">
+    <div class="container-x mb-8 flex flex-wrap items-center justify-center gap-2 sm:justify-start" role="group" aria-label="Page tools">
+      <button id="motion-toggle" type="button" class="tool-btn" aria-pressed="true"><i data-icon="orbit" class="h-4 w-4"></i><span id="motion-label">Animations on</span></button>
+      <button id="sound-toggle" type="button" class="tool-btn" aria-pressed="false"><span class="soundwave" aria-hidden="true"><span class="soundwave-bar"></span><span class="soundwave-bar"></span><span class="soundwave-bar"></span><span class="soundwave-bar"></span></span>Sound</button>
+      <button type="button" data-open-terminal class="tool-btn"><span aria-hidden="true">›_</span>Terminal <kbd class="max-sm:hidden">/</kbd></button>
+      <button type="button" id="open-vcard-btn" class="tool-btn"><i data-icon="qr" class="h-4 w-4"></i>Contact card &amp; QR</button>
+      <button type="button" id="print-dossier-btn" class="tool-btn"><i data-icon="file" class="h-4 w-4"></i>1-page dossier</button>
+      <button type="button" id="open-telemetry-btn" class="tool-btn"><i data-icon="pulse" class="h-4 w-4"></i>Page telemetry</button>
+    </div>
+    <div class="container-x flex flex-col items-center justify-between gap-4 text-sm sm:flex-row sm:!pr-24">
       <p class="font-mono text-xs">© <span id="year">2026</span> Raychard E. Atienza · <span class="text-emerald-700 dark:text-emerald-400">●</span> system status: online · Information System Analyst II</p>
       <div class="flex items-center gap-2">
         <a href="https://github.com/raychardatienza" target="_blank" rel="noopener" class="icon-btn h-9 w-9" aria-label="GitHub"><i data-icon="github" class="h-4 w-4"></i></a>
@@ -967,8 +986,8 @@
     <div class="relative flex h-[min(72vh,560px)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-cyan-300/25 bg-[#060a16]/95 text-[13px] text-slate-300 shadow-[0_30px_100px_-20px_rgba(34,211,238,0.45)]">
       <div class="flex items-center gap-2 border-b border-cyan-300/10 px-4 py-3">
         <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-        <h2 id="term-title" class="ml-2 font-mono text-[11px] font-normal text-slate-600">raychard@portfolio: ~</h2>
-        <button type="button" id="term-close" class="ml-auto rounded-md px-2 py-1 font-mono text-[11px] text-slate-600 hover:bg-white/5 hover:text-cyan-300" aria-label="Close terminal">esc ✕</button>
+        <h2 id="term-title" class="ml-2 font-mono text-xs font-normal text-slate-600">raychard@portfolio: ~</h2>
+        <button type="button" id="term-close" class="ml-auto rounded-md px-2 py-1 font-mono text-xs text-slate-600 hover:bg-white/5 hover:text-cyan-300" aria-label="Close terminal">esc ✕</button>
       </div>
       <div id="term-out" class="flex-1 overflow-y-auto px-4 py-3 font-mono leading-relaxed" aria-live="polite"></div>
       <form id="term-form" class="flex items-center gap-2 border-t border-cyan-300/10 px-4 py-3 font-mono" autocomplete="off">
@@ -984,10 +1003,10 @@
       <div class="flex items-center gap-3 border-b border-slate-200/80 px-4 py-3.5 dark:border-white/10">
         <svg class="h-5 w-5 text-cyan-700 dark:text-cyan-400 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
         <input id="cmd-input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-results" aria-label="Search pages, projects and actions" class="flex-1 bg-transparent text-sm text-slate-900 placeholder-slate-400 outline-none dark:text-ink dark:placeholder-slate-500" placeholder="Search projects, sections and actions" autocomplete="off" spellcheck="false" />
-        <span class="rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:bg-white/10 dark:text-slate-400">ESC</span>
+        <span class="rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-xs text-slate-600 dark:bg-white/10 dark:text-slate-400">ESC</span>
       </div>
       <div id="cmd-results" role="listbox" aria-label="Results" class="max-h-[58vh] space-y-1 overflow-y-auto p-2 font-sans"></div>
-      <div class="flex items-center justify-between border-t border-slate-200/80 px-4 py-2.5 font-mono text-[11px] text-slate-600 dark:border-white/10">
+      <div class="flex items-center justify-between border-t border-slate-200/80 px-4 py-2.5 font-mono text-xs text-slate-600 dark:border-white/10">
         <div class="flex items-center gap-3">
           <span><kbd class="rounded border border-slate-300 bg-slate-100 px-1 dark:border-white/10 dark:bg-white/5">↑↓</kbd> navigate</span>
           <span><kbd class="rounded border border-slate-300 bg-slate-100 px-1 dark:border-white/10 dark:bg-white/5">↵</kbd> select</span>
@@ -1005,34 +1024,34 @@
 
   <!-- Page telemetry: real measurements of this page, taken in the visitor's browser -->
   <div id="telemetry-drawer" class="modal is-side hidden" role="dialog" aria-modal="true" aria-labelledby="telemetry-title">
-    <div class="flex h-full w-full max-w-xl flex-col overflow-hidden border border-cyan-400/30 bg-[#070b14] p-5 font-mono text-xs text-slate-300 sm:h-[92vh] sm:rounded-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h2 id="telemetry-title" class="text-sm font-bold !text-cyan-300">Page telemetry</h2>
-        <button type="button" data-close class="p-btn">Close</button>
+    <div class="flex h-full w-full max-w-xl flex-col overflow-hidden border border-slate-200 bg-white dark:border-cyan-400/30 dark:bg-[#070b14] p-5 font-mono text-xs text-slate-600 dark:text-slate-300 sm:h-[92vh] sm:rounded-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
+        <h2 id="telemetry-title" class="text-sm font-bold !text-cyan-800 dark:!text-cyan-300">Page telemetry</h2>
+        <button type="button" data-close class="btn-ghost btn-sm">Close</button>
       </div>
-      <p class="mt-3 font-sans text-sm leading-relaxed text-slate-400">Live measurements of this page, taken by your browser just now. Nothing is sent anywhere.</p>
-      <dl class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"><div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt class="text-[10.5px] text-slate-400">First paint</dt><dd id="tel-paint" class="mt-1 text-lg font-bold tabular-nums text-emerald-300">–</dd></div><div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt class="text-[10.5px] text-slate-400">Page loaded</dt><dd id="tel-load" class="mt-1 text-lg font-bold tabular-nums text-emerald-300">–</dd></div><div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt class="text-[10.5px] text-slate-400">3D frame rate</dt><dd id="tel-fps" class="mt-1 text-lg font-bold tabular-nums text-cyan-300">–</dd></div><div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt class="text-[10.5px] text-slate-400">3D particles</dt><dd id="tel-particles" class="mt-1 text-lg font-bold tabular-nums text-cyan-300">–</dd></div><div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt class="text-[10.5px] text-slate-400">Files</dt><dd id="tel-requests" class="mt-1 text-lg font-bold tabular-nums text-ink">–</dd></div><div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt class="text-[10.5px] text-slate-400">Total size</dt><dd id="tel-size" class="mt-1 text-lg font-bold tabular-nums text-ink">–</dd></div><div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt class="text-[10.5px] text-slate-400">Elements</dt><dd id="tel-dom" class="mt-1 text-lg font-bold tabular-nums text-ink">–</dd></div><div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt class="text-[10.5px] text-slate-400">Round trip</dt><dd id="tel-ping" class="mt-1 text-lg font-bold tabular-nums text-ink">–</dd></div></dl>
-      <p class="mb-2 mt-5 text-[11px] text-slate-400">Files, in loading order</p>
-      <div id="tel-trace-list" class="flex-1 space-y-1 overflow-y-auto pr-1 text-[11px]" tabindex="0" aria-label="Files loaded by this page"></div>
-      <div class="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3"><span class="text-[11px] text-slate-400">HTML, CSS and JavaScript. No framework, no tracking.</span><button type="button" id="tel-ping-btn" class="p-btn is-mint">Measure again</button></div>
+      <p class="mt-3 font-sans text-sm leading-relaxed text-slate-600 dark:text-slate-400">Live measurements of this page, taken by your browser just now. Nothing is sent anywhere.</p>
+      <dl class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"><div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] p-3"><dt class="text-xs text-slate-600 dark:text-slate-400">First paint</dt><dd id="tel-paint" class="mt-1 text-lg font-bold tabular-nums text-emerald-700 dark:text-emerald-300">–</dd></div><div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] p-3"><dt class="text-xs text-slate-600 dark:text-slate-400">Page loaded</dt><dd id="tel-load" class="mt-1 text-lg font-bold tabular-nums text-emerald-700 dark:text-emerald-300">–</dd></div><div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] p-3"><dt class="text-xs text-slate-600 dark:text-slate-400">3D frame rate</dt><dd id="tel-fps" class="mt-1 text-lg font-bold tabular-nums text-cyan-700 dark:text-cyan-300">–</dd></div><div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] p-3"><dt class="text-xs text-slate-600 dark:text-slate-400">3D particles</dt><dd id="tel-particles" class="mt-1 text-lg font-bold tabular-nums text-cyan-700 dark:text-cyan-300">–</dd></div><div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] p-3"><dt class="text-xs text-slate-600 dark:text-slate-400">Files</dt><dd id="tel-requests" class="mt-1 text-lg font-bold tabular-nums text-slate-900 dark:text-ink">–</dd></div><div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] p-3"><dt class="text-xs text-slate-600 dark:text-slate-400">Total size</dt><dd id="tel-size" class="mt-1 text-lg font-bold tabular-nums text-slate-900 dark:text-ink">–</dd></div><div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] p-3"><dt class="text-xs text-slate-600 dark:text-slate-400">Elements</dt><dd id="tel-dom" class="mt-1 text-lg font-bold tabular-nums text-slate-900 dark:text-ink">–</dd></div><div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] p-3"><dt class="text-xs text-slate-600 dark:text-slate-400">Round trip</dt><dd id="tel-ping" class="mt-1 text-lg font-bold tabular-nums text-slate-900 dark:text-ink">–</dd></div></dl>
+      <p class="mb-2 mt-5 text-xs text-slate-600 dark:text-slate-400">Files, in loading order</p>
+      <div id="tel-trace-list" class="flex-1 space-y-1 overflow-y-auto pr-1 text-xs" tabindex="0" aria-label="Files loaded by this page"></div>
+      <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 dark:border-white/10 pt-3"><span class="text-xs text-slate-600 dark:text-slate-400">HTML, CSS and JavaScript. No framework, no tracking.</span><button type="button" id="tel-ping-btn" class="btn-primary btn-sm">Measure again</button></div>
     </div>
   </div>
 
   <!-- Contact card -->
   <div id="vcard-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="vcard-title">
-    <div class="w-full max-w-sm overflow-hidden rounded-3xl border border-cyan-400/30 bg-[#070b14] p-6 text-center font-mono text-xs text-slate-300 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3"><h2 class="text-sm font-bold !text-cyan-300">Connect with Raychard</h2><button type="button" data-close class="p-btn">Close</button></div>
-      <div class="mx-auto mt-6 w-48 rounded-2xl bg-white p-3">
+    <div class="w-full max-w-sm overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-cyan-400/30 dark:bg-[#070b14] p-6 text-center font-mono text-xs text-slate-600 shadow-2xl dark:text-slate-300">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3"><h2 class="text-sm font-bold !text-cyan-800 dark:!text-cyan-300">Connect with Raychard</h2><button type="button" data-close class="btn-ghost btn-sm">Close</button></div>
+      <div class="mx-auto mt-6 w-48 rounded-2xl border border-slate-200 bg-white p-3 dark:border-transparent">
         <!-- Scannable QR code for https://raychardatienza.github.io/portfolio/ -->
         <svg viewBox="-1 -1 35 35" shape-rendering="crispEdges" role="img" aria-label="QR code that opens this portfolio"><path fill="#07090e" d="M0 0h7v1h-7zM9 0h2v1h-2zM13 0h1v1h-1zM16 0h2v1h-2zM19 0h2v1h-2zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM13 1h5v1h-5zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h2v1h-2zM15 2h6v1h-6zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM14 3h3v1h-3zM19 3h6v1h-6zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM17 4h2v1h-2zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM13 5h1v1h-1zM15 5h4v1h-4zM20 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h2v1h-2zM15 7h1v1h-1zM18 7h1v1h-1zM21 7h3v1h-3zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h1v1h-1zM11 8h3v1h-3zM15 8h3v1h-3zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h1v1h-1zM4 9h2v1h-2zM12 9h1v1h-1zM16 9h1v1h-1zM18 9h6v1h-6zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM3 10h2v1h-2zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h2v1h-2zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h2v1h-2zM25 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM1 11h2v1h-2zM4 11h1v1h-1zM7 11h1v1h-1zM12 11h1v1h-1zM14 11h2v1h-2zM20 11h5v1h-5zM26 11h1v1h-1zM28 11h5v1h-5zM0 12h7v1h-7zM8 12h5v1h-5zM18 12h1v1h-1zM21 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM31 12h2v1h-2zM0 13h2v1h-2zM5 13h1v1h-1zM11 13h1v1h-1zM13 13h4v1h-4zM20 13h5v1h-5zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM1 14h1v1h-1zM3 14h5v1h-5zM9 14h1v1h-1zM12 14h1v1h-1zM18 14h2v1h-2zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h3v1h-3zM16 15h1v1h-1zM19 15h3v1h-3zM23 15h1v1h-1zM25 15h2v1h-2zM29 15h2v1h-2zM1 16h1v1h-1zM4 16h1v1h-1zM6 16h7v1h-7zM17 16h3v1h-3zM22 16h4v1h-4zM27 16h3v1h-3zM32 16h1v1h-1zM1 17h1v1h-1zM7 17h1v1h-1zM9 17h2v1h-2zM14 17h1v1h-1zM16 17h5v1h-5zM23 17h1v1h-1zM25 17h3v1h-3zM29 17h2v1h-2zM32 17h1v1h-1zM3 18h1v1h-1zM5 18h3v1h-3zM10 18h1v1h-1zM12 18h2v1h-2zM15 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h4v1h-4zM30 18h2v1h-2zM0 19h6v1h-6zM11 19h8v1h-8zM24 19h8v1h-8zM0 20h2v1h-2zM5 20h3v1h-3zM9 20h1v1h-1zM14 20h3v1h-3zM19 20h7v1h-7zM28 20h2v1h-2zM32 20h1v1h-1zM0 21h1v1h-1zM2 21h2v1h-2zM5 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h5v1h-5zM20 22h3v1h-3zM27 22h2v1h-2zM30 22h2v1h-2zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h2v1h-2zM7 23h1v1h-1zM9 23h3v1h-3zM14 23h2v1h-2zM18 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM26 23h2v1h-2zM29 23h2v1h-2zM0 24h1v1h-1zM6 24h4v1h-4zM12 24h1v1h-1zM14 24h4v1h-4zM22 24h7v1h-7zM31 24h2v1h-2zM8 25h3v1h-3zM16 25h1v1h-1zM18 25h4v1h-4zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h3v1h-3zM13 26h4v1h-4zM18 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM13 27h1v1h-1zM15 27h1v1h-1zM20 27h5v1h-5zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM12 29h2v1h-2zM15 29h2v1h-2zM20 29h6v1h-6zM28 29h2v1h-2zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h2v1h-2zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM12 31h3v1h-3zM16 31h1v1h-1zM19 31h4v1h-4zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h2v1h-2zM17 32h1v1h-1zM19 32h2v1h-2zM22 32h3v1h-3zM27 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"/></svg>
       </div>
-      <p id="vcard-title" class="mt-5 font-display text-lg font-bold text-white">Raychard E. Atienza</p>
-      <p class="mt-1 text-[11px] text-slate-300">Information System Analyst II</p>
-      <p class="mt-0.5 text-[11px] text-slate-400">CPMS · CASM · CPSCA</p>
-      <p class="mt-0.5 text-[11px] text-cyan-300">Quezon City, Metro Manila, PH</p>
+      <p id="vcard-title" class="mt-5 font-display text-lg font-bold text-slate-900 dark:text-white">Raychard E. Atienza</p>
+      <p class="mt-1 text-xs text-slate-700 dark:text-slate-300">Information System Analyst II</p>
+      <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">CPMS · CASM · CPSCA</p>
+      <p class="mt-0.5 text-xs text-cyan-800 dark:text-cyan-300">Quezon City, Metro Manila, PH</p>
       <div class="mt-6 flex flex-col gap-2">
-        <button type="button" id="download-vcard-btn" class="btn w-full bg-cyan-400 !py-2.5 text-void-950 hover:bg-cyan-300"><i data-icon="download" class="h-4 w-4"></i>Save contact</button>
-        <button type="button" id="copy-share-link" class="btn w-full border border-white/15 !py-2.5 text-ink hover:border-cyan-300/60"><i data-icon="copy" class="h-4 w-4"></i>Copy portfolio link</button>
+        <button type="button" id="download-vcard-btn" class="btn-primary w-full !py-2.5"><i data-icon="download" class="h-4 w-4"></i>Save contact</button>
+        <button type="button" id="copy-share-link" class="btn-ghost w-full !py-2.5"><i data-icon="copy" class="h-4 w-4"></i>Copy portfolio link</button>
       </div>
     </div>
   </div>
@@ -1044,8 +1063,8 @@
         <div class="flex flex-wrap items-center gap-3">
           <span id="pulse-modal-dot" class="h-3 w-3 rounded-full"></span>
           <h2 id="pulse-modal-title" class="text-base font-bold tracking-wide !text-white sm:text-lg"></h2>
-          <span id="pulse-modal-http" class="rounded border border-[#00ffcc]/30 bg-[#00ffcc]/15 px-2 py-0.5 text-[10px] font-bold text-[#00ffcc]"></span>
-          <span class="rounded border border-[#ffcc00]/40 bg-[#ffcc00]/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#ffcc00]">Simulated</span>
+          <span id="pulse-modal-http" class="rounded border border-[#00ffcc]/30 bg-[#00ffcc]/15 px-2 py-0.5 text-xs font-bold text-[#00ffcc]"></span>
+          <span class="rounded border border-[#ffcc00]/40 bg-[#ffcc00]/10 px-1.5 py-0.5 text-xs font-bold uppercase text-[#ffcc00]">Simulated</span>
         </div>
         <button type="button" data-close class="p-btn">Close</button>
       </div>
@@ -1055,18 +1074,18 @@
           <div class="flex gap-2"><button type="button" id="pulse-modal-pdf-btn" class="p-btn is-mint"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg>PDF</button><button type="button" id="pulse-modal-csv-btn" class="p-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>CSV</button></div>
         </div>
         <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3" role="tablist" aria-label="Report sections">
-          <button type="button" role="tab" aria-selected="true" data-modal-tab="telemetry" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Latency</button><button type="button" role="tab" aria-selected="false" data-modal-tab="heatmap" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>90-day history</button><button type="button" role="tab" aria-selected="false" data-modal-tab="incidents" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>Incidents<b id="pulse-modal-inc-badge" class="rounded-full bg-[#ff0055]/25 px-1.5 text-[10px] text-[#ff7aa5]"></b></button><button type="button" role="tab" aria-selected="false" data-modal-tab="diagnostics" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Network probe</button>
+          <button type="button" role="tab" aria-selected="true" data-modal-tab="telemetry" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Latency</button><button type="button" role="tab" aria-selected="false" data-modal-tab="heatmap" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>90-day history</button><button type="button" role="tab" aria-selected="false" data-modal-tab="incidents" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>Incidents<b id="pulse-modal-inc-badge" class="rounded-full bg-[#ff0055]/25 px-1.5 text-xs text-[#ff7aa5]"></b></button><button type="button" role="tab" aria-selected="false" data-modal-tab="diagnostics" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Network probe</button>
         </div>
         <div id="pulse-mtab-telemetry" class="space-y-5">
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4"><div class="p-box"><span class="p-label">Last 24 hours</span><div id="pulse-modal-24h" class="mt-1 text-2xl font-bold text-[#00ffcc]"></div><div class="mt-2 flex justify-between border-t border-white/10 pt-2 text-[10px] text-white/60"><span>Ping</span><strong id="pulse-modal-ping" class="text-white"></strong></div></div><div class="p-box"><span class="p-label">Last 7 days</span><div id="pulse-modal-7d" class="mt-1 text-2xl font-bold text-[#00ffcc]"></div><div class="mt-2 flex justify-between border-t border-white/10 pt-2 text-[10px] text-white/60"><span>SSL</span><strong id="pulse-modal-ssl" class="text-white"></strong></div></div><div class="p-box"><span class="p-label">Last 30 days</span><div id="pulse-modal-30d" class="mt-1 text-2xl font-bold text-[#00ffcc]"></div><div class="mt-2 flex justify-between border-t border-white/10 pt-2 text-[10px] text-white/60"><span>Target</span><strong  class="text-white">99.0%</strong></div></div><div class="p-box"><span class="p-label">This month</span><div id="pulse-modal-month" class="mt-1 text-2xl font-bold text-[#00ffcc]"></div><div class="mt-2 flex justify-between border-t border-white/10 pt-2 text-[10px] text-white/60"><span>Checked every</span><strong  class="text-white">60s</strong></div></div></div>
-          <div class="p-box"><p class="mb-3 flex flex-wrap justify-between gap-2 text-[11px] text-white/70"><span>Response time, last 24 hours</span><span id="pulse-modal-latency-stats"></span></p><div id="pulse-modal-area-chart" class="h-36 w-full"></div></div>
-          <div class="p-box"><p class="mb-3 text-[11px] text-white/70">Where the time goes</p><div id="pulse-modal-phases" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div></div>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4"><div class="p-box"><span class="p-label">Last 24 hours</span><div id="pulse-modal-24h" class="mt-1 text-2xl font-bold text-[#00ffcc]"></div><div class="mt-2 flex justify-between border-t border-white/10 pt-2 text-xs text-white/60"><span>Ping</span><strong id="pulse-modal-ping" class="text-white"></strong></div></div><div class="p-box"><span class="p-label">Last 7 days</span><div id="pulse-modal-7d" class="mt-1 text-2xl font-bold text-[#00ffcc]"></div><div class="mt-2 flex justify-between border-t border-white/10 pt-2 text-xs text-white/60"><span>SSL</span><strong id="pulse-modal-ssl" class="text-white"></strong></div></div><div class="p-box"><span class="p-label">Last 30 days</span><div id="pulse-modal-30d" class="mt-1 text-2xl font-bold text-[#00ffcc]"></div><div class="mt-2 flex justify-between border-t border-white/10 pt-2 text-xs text-white/60"><span>Target</span><strong  class="text-white">99.0%</strong></div></div><div class="p-box"><span class="p-label">This month</span><div id="pulse-modal-month" class="mt-1 text-2xl font-bold text-[#00ffcc]"></div><div class="mt-2 flex justify-between border-t border-white/10 pt-2 text-xs text-white/60"><span>Checked every</span><strong  class="text-white">60s</strong></div></div></div>
+          <div class="p-box"><p class="mb-3 flex flex-wrap justify-between gap-2 text-xs text-white/70"><span>Response time, last 24 hours</span><span id="pulse-modal-latency-stats"></span></p><div id="pulse-modal-area-chart" class="h-36 w-full"></div></div>
+          <div class="p-box"><p class="mb-3 text-xs text-white/70">Where the time goes</p><div id="pulse-modal-phases" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div></div>
         </div>
         <div id="pulse-mtab-heatmap" class="hidden">
           <div class="p-box !p-5">
             <p class="mb-4 flex flex-wrap justify-between gap-3 border-b border-white/10 pb-3 text-xs text-white/70"><span>Full-uptime days: <b id="pulse-heatmap-perfect" class="text-white"></b> of 90</span><span>90-day average: <b id="pulse-heatmap-avg" class="text-[#00ffcc]"></b></span></p>
             <div id="pulse-modal-heatmap" class="flex flex-wrap gap-1.5"></div>
-            <p class="mt-4 flex justify-between text-[10px] uppercase tracking-widest text-white/60"><span>90 days ago</span><span>Today</span></p>
+            <p class="mt-4 flex justify-between text-xs uppercase tracking-widest text-white/60"><span>90 days ago</span><span>Today</span></p>
           </div>
         </div>
         <div id="pulse-mtab-incidents" class="hidden"><div id="pulse-modal-incidents-list"></div></div>
@@ -1115,7 +1134,7 @@
     <div class="mt-3">
       <h2 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-0.5">Executive Summary</h2>
       <p class="mt-1.5 text-xs leading-relaxed text-slate-700">
-        Information System Analyst II and Computer Engineer who analyses, builds and deploys public-sector systems with Laravel, React and MySQL. Created NCIP-PULSE, which checks 16 agency systems every 60 seconds; led PDMIS, the COC System and the IPS &amp; IPO Information System; co-created DRIP and built the IPSGSIS single sign-on. Certified Project Management Specialist (CPMS), Agile Scrum Master (CASM) and Project Scheduling and Controls Analyst (CPSCA).
+        Information System Analyst II and Computer Engineer who analyses, builds and deploys public-sector systems with Laravel, React and MySQL. Created NCIP-PULSE, which checks 16 agency systems every 60 seconds; led PDMIS, the COC System, the IPS Information System and the IPO Information System; co-created DRIP and built the IPSGSIS single sign-on. Certified Project Management Specialist (CPMS), Agile Scrum Master (CASM) and Project Scheduling and Controls Analyst (CPSCA).
       </p>
     </div>
 
@@ -1124,28 +1143,28 @@
       <div class="mt-1.5 grid grid-cols-2 gap-2 text-xs">
         <div class="border border-slate-300 p-2 rounded">
           <p class="font-bold text-slate-900">NCIP-PULSE · Uptime, Latency &amp; Server Endpoints</p>
-          <p class="text-slate-600 text-[10.5px]">Stack: Laravel 12 · React · Inertia · Cloudflare API · Recharts</p>
-          <p class="text-slate-700 mt-0.5 text-[10.5px]">Round-the-clock monitoring of 16 agency systems: HTTP and ICMP checks every 60 seconds, 90-day uptime history, SSL expiry countdowns and spoken alerts.</p>
+          <p class="text-slate-600 text-xs">Stack: Laravel 12 · React · Inertia · Cloudflare API · Recharts</p>
+          <p class="text-slate-700 mt-0.5 text-xs">Round-the-clock monitoring of 16 agency systems: HTTP and ICMP checks every 60 seconds, 90-day uptime history, SSL expiry countdowns and spoken alerts.</p>
         </div>
         <div class="border border-slate-300 p-2 rounded">
           <p class="font-bold text-slate-900">PDMIS · Project Development &amp; Management Information System</p>
-          <p class="text-slate-600 text-[10.5px]">Stack: Laravel 12 · React · Inertia · MySQL · DICT PNPKI</p>
-          <p class="text-slate-700 mt-0.5 text-[10.5px]">Agency-wide project planning: proposals, Work &amp; Financial Plans and PPMP in one workflow, with a 7-step wizard and digital document signing.</p>
+          <p class="text-slate-600 text-xs">Stack: Laravel 12 · React · Inertia · MySQL · DICT PNPKI</p>
+          <p class="text-slate-700 mt-0.5 text-xs">Agency-wide project planning: proposals, Work &amp; Financial Plans and PPMP in one workflow, with a 7-step wizard and digital document signing.</p>
         </div>
         <div class="border border-slate-300 p-2 rounded">
           <p class="font-bold text-slate-900">QRAS · Quick Response Authenticator System</p>
-          <p class="text-slate-600 text-[10.5px]">Stack: Laravel · MySQL · QR Code</p>
-          <p class="text-slate-700 mt-0.5 text-[10.5px]">QR-code check that confirms an issued Certificate of Confirmation is genuine; groundwork for the 2026 COC System.</p>
+          <p class="text-slate-600 text-xs">Stack: Laravel · MySQL · QR Code</p>
+          <p class="text-slate-700 mt-0.5 text-xs">QR-code check that confirms an issued Certificate of Confirmation is genuine; groundwork for the 2026 COC System.</p>
         </div>
         <div class="border border-slate-300 p-2 rounded">
           <p class="font-bold text-slate-900">COC · Certificate of Confirmation System</p>
-          <p class="text-slate-600 text-[10.5px]">Stack: Laravel · PHP · MySQL · QR Code Verification</p>
-          <p class="text-slate-700 mt-0.5 text-[10.5px]">Digital processing and issuance of Certificates of Confirmation, verified by partner agencies in seconds.</p>
+          <p class="text-slate-600 text-xs">Stack: Laravel · PHP · MySQL · QR Code Verification</p>
+          <p class="text-slate-700 mt-0.5 text-xs">Digital processing and issuance of Certificates of Confirmation, verified by partner agencies in seconds.</p>
         </div>
         <div class="border border-slate-300 p-2 rounded">
           <p class="font-bold text-slate-900">IPSGSIS Single Sign-On &amp; Document Tracking (DOTS v2)</p>
-          <p class="text-slate-600 text-[10.5px]">Stack: Laravel · CodeIgniter · MySQL</p>
-          <p class="text-slate-700 mt-0.5 text-[10.5px]">One login across agency systems, and routing and tracking of official documents between offices.</p>
+          <p class="text-slate-600 text-xs">Stack: Laravel · CodeIgniter · MySQL</p>
+          <p class="text-slate-700 mt-0.5 text-xs">One login across agency systems, and routing and tracking of official documents between offices.</p>
         </div>
       </div>
     </div>
@@ -1155,18 +1174,18 @@
       <div class="mt-1.5 grid grid-cols-3 gap-2 text-xs">
         <div>
           <p class="font-bold text-slate-900">CPMS (60 hrs)</p>
-          <p class="text-slate-600 text-[10px]">Certified Project Management Specialist</p>
-          <p class="text-slate-600 text-[10px]">NievGen · 2026</p>
+          <p class="text-slate-600 text-xs">Certified Project Management Specialist</p>
+          <p class="text-slate-600 text-xs">NievGen · 2026</p>
         </div>
         <div>
           <p class="font-bold text-slate-900">CASM (24 hrs)</p>
-          <p class="text-slate-600 text-[10px]">Certified Agile Scrum Master</p>
-          <p class="text-slate-600 text-[10px]">NievGen · 2026</p>
+          <p class="text-slate-600 text-xs">Certified Agile Scrum Master</p>
+          <p class="text-slate-600 text-xs">NievGen · 2026</p>
         </div>
         <div>
           <p class="font-bold text-slate-900">CPSCA (24 hrs)</p>
-          <p class="text-slate-600 text-[10px]">Certified Project Scheduling &amp; Controls</p>
-          <p class="text-slate-600 text-[10px]">NievGen · 2026</p>
+          <p class="text-slate-600 text-xs">Certified Project Scheduling &amp; Controls</p>
+          <p class="text-slate-600 text-xs">NievGen · 2026</p>
         </div>
       </div>
       <div class="mt-2 text-xs border-t border-slate-200 pt-1 flex justify-between text-slate-600">
