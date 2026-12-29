@@ -306,7 +306,7 @@
           <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div class="max-w-3xl" data-quiet>
               <h3 class="display-3">Take <span class="whitespace-nowrap">NCIP-PULSE</span> for a spin</h3>
-              <p class="mt-4 text-base leading-relaxed sm:text-lg">The dashboard I built to watch 16 agency systems, rebuilt here with made-up services. Search it, open a system, or break something and watch it react.</p>
+              <p class="mt-4 text-base leading-relaxed sm:text-lg">The dashboard I built to watch 16 agency systems, shown here in version 2 with made-up services. Search it, open a system, or simulate a problem and watch it react.</p>
               <dl id="pulse-facts" class="facts"></dl>
             </div>
             <div id="bench-tabs" class="seg bench-tabs flex-none" role="tablist" aria-label="Workbench"><button type="button" role="tab" id="bench-tab-dashboard" aria-controls="bench-dashboard" aria-selected="true" data-bench="dashboard" class="bench-tab">Dashboard</button><button type="button" role="tab" id="bench-tab-v2" aria-controls="bench-v2" aria-selected="false" data-bench="v2" class="bench-tab">New in v2</button><button type="button" role="tab" id="bench-tab-before" aria-controls="bench-before" aria-selected="false" data-bench="before" class="bench-tab">Before &amp; after</button><button type="button" role="tab" id="bench-tab-api" aria-controls="bench-api" aria-selected="false" data-bench="api" class="bench-tab">API explorer</button></div>
@@ -319,7 +319,7 @@
               <div class="flex items-center gap-3">
                 <span class="grid h-10 w-10 place-items-center rounded-lg border border-[#00ffcc]/40 bg-[#00ffcc]/10 text-[#00ffcc] shadow-[0_0_15px_rgba(0,255,204,0.2)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></span>
                 <div>
-                  <h3 class="flex flex-wrap items-baseline gap-2 text-lg font-bold tracking-wider !text-white"><span>NCIP<span class="text-[#00ffcc]">-PULSE</span></span><span class="hidden text-xs font-normal tracking-widest text-white/60 sm:inline">(Pulsing Uptime, Latency &amp; Server Endpoints)</span></h3>
+                  <h3 class="flex flex-wrap items-baseline gap-2 text-lg font-bold tracking-wider !text-white"><span>NCIP<span class="text-[#00ffcc]">-PULSE</span> <span class="ml-1 rounded border border-[#aa88ff]/45 bg-[#6600ff]/20 px-1.5 py-0.5 align-middle text-xs tracking-normal text-[#c9b5ff]">v2</span></span><span class="hidden text-xs font-normal tracking-normal text-white/60 sm:inline">(Pulsing Uptime, Latency &amp; Server Endpoints)</span></h3>
                   <p class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-white/60"><span class="rounded border border-[#ffcc00]/40 bg-[#ffcc00]/10 px-1.5 py-0.5 font-bold uppercase tracking-wider text-[#ffcc00]">Simulated data</span>Made-up services and figures, same interface.</p>
                 </div>
               </div>
@@ -341,6 +341,10 @@
             </div>
 
             <!-- Banners shown by the simulation buttons -->
+            <div id="pulse-stale-banner" class="mx-4 mt-4 hidden items-center gap-4 rounded-xl border border-[#ffcc00]/50 bg-[#ffcc00]/10 p-4 sm:mx-6" role="status">
+              <span class="text-[#ffcc00]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+              <p class="flex-1 text-xs text-white/80"><b class="text-white">Checks are paused.</b> These figures are from <b id="pulse-stale-time" class="text-white"></b> and may be out of date.</p>
+            </div>
             <div id="pulse-maint-banner" class="mx-4 mt-4 hidden items-center gap-4 rounded-xl border border-[#ff8800]/50 bg-[#ff8800]/10 p-4 sm:mx-6">
               <span class="text-[#ff8800]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
               <p class="flex-1 text-xs text-white/80"><b class="text-white">Scheduled maintenance:</b> database index optimisation and certificate rotation on <b id="pulse-maint-target" class="text-white"></b>.</p>
@@ -358,25 +362,37 @@
                   <span id="pulse-status-icon" class="pulse-status-ico"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg></span>
                   <div>
                     <p id="monitor-status-badge" class="text-xl font-black tracking-tight text-white sm:text-2xl" role="status">ALL SYSTEMS NOMINAL</p>
-                    <p class="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-white/70">
-                      <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-[#00ffcc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>Monitoring <b id="pulse-total-nodes">16</b> systems</span>
+                    <p id="pulse-status-cause" class="mt-1 font-sans text-sm text-white/85"></p>
+                    <p class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-white/70">
+                      <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-[#00ffcc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg><b id="pulse-total-nodes">16</b> systems</span>
                       <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-[#00ffcc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Average ping <b id="monitor-avg-latency" class="tabular-nums text-[#00ffcc]"></b></span>
+                      <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-[#00ffcc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>Inside <b id="pulse-inside"></b></span>
+                      <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-[#00ffcc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Outside <b id="pulse-outside"></b></span>
                       <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-[#00ffcc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>SSL valid <b class="text-[#00ffcc]">16 of 16</b></span>
                     </p>
                   </div>
                 </div>
-                <div class="pulse-counts"><div><b id="pulse-count-online" class="text-[#00ffcc]">16</b><span>Online</span></div><div><b id="pulse-count-degraded" class="text-white/40">0</b><span>Degraded</span></div><div><b id="pulse-count-offline" class="text-white/40">0</b><span>Offline</span></div></div>
+                <div class="pulse-counts"><div><b id="pulse-count-online" class="text-[#00ffcc]">16</b><span>Online</span></div><div><b id="pulse-count-partial" class="text-white/40">0</b><span>One side down</span></div><div><b id="pulse-count-degraded" class="text-white/40">0</b><span>Degraded</span></div><div><b id="pulse-count-offline" class="text-white/40">0</b><span>Offline</span></div></div>
               </div>
             </div>
 
             <!-- Views and simulation controls -->
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 sm:px-6">
               <div class="no-scrollbar -mx-4 flex max-w-[100vw] items-center gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Dashboard views">
-                <button type="button" role="tab" id="pulse-tab-monitors" aria-controls="pulse-panel-monitors" aria-selected="true" data-pulse-tab="monitors" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>Health monitors</button><button type="button" role="tab" id="pulse-tab-cloudflare" aria-controls="pulse-panel-cloudflare" aria-selected="false" data-pulse-tab="cloudflare" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Edge analytics</button><button type="button" role="tab" id="pulse-tab-security" aria-controls="pulse-panel-security" aria-selected="false" data-pulse-tab="security" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Security checks</button>
+                <button type="button" role="tab" id="pulse-tab-monitors" aria-controls="pulse-panel-monitors" aria-selected="true" data-pulse-tab="monitors" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>Health monitors</button><button type="button" role="tab" id="pulse-tab-network" aria-controls="pulse-panel-network" aria-selected="false" data-pulse-tab="network" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-3h14v3M12 8v5"/></svg>Network map</button><button type="button" role="tab" id="pulse-tab-cloudflare" aria-controls="pulse-panel-cloudflare" aria-selected="false" data-pulse-tab="cloudflare" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Edge analytics</button><button type="button" role="tab" id="pulse-tab-security" aria-controls="pulse-panel-security" aria-selected="false" data-pulse-tab="security" class="pulse-tab-btn"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Security checks</button>
               </div>
               <div class="flex flex-wrap items-center gap-2 py-2 text-xs">
-                <button type="button" id="simulate-spike-btn" class="p-sim is-amber">Simulate an outage</button>
-                <button type="button" id="simulate-maint-btn" class="p-sim is-orange">Maintenance</button>
+                <div class="relative">
+                  <button type="button" id="pulse-sim-btn" class="p-sim is-amber" aria-expanded="false" aria-controls="pulse-sim-menu">Simulate a problem<svg class="h-3 w-3 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                  <div id="pulse-sim-menu" class="absolute left-0 z-50 mt-2 hidden w-72 rounded-xl border border-white/15 bg-[#0c0c0c] p-1.5 shadow-2xl">
+                    <button type="button" id="simulate-spike-btn" data-sim="flood" class="p-item !block"><b class="block text-white">System offline</b><span class="mt-0.5 block font-sans text-white/65">A traffic flood takes one system down</span></button>
+                    <button type="button" data-sim="wan" class="p-item !block"><b class="block text-white">Internet line down</b><span class="mt-0.5 block font-sans text-white/65">Nothing can be reached from outside</span></button>
+                    <button type="button" data-sim="net" class="p-item !block"><b class="block text-white">Shared network down</b><span class="mt-0.5 block font-sans text-white/65">Four systems fail at the same time</span></button>
+                    <button type="button" data-sim="deface" class="p-item !block"><b class="block text-white">Page defaced</b><span class="mt-0.5 block font-sans text-white/65">The site loads, but its text was changed</span></button>
+                    <button type="button" data-sim="dns" class="p-item !block"><b class="block text-white">Public address changed</b><span class="mt-0.5 block font-sans text-white/65">A domain record points somewhere new</span></button>
+                    <button type="button" id="simulate-maint-btn" data-sim="maint" class="p-item !block"><b class="block text-white">Planned maintenance</b><span class="mt-0.5 block font-sans text-white/65">Alerts stay quiet until it ends</span></button>
+                  </div>
+                </div>
                 <button type="button" id="reset-monitor-btn" class="p-sim">Reset</button>
                 <button type="button" id="pulse-ai-toggle-btn" class="p-sim is-lime" aria-expanded="false" aria-controls="pulse-ai-drawer"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ask the assistant</button>
               </div>
@@ -387,7 +403,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <p class="text-xs font-bold uppercase tracking-wider text-[#88ff00]">SysAdmin assistant</p>
                 <div class="flex flex-wrap gap-1.5 text-xs">
-                  <button type="button" data-ai-prompt="What is the overall uptime?" class="pulse-ai-chip">Overall uptime?</button><button type="button" data-ai-prompt="Which system is slowest?" class="pulse-ai-chip">Slowest system?</button><button type="button" data-ai-prompt="What happened to Human Resources?" class="pulse-ai-chip">Human Resources incident?</button><button type="button" data-ai-prompt="Check SSL certificate expirations" class="pulse-ai-chip">SSL status?</button>
+                  <button type="button" data-ai-prompt="What is the overall uptime?" class="pulse-ai-chip">Overall uptime?</button><button type="button" data-ai-prompt="Which system is slowest?" class="pulse-ai-chip">Slowest system?</button><button type="button" data-ai-prompt="Which side is down, inside or outside?" class="pulse-ai-chip">Which side is down?</button><button type="button" data-ai-prompt="What happened to Human Resources?" class="pulse-ai-chip">Human Resources incident?</button><button type="button" data-ai-prompt="Check SSL certificate expirations" class="pulse-ai-chip">SSL status?</button>
                 </div>
               </div>
               <p id="pulse-ai-response" class="mt-3 rounded-xl border border-white/10 bg-black/70 p-3.5 text-xs leading-relaxed text-[#b6ff66]" aria-live="polite">Ask about any system by name, the overall uptime, response times or SSL certificates.</p>
@@ -407,7 +423,7 @@
                   <input type="search" id="pulse-search-input" placeholder="Search systems by name or address" autocomplete="off" class="p-field w-full pl-10" />
                 </div>
                 <div class="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.03] p-1 text-xs" role="group" aria-label="Filter by status">
-                  <button type="button" data-pulse-filter="all" class="pulse-filter-btn" aria-pressed="true">All <i id="pulse-fcount-all">0</i></button><button type="button" data-pulse-filter="online" class="pulse-filter-btn" aria-pressed="false">Online <i id="pulse-fcount-online">0</i></button><button type="button" data-pulse-filter="degraded" class="pulse-filter-btn" aria-pressed="false">Degraded <i id="pulse-fcount-degraded">0</i></button><button type="button" data-pulse-filter="offline" class="pulse-filter-btn" aria-pressed="false">Offline <i id="pulse-fcount-offline">0</i></button><button type="button" data-pulse-filter="maintenance" class="pulse-filter-btn" aria-pressed="false">Maintenance <i id="pulse-fcount-maintenance">0</i></button>
+                  <button type="button" data-pulse-filter="all" class="pulse-filter-btn" aria-pressed="true">All <i id="pulse-fcount-all">0</i></button><button type="button" data-pulse-filter="online" class="pulse-filter-btn" aria-pressed="false">Online <i id="pulse-fcount-online">0</i></button><button type="button" data-pulse-filter="partial" class="pulse-filter-btn" aria-pressed="false">One side down <i id="pulse-fcount-partial">0</i></button><button type="button" data-pulse-filter="degraded" class="pulse-filter-btn" aria-pressed="false">Degraded <i id="pulse-fcount-degraded">0</i></button><button type="button" data-pulse-filter="offline" class="pulse-filter-btn" aria-pressed="false">Offline <i id="pulse-fcount-offline">0</i></button><button type="button" data-pulse-filter="maintenance" class="pulse-filter-btn" aria-pressed="false">Maintenance <i id="pulse-fcount-maintenance">0</i></button>
                 </div>
               </div>
               <div class="grid grid-cols-1 gap-6 lg:grid-cols-4">
@@ -418,14 +434,20 @@
                 <aside class="rounded-2xl border border-white/10 bg-black/50 p-5" aria-label="System events">
                   <h4 class="border-b border-white/10 pb-3.5 text-sm font-bold uppercase tracking-widest !text-white">System events</h4>
                   <h5 class="p-label mb-2.5 mt-4 flex items-center gap-1.5"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>Active</h5>
-                  <div id="pulse-active-anomalies" class="space-y-2.5"></div>
+                  <div id="pulse-active-anomalies" class="space-y-2.5" tabindex="-1"></div>
                   <h5 class="p-label mb-2.5 mt-5 hidden sm:flex items-center gap-1.5"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Resolved</h5>
                   <div id="pulse-historical-logs" class="hidden space-y-3 sm:block"></div>
                 </aside>
               </div>
             </div>
 
-            <!-- View 2: edge analytics (filled by pulse.js) -->
+            <!-- View 2: network map (filled by pulse.js) -->
+            <div id="pulse-panel-network" role="tabpanel" aria-labelledby="pulse-tab-network" class="hidden p-4 sm:p-6">
+              <div id="pulse-net-findings" class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3"></div>
+              <div id="pulse-net-groups" class="grid grid-cols-1 gap-4 lg:grid-cols-2"></div>
+            </div>
+
+            <!-- View 3: edge analytics (filled by pulse.js) -->
             <div id="pulse-panel-cloudflare" role="tabpanel" aria-labelledby="pulse-tab-cloudflare" class="hidden p-4 sm:p-6">
               <div id="pulse-edge-kpis" class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4"></div>
               <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -434,7 +456,7 @@
               </div>
             </div>
 
-            <!-- View 3: security checks (filled by pulse.js) -->
+            <!-- View 4: security checks (filled by pulse.js) -->
             <div id="pulse-panel-security" role="tabpanel" aria-labelledby="pulse-tab-security" class="hidden p-4 sm:p-6">
               <div id="pulse-sec-kpis" class="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4"></div>
               <div id="pulse-sec-checks" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
@@ -556,7 +578,7 @@
         </div>
         <div id="project-grid" class="index-list"></div>
 
-        <details class="glass group/arc mt-14">
+        <details open class="glass group/arc mt-14">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-7 [&::-webkit-details-marker]:hidden">
             <span>
               <span class="block font-mono text-xs uppercase tracking-[0.14em] text-cyan-700 dark:text-cyan-300">archive</span>
@@ -697,12 +719,12 @@
           <div id="career-table"></div>
         </article>
 
-        <div id="more-charts" class="more-charts mt-6 grid gap-6 lg:grid-cols-12">
+        <div class="mt-6 grid gap-6 lg:grid-cols-12">
           <!-- Learning hours -->
           <article class="reveal viz card relative p-5 sm:p-8 lg:col-span-7" id="viz-hours">
             <h3 class="viz-title">Training hours by year</h3>
             <p class="viz-sub"><span class="font-semibold text-slate-900 dark:text-ink" id="hours-total">789</span> hours of formal training and certification since 2023.</p>
-            <div id="hours-chart" class="viz-plot mt-8"></div>
+            <div id="hours-chart" class="viz-plot mt-14"></div>
             <div id="hours-table"></div>
           </article>
 
@@ -730,7 +752,6 @@
             <div id="systems-chart" class="mt-8 grid gap-8 sm:grid-cols-2 xl:grid-cols-3 xl:gap-6"></div>
           </article>
         </div>
-        <button type="button" id="more-charts-btn" class="btn-ghost mt-6 w-full sm:w-auto" aria-expanded="false" aria-controls="more-charts">Show more charts</button>
       </div>
     </section>
 
@@ -1073,6 +1094,7 @@
           <p><span class="p-label">Monitored address</span><span id="pulse-modal-url" class="mt-0.5 block text-sm text-[#00ffcc]"></span></p>
           <div class="flex gap-2"><button type="button" id="pulse-modal-pdf-btn" class="p-btn is-mint"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg>PDF</button><button type="button" id="pulse-modal-csv-btn" class="p-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>CSV</button></div>
         </div>
+        <div id="pulse-modal-paths" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
         <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3" role="tablist" aria-label="Report sections">
           <button type="button" role="tab" aria-selected="true" data-modal-tab="telemetry" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Latency</button><button type="button" role="tab" aria-selected="false" data-modal-tab="heatmap" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>90-day history</button><button type="button" role="tab" aria-selected="false" data-modal-tab="incidents" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>Incidents<b id="pulse-modal-inc-badge" class="rounded-full bg-[#ff0055]/25 px-1.5 text-xs text-[#ff7aa5]"></b></button><button type="button" role="tab" aria-selected="false" data-modal-tab="diagnostics" class="pulse-modal-tab-btn"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Network probe</button>
         </div>

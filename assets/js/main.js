@@ -1555,7 +1555,7 @@ function setupContactForm() {
 // On phones the long lists start short
 function setupMore() {
   const more = (btn, box, label) => $(btn).addEventListener('click', () => { const on = $(box).classList.toggle('is-all'); $(btn).textContent = on ? 'Show fewer' : label; $(btn).setAttribute('aria-expanded', String(on)); });
-  more('more-charts-btn', 'more-charts', 'Show more charts'); more('training-all', 'training-list', 'Show all training');
+  more('training-all', 'training-list', 'Show all training');
 }
 
 /* =====================================================================
